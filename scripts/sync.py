@@ -3,8 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Standards synchronization and integrity verification utility.
 
-Maintains strict synchronization between the canonical standards repository,
-the active workspace root (~/Code), and dotfiles (chezmoi distribution).
+Keeps the canonical standards, the workspace root (~/Code) and the dotfiles (chezmoi) copies identical.
 """
 
 from __future__ import annotations
@@ -23,6 +22,7 @@ from pathlib import Path
 STANDARD_FILES = (
     "AGENTS.md",
     "GEMINI.md",
+    "IMPLEMENTATION-PLAN-TEMPLATE.md",
     "PR-TEMPLATE.md",
     "README-TEMPLATE.md",
     "REPO-STANDARD.md",

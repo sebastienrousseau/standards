@@ -16,6 +16,7 @@ identical.
 | [Repository gold standard](REPO-STANDARD.md) | The eight-category scorecard and the phases that reach 10 in each. |
 | [README template](README-TEMPLATE.md) | The layout of every primary README. |
 | [PR template](PR-TEMPLATE.md) | The shape of every pull request description. |
+| [Implementation plan template](IMPLEMENTATION-PLAN-TEMPLATE.md) | The structure, scales and tone of every repository's implementation plan. |
 
 ## Where the copies live
 

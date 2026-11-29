@@ -7,6 +7,23 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [Unreleased]
+
+### Added
+
+- `IMPLEMENTATION-PLAN-TEMPLATE.md`, the sixth standard: one title form,
+  fifteen sections in a fixed order (status, decisions, summary,
+  commercial lens, method, findings, scorecard and 10/10 bars, ceilings,
+  market, work packages, release map, risks, non-goals, definition of
+  done, sources), one 0 to 10 scale, one state vocabulary, one severity
+  scale and provenance labels for every claim. Built from a review of 89
+  existing plans and audits.
+- `AGENTS.md` section 13, implementation plans: one per repository or
+  family, sourced in `docs/IMPLEMENTATION-PLAN.md`, status first, evidence
+  on every finding, checkable work items, re-verified after 30 days.
+- `standards-sync` carries the new file; the docs site, `GEMINI.md` and
+  the em dash gate include it.
+
 ## [0.0.16] - 2026-11-27
 
 ### Added

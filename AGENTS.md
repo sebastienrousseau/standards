@@ -775,3 +775,34 @@ adapted from the Torvalds doctrine
 A review names the principle a change breaks and the fix, in plain
 technical terms about the code, never about the person. A change that
 breaks one is not done, and "clean it up later" is not an outcome (§1.7).
+
+---
+
+## 13. Implementation Plans
+
+Every repository has one implementation plan, or shares one with the
+product family it releases with (a library and its satellites, a site and
+the product it sells). `~/Code/IMPLEMENTATION-PLAN-TEMPLATE.md` fixes its
+title, section order, scales and tone; where a plan and the template
+differ, the template wins.
+
+1. **One plan, one place.** The source is `docs/IMPLEMENTATION-PLAN.md`
+   in the repository it governs; the claude.ai artifact of the same name
+   renders it and is updated in the same session as the file. A second
+   plan for the same subject is merged into the first, and the older one
+   carries the superseded banner until it is deleted.
+2. **Status first and dated.** Section 1 is rewritten at every update;
+   earlier status shrinks to one dated line. Plans are rewritten in
+   place, never stacked as versions on one page.
+3. **Evidence or it is not a finding.** Every number names its source and
+   date; every finding carries VERIFIED, READ, CLAIMED or INFERRED and is
+   fixed by exactly one work item. Unmeasured means excluded, never a 10,
+   and a score resting on trust instead of a gate caps at 8.
+4. **Every work item is checkable.** Each has a test that fails on
+   today's code, a "done when" anyone can run, the gate that keeps it
+   done, its breaking impact and its rollback.
+5. **Decisions belong to the human.** Open decisions are listed first,
+   with options and a recommendation; the plan never assumes one.
+6. **Fresh or flagged.** A plan older than 30 days is re-verified against
+   the repository before anyone acts on it, and its next-review date is
+   never in the past.

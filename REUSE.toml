@@ -9,6 +9,7 @@ version = 1
 path = [
   "AGENTS.md",
   "GEMINI.md",
+  "IMPLEMENTATION-PLAN-TEMPLATE.md",
   "PR-TEMPLATE.md",
   "REPO-STANDARD.md",
   ".github/pull_request_template.md",
