@@ -349,15 +349,26 @@ starting the requested work.
   `Assisted-by: Claude Code:claude-opus-5-5 ruff clippy`. List specialised
   analysis tools (linters, fuzzers, static analysers), not basic ones (git,
   compilers, editors). An equivalent `Co-Authored-By:` for the agent is
-  acceptable; recording that an agent was involved is what matters.
+  acceptable; recording that an agent was involved is what matters. This
+  is a house convention, kept for auditability (which model produced
+  which change), not an external standard: the Linux kernel, whose
+  January 2026 format it follows, removed the trailer on 2026-10-14. It
+  goes only in the user's own repositories. In a fork or an upstream
+  contribution, follow the upstream's policy instead: some projects (Go,
+  Kubernetes) forbid AI trailers, and the kernel wants disclosure in the
+  cover letter.
 - **Bug fixes** carry a `Fixes:` reference (the issue, or the commit that
   introduced the bug) and a body that states the problem, its cause, and how
   the fix was verified (§9).
 - **Opaque changes** (binaries, generated or vendored files, lockfiles,
   recorded baselines) need the human-readable account in the commit message:
   what changed and why, since the diff cannot say.
-- Never put a confidentiality notice or other boilerplate in a commit message
-  or pull request.
+- Never put a confidentiality notice, a branding or signature footer, or
+  other boilerplate in a commit message or pull request. A message holds
+  what changed and why, then trailers in the last paragraph; a line that
+  is the same on every commit tells no reader anything, and a `---` line
+  ends the message for `git am`, which then drops every trailer after it.
+  The brand belongs in the README, the website and release notes.
 - **Merge Authority**: Never merge a pull request into `main` or another
   protected branch unless the user explicitly instructs you to merge that
   specific pull request. Approval to commit, push, open a PR, fix checks, or

@@ -24,6 +24,16 @@ All notable changes to Standards are recorded here, in the form of
 - `standards-sync` carries the new file; the docs site, `GEMINI.md` and
   the em dash gate include it.
 
+### Changed
+
+- AGENTS.md section 4: a branding or signature footer is named as
+  boilerplate a commit message or pull request must not carry (a line the
+  same on every commit informs no reader, and its `---` makes `git am`
+  drop the trailers after it). The `Assisted-by:` trailer is stated as a
+  house convention, not the Linux kernel's (the kernel removed it on
+  2026-10-14), and is kept to the user's own repositories; forks and
+  upstream contributions follow the upstream's policy.
+
 ## [0.0.16] - 2026-11-27
 
 ### Added
