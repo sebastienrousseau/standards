@@ -11,7 +11,7 @@ byte for byte as `~/.local/bin/standards-sync`, so it stays a single file
 ## The files it manages
 
 `STANDARD_FILES`: `AGENTS.md`, `GEMINI.md`, `IMPLEMENTATION-PLAN-TEMPLATE.md`,
-`PR-TEMPLATE.md`, `README-TEMPLATE.md` and `REPO-STANDARD.md`. Nothing else is read or
+`PR-TEMPLATE.md`, `README-TEMPLATE.md`, `REPO-STANDARD.md` and `WEBSITE-STANDARD.md`. Nothing else is read or
 written, apart from the git hooks that `--install-hooks` installs.
 
 ## Finding the source
@@ -59,7 +59,7 @@ exceptions:
 `git log --raw` for that file. `blob_of` computes a file's blob id the way
 `git hash-object` does, and the fuzz suite checks the two agree.
 
-**Pull** (`--pull`) copies the six files from `~/Code` into the source,
+**Pull** (`--pull`) copies the seven files from `~/Code` into the source,
 then pushes to every target except `~/Code`. A file in `~/Code` that holds
 an earlier version this repository committed was left behind, not edited:
 it is `[STALE]` and not pulled, since pulling it would roll the source and

@@ -45,6 +45,7 @@ nav:
       - README template: README-TEMPLATE.md
       - PR template: PR-TEMPLATE.md
       - Implementation plan template: IMPLEMENTATION-PLAN-TEMPLATE.md
+      - Website standard: WEBSITE-STANDARD.md
   - standards-sync:
       - Architecture: ARCHITECTURE.md
       - Policies and stability: POLICIES.md

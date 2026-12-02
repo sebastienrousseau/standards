@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Standards synchronization and integrity verification utility.
-
-Keeps the canonical standards, the workspace root (~/Code) and the dotfiles (chezmoi) copies identical.
-"""
+"""Standards sync: keeps the canonical standards, ~/Code and the dotfiles (chezmoi) copies identical."""
 
 from __future__ import annotations
 
@@ -26,6 +23,7 @@ STANDARD_FILES = (
     "PR-TEMPLATE.md",
     "README-TEMPLATE.md",
     "REPO-STANDARD.md",
+    "WEBSITE-STANDARD.md",
 )
 
 

@@ -9,6 +9,7 @@ The authoritative sources of truth are:
 - [`~/Code/PR-TEMPLATE.md`](PR-TEMPLATE.md): Pull Request Specification
 - [`~/Code/README-TEMPLATE.md`](README-TEMPLATE.md): Canonical README Standard
 - [`~/Code/REPO-STANDARD.md`](REPO-STANDARD.md): Repository Gold Standard
+- [`~/Code/WEBSITE-STANDARD.md`](WEBSITE-STANDARD.md): Website Standard
 
 Agents MUST read the nearest repository `AGENTS.md` and consult these master files before modifying any code.
 

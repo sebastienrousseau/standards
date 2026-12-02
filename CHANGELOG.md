@@ -23,6 +23,21 @@ All notable changes to Standards are recorded here, in the form of
   on every finding, checkable work items, re-verified after 30 days.
 - `standards-sync` carries the new file; the docs site, `GEMINI.md` and
   the em dash gate include it.
+- `WEBSITE-STANDARD.md`, the seventh standard: how every website is
+  hosted (Workers static assets, preview and production Workers, a real
+  404), its Cloudflare zone (DNSSEC, mail lockdown, Full (strict), HSTS
+  preload, four 301 rules for retired paths, www, `index.html` and the
+  trailing slash, one security-headers rule, WAF, rate limit,
+  `security.txt`), its build (latest `ssg` from mise, an idempotent
+  post-build step), its pages (one canonical URL, title and description
+  lengths, one `h1`, `noindex` where due, sitemap, JSON-LD, working
+  links), the search consoles, and a table of live checks. Part 2 is the
+  per-site runbook, copied to `docs/WEBSITE-RUNBOOK.md`. Distilled from
+  the bankingonquantum.com rollout.
+- `AGENTS.md` section 14, websites: one runbook per site, done only when
+  the live checks pass, zone changes made only on the owner's instruction.
+  `standards-sync`, the docs site, `GEMINI.md`, `REUSE.toml` and the em
+  dash gate carry the new file.
 - `AGENTS.md` section 6.1, fuzzing runs on ClusterFuzzLite: every
   repository that parses untrusted input runs its fuzz targets under
   ClusterFuzzLite on each pull request, falls back to the native engine

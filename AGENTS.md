@@ -847,3 +847,21 @@ differ, the template wins.
 6. **Fresh or flagged.** A plan older than 30 days is re-verified against
    the repository before anyone acts on it, and its next-review date is
    never in the past.
+
+## 14. Websites
+
+Every public website follows `~/Code/WEBSITE-STANDARD.md`: Workers static
+assets with GitHub Pages as fallback, the Cloudflare zone settings and
+redirect rules it lists, the latest `ssg` from mise, one canonical URL per
+page, and the search consoles kept clean. Where a site and the standard
+differ, the standard wins.
+
+1. **One runbook per site.** `docs/WEBSITE-RUNBOOK.md` in the site's
+   repository is part 2 of the standard with the placeholders filled in;
+   each tick cites what was run and what it returned.
+2. **Live or not done.** A site is done when every check in the
+   standard's section 7 passes on the live domain and the search consoles
+   report no open issue; a preview is not the live domain.
+3. **Zone changes are the owner's.** Agents prepare zone, DNS, token and
+   console changes and carry them out only on the owner's instruction for
+   that change; they never see a token's value.
