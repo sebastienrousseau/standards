@@ -349,15 +349,26 @@ starting the requested work.
   `Assisted-by: Claude Code:claude-opus-5-5 ruff clippy`. List specialised
   analysis tools (linters, fuzzers, static analysers), not basic ones (git,
   compilers, editors). An equivalent `Co-Authored-By:` for the agent is
-  acceptable; recording that an agent was involved is what matters.
+  acceptable; recording that an agent was involved is what matters. This
+  is a house convention, kept for auditability (which model produced
+  which change), not an external standard: the Linux kernel, whose
+  January 2026 format it follows, removed the trailer on 2026-10-14. It
+  goes only in the user's own repositories. In a fork or an upstream
+  contribution, follow the upstream's policy instead: some projects (Go,
+  Kubernetes) forbid AI trailers, and the kernel wants disclosure in the
+  cover letter.
 - **Bug fixes** carry a `Fixes:` reference (the issue, or the commit that
   introduced the bug) and a body that states the problem, its cause, and how
   the fix was verified (§9).
 - **Opaque changes** (binaries, generated or vendored files, lockfiles,
   recorded baselines) need the human-readable account in the commit message:
   what changed and why, since the diff cannot say.
-- Never put a confidentiality notice or other boilerplate in a commit message
-  or pull request.
+- Never put a confidentiality notice, a branding or signature footer, or
+  other boilerplate in a commit message or pull request. A message holds
+  what changed and why, then trailers in the last paragraph; a line that
+  is the same on every commit tells no reader anything, and a `---` line
+  ends the message for `git am`, which then drops every trailer after it.
+  The brand belongs in the README, the website and release notes.
 - **Merge Authority**: Never merge a pull request into `main` or another
   protected branch unless the user explicitly instructs you to merge that
   specific pull request. Approval to commit, push, open a PR, fix checks, or
@@ -466,6 +477,36 @@ language has an established equivalent.
 | **Lint & Format** | `clippy` / `rustfmt` | `ruff` | `eslint` / `prettier` | `golangci-lint` |
 | **Fuzzing Engine** | `cargo-fuzz` (libFuzzer) | `Atheris` | `Jazzer.js` | `go test -fuzz` |
 | **Complexity (§0)** | `clippy` (`cognitive_complexity`, `too_many_lines`) / `rust-code-analysis` | `ruff` (`C901`) / `radon` / `complexipy` | `eslint` (`complexity`, `sonarjs/cognitive-complexity`) | `gocyclo` / `gocognit` |
+
+### 6.1 Fuzzing runs on ClusterFuzzLite
+
+- Every repository whose code parses input it does not control (network
+  messages, files, command lines, configuration) has fuzz targets for
+  those parsers, written for the language's engine: the table above,
+  libFuzzer for C and C++, Jazzer for Java and other JVM languages.
+- The targets run under ClusterFuzzLite
+  (<https://google.github.io/clusterfuzzlite/>), the continuous fuzzing
+  Google recommends for projects that run their own CI. It builds C,
+  C++, Go, Rust, Python, JVM and Swift. A repository carries
+  `.clusterfuzzlite/` (`Dockerfile`, `build.sh`, `project.yaml`) with the
+  OSS-Fuzz base image pinned by digest, and a pull-request workflow in
+  `code-change` mode using `google/clusterfuzzlite/actions/build_fuzzers`
+  and `run_fuzzers`, pinned to a full commit SHA, with least-privilege
+  permissions.
+- Where ClusterFuzzLite cannot build the language, or building it would
+  need a dependency the human has not approved, the targets run with the
+  language's native engine or property-based tests (`fast-check` for
+  JavaScript and TypeScript) inside the repository's single gate. The
+  repository's fuzzing documentation says which and why.
+- Either way, the seed corpus and every input that once found a bug are
+  committed and replayed by the single gate (`make check`), so a
+  regression fails without the fuzzer installed.
+- ClusterFuzzLite's actions and OSS-Fuzz base images are approved for
+  every repository (§11.2). So are these engines, as fuzz-only
+  dependencies and never runtime ones: libFuzzer, `cargo-fuzz` with
+  `libfuzzer-sys`, Atheris, Jazzer, Go's native fuzzing and `fast-check`.
+  Each repository records the ones it uses in its dependency inventory.
+  Any other engine still needs the human's approval by name.
 
 ---
 
@@ -775,3 +816,52 @@ adapted from the Torvalds doctrine
 A review names the principle a change breaks and the fix, in plain
 technical terms about the code, never about the person. A change that
 breaks one is not done, and "clean it up later" is not an outcome (§1.7).
+
+---
+
+## 13. Implementation Plans
+
+Every repository has one implementation plan, or shares one with the
+product family it releases with (a library and its satellites, a site and
+the product it sells). `~/Code/IMPLEMENTATION-PLAN-TEMPLATE.md` fixes its
+title, section order, scales and tone; where a plan and the template
+differ, the template wins.
+
+1. **One plan, one place.** The source is `docs/IMPLEMENTATION-PLAN.md`
+   in the repository it governs; the claude.ai artifact of the same name
+   renders it and is updated in the same session as the file. A second
+   plan for the same subject is merged into the first, and the older one
+   carries the superseded banner until it is deleted.
+2. **Status first and dated.** Section 1 is rewritten at every update;
+   earlier status shrinks to one dated line. Plans are rewritten in
+   place, never stacked as versions on one page.
+3. **Evidence or it is not a finding.** Every number names its source and
+   date; every finding carries VERIFIED, READ, CLAIMED or INFERRED and is
+   fixed by exactly one work item. Unmeasured means excluded, never a 10,
+   and a score resting on trust instead of a gate caps at 8.
+4. **Every work item is checkable.** Each has a test that fails on
+   today's code, a "done when" anyone can run, the gate that keeps it
+   done, its breaking impact and its rollback.
+5. **Decisions belong to the human.** Open decisions are listed first,
+   with options and a recommendation; the plan never assumes one.
+6. **Fresh or flagged.** A plan older than 30 days is re-verified against
+   the repository before anyone acts on it, and its next-review date is
+   never in the past.
+
+## 14. Websites
+
+Every public website follows `~/Code/WEBSITE-STANDARD.md`: Workers static
+assets with GitHub Pages as fallback, the Cloudflare zone settings and
+redirect rules it lists, the latest `ssg` from mise, one canonical URL per
+page, and the search consoles kept clean. Where a site and the standard
+differ, the standard wins.
+
+1. **One runbook per site.** `docs/WEBSITE-RUNBOOK.md` in the site's
+   repository is part 2 of the standard with the placeholders filled in;
+   each tick cites what was run and what it returned.
+2. **Live or not done.** A site is done when every check in the
+   standard's section 7 passes on the live domain and the search consoles
+   report no open issue; a preview is not the live domain.
+3. **Zone changes are the owner's.** Agents prepare zone, DNS, token and
+   console changes and carry them out only on the owner's instruction for
+   that change; they never see a token's value.

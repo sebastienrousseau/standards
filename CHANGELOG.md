@@ -7,6 +7,55 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [Unreleased]
+
+### Added
+
+- `IMPLEMENTATION-PLAN-TEMPLATE.md`, the sixth standard: one title form,
+  fifteen sections in a fixed order (status, decisions, summary,
+  commercial lens, method, findings, scorecard and 10/10 bars, ceilings,
+  market, work packages, release map, risks, non-goals, definition of
+  done, sources), one 0 to 10 scale, one state vocabulary, one severity
+  scale and provenance labels for every claim. Built from a review of 89
+  existing plans and audits.
+- `AGENTS.md` section 13, implementation plans: one per repository or
+  family, sourced in `docs/IMPLEMENTATION-PLAN.md`, status first, evidence
+  on every finding, checkable work items, re-verified after 30 days.
+- `standards-sync` carries the new file; the docs site, `GEMINI.md` and
+  the em dash gate include it.
+- `WEBSITE-STANDARD.md`, the seventh standard: how every website is
+  hosted (Workers static assets, preview and production Workers, a real
+  404), its Cloudflare zone (DNSSEC, mail lockdown, Full (strict), HSTS
+  preload, four 301 rules for retired paths, www, `index.html` and the
+  trailing slash, one security-headers rule, WAF, rate limit,
+  `security.txt`), its build (latest `ssg` from mise, an idempotent
+  post-build step), its pages (one canonical URL, title and description
+  lengths, one `h1`, `noindex` where due, sitemap, JSON-LD, working
+  links), the search consoles, and a table of live checks. Part 2 is the
+  per-site runbook, copied to `docs/WEBSITE-RUNBOOK.md`. Distilled from
+  the bankingonquantum.com rollout.
+- `AGENTS.md` section 14, websites: one runbook per site, done only when
+  the live checks pass, zone changes made only on the owner's instruction.
+  `standards-sync`, the docs site, `GEMINI.md`, `REUSE.toml` and the em
+  dash gate carry the new file.
+- `AGENTS.md` section 6.1, fuzzing runs on ClusterFuzzLite: every
+  repository that parses untrusted input runs its fuzz targets under
+  ClusterFuzzLite on each pull request, falls back to the native engine
+  or `fast-check` only where ClusterFuzzLite cannot build the language,
+  and replays its corpus in the single gate. ClusterFuzzLite and the
+  named engines are approved fuzz-only dependencies. `REPO-STANDARD.md`
+  category 6 points to it.
+
+### Changed
+
+- AGENTS.md section 4: a branding or signature footer is named as
+  boilerplate a commit message or pull request must not carry (a line the
+  same on every commit informs no reader, and its `---` makes `git am`
+  drop the trailers after it). The `Assisted-by:` trailer is stated as a
+  house convention, not the Linux kernel's (the kernel removed it on
+  2026-10-14), and is kept to the user's own repositories; forks and
+  upstream contributions follow the upstream's policy.
+
 ## [0.0.16] - 2026-11-27
 
 ### Added
