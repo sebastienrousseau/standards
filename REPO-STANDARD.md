@@ -151,7 +151,8 @@ this order (the template adds optional ones between them):
       (a threshold chosen once and defended beats chasing 100%)
 - [ ] Every feature/flag/config combination built at least singly per
       push (each-feature), pairwise on a schedule (powerset)
-- [ ] Where input parsing exists: fuzz targets, a committed seed +
+- [ ] Where input parsing exists: fuzz targets run by ClusterFuzzLite on
+      every pull request (`AGENTS.md` section 6.1), a committed seed +
       **fixed-bug regression corpus replayed per push**, and (for the
       ambitious) differential fuzzing against reference implementations
 - [ ] Examples and README snippets executed in CI (docs that run)

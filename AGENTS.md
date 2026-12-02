@@ -478,6 +478,36 @@ language has an established equivalent.
 | **Fuzzing Engine** | `cargo-fuzz` (libFuzzer) | `Atheris` | `Jazzer.js` | `go test -fuzz` |
 | **Complexity (§0)** | `clippy` (`cognitive_complexity`, `too_many_lines`) / `rust-code-analysis` | `ruff` (`C901`) / `radon` / `complexipy` | `eslint` (`complexity`, `sonarjs/cognitive-complexity`) | `gocyclo` / `gocognit` |
 
+### 6.1 Fuzzing runs on ClusterFuzzLite
+
+- Every repository whose code parses input it does not control (network
+  messages, files, command lines, configuration) has fuzz targets for
+  those parsers, written for the language's engine: the table above,
+  libFuzzer for C and C++, Jazzer for Java and other JVM languages.
+- The targets run under ClusterFuzzLite
+  (<https://google.github.io/clusterfuzzlite/>), the continuous fuzzing
+  Google recommends for projects that run their own CI. It builds C,
+  C++, Go, Rust, Python, JVM and Swift. A repository carries
+  `.clusterfuzzlite/` (`Dockerfile`, `build.sh`, `project.yaml`) with the
+  OSS-Fuzz base image pinned by digest, and a pull-request workflow in
+  `code-change` mode using `google/clusterfuzzlite/actions/build_fuzzers`
+  and `run_fuzzers`, pinned to a full commit SHA, with least-privilege
+  permissions.
+- Where ClusterFuzzLite cannot build the language, or building it would
+  need a dependency the human has not approved, the targets run with the
+  language's native engine or property-based tests (`fast-check` for
+  JavaScript and TypeScript) inside the repository's single gate. The
+  repository's fuzzing documentation says which and why.
+- Either way, the seed corpus and every input that once found a bug are
+  committed and replayed by the single gate (`make check`), so a
+  regression fails without the fuzzer installed.
+- ClusterFuzzLite's actions and OSS-Fuzz base images are approved for
+  every repository (§11.2). So are these engines, as fuzz-only
+  dependencies and never runtime ones: libFuzzer, `cargo-fuzz` with
+  `libfuzzer-sys`, Atheris, Jazzer, Go's native fuzzing and `fast-check`.
+  Each repository records the ones it uses in its dependency inventory.
+  Any other engine still needs the human's approval by name.
+
 ---
 
 ## 7. Canonical README Standard

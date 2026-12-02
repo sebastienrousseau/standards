@@ -23,6 +23,13 @@ All notable changes to Standards are recorded here, in the form of
   on every finding, checkable work items, re-verified after 30 days.
 - `standards-sync` carries the new file; the docs site, `GEMINI.md` and
   the em dash gate include it.
+- `AGENTS.md` section 6.1, fuzzing runs on ClusterFuzzLite: every
+  repository that parses untrusted input runs its fuzz targets under
+  ClusterFuzzLite on each pull request, falls back to the native engine
+  or `fast-check` only where ClusterFuzzLite cannot build the language,
+  and replays its corpus in the single gate. ClusterFuzzLite and the
+  named engines are approved fuzz-only dependencies. `REPO-STANDARD.md`
+  category 6 points to it.
 
 ### Changed
 
