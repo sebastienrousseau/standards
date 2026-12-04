@@ -97,8 +97,9 @@ Every MCP server repository carries, on its default branch:
   manifest. A change to `glama.json` is picked up only after the claim is
   re-run on Glama (section 3).
 - **README badge**, the last badge in the README template's badge row
-  (after the toolchain or Best Practices badge), pointing at the
-  listing's real slug (a wrong slug renders "This MCP server is not listed on Glama"):
+  (`{{GLAMA_SLUG}}` in `README-TEMPLATE.md` is `sebastienrousseau/{{SLUG}}`;
+  where a repository renders its README from its own template, the badge
+  goes there), pointing at the listing's real slug (a wrong slug renders "This MCP server is not listed on Glama"):
 
   ```html
   <a href="https://glama.ai/mcp/servers/sebastienrousseau/{{SLUG}}"><img src="https://glama.ai/mcp/servers/sebastienrousseau/{{SLUG}}/badges/score.svg" alt="Glama MCP server score" height="28" /></a>

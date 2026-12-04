@@ -24,6 +24,8 @@ All notable changes to Standards are recorded here, in the form of
   the live listing, listing and access changes left to the owner.
   `standards-sync`, the docs site, `GEMINI.md`, `REUSE.toml` and the em
   dash gate carry the new file.
+- `README-TEMPLATE.md` gains the Glama badge, last in the badge row, for
+  MCP server repositories only.
 - `IMPLEMENTATION-PLAN-TEMPLATE.md`, the sixth standard: one title form,
   fifteen sections in a fixed order (status, decisions, summary,
   commercial lens, method, findings, scorecard and 10/10 bars, ceilings,
