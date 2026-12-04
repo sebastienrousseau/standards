@@ -11,6 +11,19 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Added
 
+- `MCP-SERVER-STANDARD.md`, the eighth standard: which repositories
+  count as MCP servers whatever their name, the `glama.json` shape and
+  README badge each carries, the Glama listing (the Glama AI GitHub App,
+  claim, related servers, build configuration by language,
+  Auto-Release), how tools are written (25 or fewer, descriptions that
+  name siblings, annotations and output schemas), the maintenance and
+  discovery signals Glama shows, and a table of live checks. Part 2 is
+  the per-server checklist. Distilled from the audit of the 21 listed
+  servers and the 9 unlisted ones.
+- `AGENTS.md` section 15, MCP servers: every server listed, grade A on
+  the live listing, listing and access changes left to the owner.
+  `standards-sync`, the docs site, `GEMINI.md`, `REUSE.toml` and the em
+  dash gate carry the new file.
 - `IMPLEMENTATION-PLAN-TEMPLATE.md`, the sixth standard: one title form,
   fifteen sections in a fixed order (status, decisions, summary,
   commercial lens, method, findings, scorecard and 10/10 bars, ceilings,

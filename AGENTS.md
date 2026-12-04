@@ -865,3 +865,27 @@ differ, the standard wins.
 3. **Zone changes are the owner's.** Agents prepare zone, DNS, token and
    console changes and carry them out only on the owner's instruction for
    that change; they never see a token's value.
+
+---
+
+## 15. MCP Servers
+
+Every repository that ships a Model Context Protocol server follows
+`~/Code/MCP-SERVER-STANDARD.md`: which repositories count, the
+`glama.json` and README badge each carries, the Glama listing setup, how
+tools are written, and the checks that prove it. Where a server and the
+standard differ, the standard wins.
+
+1. **Every server is listed.** A repository that ships a runnable MCP
+   server, whatever its name, is listed on Glama or excluded by name in
+   the standard's section 1. The inventory is re-run before each family
+   release.
+2. **Grade A everywhere, on the live listing.** A server is done when its
+   Glama card shows licence, quality, security and maintenance A and
+   every check in the standard's section 8 passes; a merged pull request
+   is not a listing.
+3. **Listing and access changes are the owner's.** Agents prepare
+   `glama.json`, the badge, the tools and the listing text, and may set a
+   listing's build configuration in the owner's signed-in session when
+   asked. Installing the Glama GitHub App, claims, Boost and anything
+   that grants access or costs money are carried out by the owner.
