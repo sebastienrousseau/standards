@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: standards
-Upstream-Contact: Sebastien Rousseau <sebastian.rousseau@gmail.com>
+Upstream-Contact: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 Source: https://github.com/sebastienrousseau/standards
 
 Files: *

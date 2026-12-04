@@ -36,7 +36,7 @@
 
 **The standards ecosystem**
 
-- [The standards ecosystem](#the-standards-ecosystem): the seven standards, standards-sync, the dotfiles, the compliance audit
+- [The standards ecosystem](#the-standards-ecosystem): the eight standards, standards-sync, the dotfiles, the compliance audit
 
 **Library reference**
 
@@ -110,7 +110,7 @@ clone of this repository.
 make PREFIX="$HOME/.local" install
 export PATH="$HOME/.local/bin:$PATH"
 export STANDARDS_REPO="$PWD" STANDARDS_TARGETS="$PWD/build/quickstart"
-standards-sync --push     # copy the seven standards to the scratch directory
+standards-sync --push     # copy the eight standards to the scratch directory
 standards-sync --check    # every file [OK]
 ```
 
@@ -134,6 +134,7 @@ and measured across the portfolio by the compliance audit.
 | [`README-TEMPLATE.md`](README-TEMPLATE.md) | The layout of every primary README | Writing or checking a README |
 | [`PR-TEMPLATE.md`](PR-TEMPLATE.md) | The shape of every pull request description | Opening a pull request |
 | [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md) | The structure, scales and tone of every implementation plan | Planning a repository's path to 10/10 |
+| [`MCP-SERVER-STANDARD.md`](MCP-SERVER-STANDARD.md) | What counts as an MCP server, its glama.json, badge, Glama listing, tools and checks | Adding or auditing an MCP server |
 | [`WEBSITE-STANDARD.md`](WEBSITE-STANDARD.md) | Hosting, Cloudflare zone, build, SEO and checks for every website, and the per-site runbook | Launching or auditing a website |
 | `standards-sync` | Keeps every copy identical without losing an edit | `~/Code` and dotfiles upkeep |
 | [dotfiles](https://github.com/sebastienrousseau/dotfiles) | Installs the command, links `~/Code` here | A new machine |
@@ -162,7 +163,7 @@ governance, not a product with alternatives, and no comparison is claimed.
 
 ## Benchmarks
 
-This section does not apply: `standards-sync` hashes and copies seven
+This section does not apply: `standards-sync` hashes and copies eight
 small text files, and no performance claim is made.
 
 ---
@@ -212,7 +213,7 @@ standards-sync --install-hooks  # push after every commit and merge here
 
 - The default targets are one workspace's layout (`~/Code`, chezmoi
   dotfiles). Elsewhere, set `STANDARDS_TARGETS`.
-- It syncs exactly seven files. It is not a general file synchroniser.
+- It syncs exactly eight files. It is not a general file synchroniser.
 - The rules are opinionated (`0.0.x` versioning, one release pull
   request, signed-off commits). Adopt them knowingly.
 - Windows is not tested.
@@ -237,7 +238,7 @@ check, pip-audit and a reproducible-build comparison. See
 
 ## Security
 
-`standards-sync` writes only the seven standard files, into the targets it
+`standards-sync` writes only the eight standard files, into the targets it
 lists, and git hooks into this checkout. Commits and tags are signed
 (`KEYS.asc`), every Action is pinned by SHA, dependencies are locked and
 audited on every push, and releases carry checksums, an SBOM and build

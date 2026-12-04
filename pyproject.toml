@@ -8,7 +8,7 @@ description = "Keep the canonical code standards in sync with the workspace root
 readme = "README.md"
 license = "Apache-2.0 OR MIT"
 license-files = ["LICENSE-APACHE", "LICENSE-MIT"]
-authors = [{ name = "Sebastien Rousseau", email = "sebastian.rousseau@gmail.com" }]
+authors = [{ name = "Sebastien Rousseau", email = "sebastienrousseau@users.noreply.github.com" }]
 # The floor is the python3 that macOS ships (/usr/bin/python3 is 3.9): the
 # git hooks run standards-sync on whatever python3 is first on PATH.
 # docs/POLICIES.md records when it may rise.

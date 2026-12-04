@@ -17,6 +17,7 @@ identical.
 | [README template](README-TEMPLATE.md) | The layout of every primary README. |
 | [PR template](PR-TEMPLATE.md) | The shape of every pull request description. |
 | [Implementation plan template](IMPLEMENTATION-PLAN-TEMPLATE.md) | The structure, scales and tone of every repository's implementation plan. |
+| [MCP server standard](MCP-SERVER-STANDARD.md) | Which repositories count as MCP servers, their glama.json and badge, the Glama listing, tool quality and the checks behind grade A. |
 | [Website standard](WEBSITE-STANDARD.md) | Hosting, the Cloudflare zone, build, SEO, search consoles and checks for every website, with the per-site runbook. |
 
 ## Where the copies live
