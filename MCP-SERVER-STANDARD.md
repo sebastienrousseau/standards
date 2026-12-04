@@ -44,9 +44,12 @@ checklist ticked for each server.
   `static-site-generator` (crate `ssg-mcp`) both count.
 - Not counted: SDKs and transport libraries (`passmcp-sdk-*`,
   `mcp-serve`), clients and diagnostics (`passmcp`),
-  gateways and connectors that relay other servers (`tunnelward`),
+  gateways and connectors that relay other servers (`tunnelward`, and
+  `euxis` until its gateway is shown to answer `tools/list`),
   language servers over MCP artefacts (`passmcp-lsp`), and repositories
-  that vendor another repository's server (`wiserone/cloudcdn`).
+  that vendor another repository's server (`wiserone/cloudcdn`), and
+  workstation tooling whose server only audits the local machine
+  (`dotfiles`, `dot mcp serve`).
 - One listing per tool surface. A core library whose in-tree server is a
   subset of its companion server (`pain001 mcp` beside `pain001-mcp`) is
   listed once, as the companion; the core's README points to it.
@@ -93,8 +96,9 @@ Every MCP server repository carries, on its default branch:
   `version` moves with every release, in the same commit as the
   manifest. A change to `glama.json` is picked up only after the claim is
   re-run on Glama (section 3).
-- **README badge**, in the badge row, pointing at the listing's real
-  slug (a wrong slug renders "This MCP server is not listed on Glama"):
+- **README badge**, the last badge in the README template's badge row
+  (after the toolchain or Best Practices badge), pointing at the
+  listing's real slug (a wrong slug renders "This MCP server is not listed on Glama"):
 
   ```html
   <a href="https://glama.ai/mcp/servers/sebastienrousseau/{{SLUG}}"><img src="https://glama.ai/mcp/servers/sebastienrousseau/{{SLUG}}/badges/score.svg" alt="Glama MCP server score" height="28" /></a>
