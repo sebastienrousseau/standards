@@ -127,11 +127,15 @@ signed-in session:
   repository advisories) on every MCP server repository. Signing in to
   Glama with GitHub only authorises the OAuth app; without the installed
   app, GitHub-sourced maintenance rows read "data unavailable" (observed
-  on all 21 servers on 2026-12-04, with the app not installed and
-  Dependabot, CodeQL and CI running on GitHub; that the app is the cause
-  is reported by third parties and confirmed here only once rows flip
-  after installing it). Installing an app grants access, so the owner
-  does it.
+  on all 21 servers on 2026-12-04 with Dependabot, CodeQL and CI running
+  on GitHub). Installing the app and pressing "Sync Server" turned every
+  row of `pain001-mcp` to passing and its maintenance grade from B to A
+  the same day (observed). The public card lags the Admin page. The app
+  is installed for all repositories, so a new server needs no step here.
+  Installing an app grants access, so the owner does it.
+- **New listings** are submitted from "Add Server" (name, one or two
+  sentences, the repository URL) and wait for Glama's review; the
+  Dockerfile tab is set once the listing is approved.
 - **Claimed and verified.** "Author verified" on the Discovery score
   page. Re-run the claim after any `glama.json` change.
 - **Listing tab.** Display name as in `glama.json`; one to three
