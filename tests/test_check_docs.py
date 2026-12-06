@@ -10,7 +10,17 @@ from pathlib import Path
 import check_docs
 import pytest
 
-FILES = ("README.md", "README-TEMPLATE.md", "PR-TEMPLATE.md", "pyproject.toml", "CITATION.cff", "CHANGELOG.md")
+FILES = (
+    "README.md",
+    "README-TEMPLATE.md",
+    "PR-TEMPLATE.md",
+    "pyproject.toml",
+    "CITATION.cff",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "ROADMAP.md",
+    "AGENTS.md",
+)
 
 
 @pytest.fixture
@@ -21,6 +31,8 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (tmp_path / ".github").mkdir()
     shutil.copy(root / ".github" / "pull_request_template.md", tmp_path / ".github")
     (tmp_path / "docs").mkdir()
+    for name in ("ARCHITECTURE.md", "ASSURANCE.md"):
+        shutil.copy(root / "docs" / name, tmp_path / "docs" / name)
     monkeypatch.setattr(check_docs, "ROOT", tmp_path)
     return tmp_path
 
@@ -63,3 +75,34 @@ def test_site_author_link(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     (tmp_path / "b.html").write_text("no link")
     assert check_docs.main(["--site", str(tmp_path)]) == 1
     assert capsys.readouterr().out == "b.html: no author link\n"
+
+
+def test_standard_count(repo: Path) -> None:
+    assert check_docs.count_errors() == []
+    security = repo / "SECURITY.md"
+    security.write_text(security.read_text() + "\nIt copies the six standard files.\n")
+    errors = check_docs.count_errors()
+    assert len(errors) == 1
+    assert "SECURITY.md:" in errors[0]
+    assert "'six standard files'; there are eight standard files" in errors[0]
+
+
+def test_agent_rules(repo: Path) -> None:
+    assert check_docs.rule_errors() == []
+    agents = repo / "AGENTS.md"
+    agents.write_text(agents.read_text().replace("commented out", "removed").replace("the human's reason", "a reason"))
+    errors = check_docs.rule_errors()
+    assert len(errors) == 2
+    assert "1.6 names the ways a check is weakened; missing ['commented out']" in errors[0]
+    assert '10.9 says what a recorded lesson carries; missing ["the human\'s reason"]' in errors[1]
+
+
+def test_session_and_agent_rules(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    agents.write_text(text.replace("tmux new-session -A -s", "tmux new").replace("| Agent | Reads |", "| Tool |"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 10.1 names each session after its repository",
+        "AGENTS.md: 10.2 keeps the agent parity table",
+    ]

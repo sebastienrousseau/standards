@@ -7,10 +7,36 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
-## [Unreleased]
+## [0.0.17] - 2026-12-06
 
 ### Added
 
+- `AGENTS.md` section 10.2, every agent runs the standards: each agent's
+  instruction file leads to `AGENTS.md` (a `CLAUDE.md` imports it, since
+  Claude Code reads a project's `AGENTS.md` only without one); every agent
+  runs with the policy hook (`dot cli hook install`); one gate and an
+  `Assisted-by: <agent>:<model>` trailer for every agent; and a parity
+  table of the agents allowed (Claude Code, Codex, Antigravity `agy`,
+  Gemini CLI), each cell checked against the agent's own binary or help.
+  `check_docs.py` fails if 10.1 or 10.2 loses a rule.
+- `AGENTS.md` 1.6 names every way a check gets weakened besides feeding a
+  list (a test skipped or deleted, an assertion changed to match wrong
+  output, a threshold lowered, a strict mode loosened, a check disabled or
+  commented out); sections 2 and 9 put a failure down to existing code
+  only with the commit that introduced it; 10.9 says what a recorded
+  lesson must carry (the human's reason, no relaxed invariant, two
+  repositories or sessions before it changes the shared standard).
+  `check_docs.py` fails if any of these goes missing. The ideas come from
+  `UnpaidAttention/claude-code-ultimate-sdlc-framework` (MIT), re-written
+  in these standards' words.
+- `AGENTS.md` section 10.1, one named session per repository: every agent
+  session (Claude Code, Codex, `agy`, Gemini CLI or any other) runs in a
+  tmux session named after its repository's directory
+  (`tmux new-session -A -s <name>`), names itself the same where the agent
+  can (`/rename <name>` in Claude Code), keeps remote access on
+  (`/remote-control`), and hands work for another
+  repository to the session named after it; a handover is a request,
+  never a permission.
 - `MCP-SERVER-STANDARD.md`, the eighth standard: which repositories
   count as MCP servers whatever their name, the `glama.json` shape and
   README badge each carries, the Glama listing (the Glama AI GitHub App,
@@ -63,6 +89,17 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Changed
 
+- Dependencies: `astral-sh/setup-uv` 10.4.0 to 10.4.2 and
+  `actions/setup-node` 7.1.0 to 7.2.0 (Dependabot #27); shtab 1.13.0 to
+  1.14.0 in the dev tools (Dependabot #28).
+- One scale and no em dashes in the standards: the REPO-STANDARD.md
+  rubric defines 0 (nothing exists) and says a category that does not
+  apply is n/a, left out of the average, matching the plan template's 0
+  to 10; the 24 em dashes in `AGENTS.md` and `REPO-STANDARD.md` are gone,
+  and the Makefile's em dash gate covers all eight standard files.
+- `KEYS.asc` lists the two Secretive (ECDSA) signing keys registered on
+  GitHub, for the MacBook Pro and the MacBook Neo, with the five ed25519
+  keys; release tags from 0.0.17 are signed with them.
 - AGENTS.md section 4: a branding or signature footer is named as
   boilerplate a commit message or pull request must not carry (a line the
   same on every commit informs no reader, and its `---` makes `git am`
@@ -70,6 +107,17 @@ All notable changes to Standards are recorded here, in the form of
   house convention, not the Linux kernel's (the kernel removed it on
   2026-10-14), and is kept to the user's own repositories; forks and
   upstream contributions follow the upstream's policy.
+
+### Fixed
+
+- The count of standard files reads eight everywhere: `README.md` (the
+  demo's alt text and the capabilities table), `SECURITY.md`, `ROADMAP.md`
+  and `docs/ASSURANCE.md` still said five or seven. `check_docs.py` now
+  fails any count in those documents that differs from the files
+  `standards-sync` carries.
+- `MCP-SERVER-STANDARD.md`: the Go build step installs
+  `ca-certificates` with `golang-go`, so `GOTOOLCHAIN=auto` and module
+  downloads can verify HTTPS on `debian:trixie-slim`.
 
 ## [0.0.16] - 2026-11-27
 

@@ -151,7 +151,7 @@ signed-in session:
   | :--- | :--- | :--- |
   | Python | `["uv venv --python 3.12 /opt/venv", "uv pip install --python /opt/venv/bin/python ."]` | `["mcp-proxy", "--", "/opt/venv/bin/python", "-m", "<package>.server"]` |
   | Rust | `["apt-get update && apt-get install -y --no-install-recommends build-essential && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh -s -- -y --profile minimal && . $HOME/.cargo/env && cargo install --path . --root /opt/<name> --locked"]` | `["mcp-proxy", "--", "/opt/<name>/bin/{{BIN}}"]` |
-  | Go | `["apt-get update && apt-get install -y --no-install-recommends golang-go && rm -rf /var/lib/apt/lists/*", "GOTOOLCHAIN=auto CGO_ENABLED=0 go build -trimpath -o /usr/local/bin/{{BIN}} ./cmd/{{BIN}}"]` | `["mcp-proxy", "--", "/usr/local/bin/{{BIN}}", "<serve args>"]` |
+  | Go | `["apt-get update && apt-get install -y --no-install-recommends golang-go ca-certificates && rm -rf /var/lib/apt/lists/*", "GOTOOLCHAIN=auto CGO_ENABLED=0 go build -trimpath -o /usr/local/bin/{{BIN}} ./cmd/{{BIN}}"]` | `["mcp-proxy", "--", "/usr/local/bin/{{BIN}}", "<serve args>"]` |
   | Node | `["npm ci --omit=dev --ignore-scripts"]` | `["mcp-proxy", "--", "node", "<entry>.js"]` |
 
   The environment-variables schema lists every variable the server reads,
