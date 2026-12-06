@@ -71,6 +71,12 @@ All notable changes to Standards are recorded here, in the form of
   2026-10-14), and is kept to the user's own repositories; forks and
   upstream contributions follow the upstream's policy.
 
+### Fixed
+
+- `MCP-SERVER-STANDARD.md`: the Go build step installs
+  `ca-certificates` with `golang-go`, so `GOTOOLCHAIN=auto` and module
+  downloads can verify HTTPS on `debian:trixie-slim`.
+
 ## [0.0.16] - 2026-11-27
 
 ### Added
