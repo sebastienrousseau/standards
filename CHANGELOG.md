@@ -11,6 +11,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Added
 
+- `AGENTS.md` 1.6 names every way a check gets weakened besides feeding a
+  list (a test skipped or deleted, an assertion changed to match wrong
+  output, a threshold lowered, a strict mode loosened, a check disabled or
+  commented out); sections 2 and 9 put a failure down to existing code
+  only with the commit that introduced it; 10.9 says what a recorded
+  lesson must carry (the human's reason, no relaxed invariant, two
+  repositories or sessions before it changes the shared standard).
+  `check_docs.py` fails if any of these goes missing. The ideas come from
+  `UnpaidAttention/claude-code-ultimate-sdlc-framework` (MIT), re-written
+  in these standards' words.
 - `AGENTS.md` section 10.1, one named session per repository: every agent
   session (Claude Code, Codex, `agy`, Gemini CLI or any other) runs in a
   tmux session named after its repository's directory

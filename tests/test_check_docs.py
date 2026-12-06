@@ -19,6 +19,7 @@ FILES = (
     "CHANGELOG.md",
     "SECURITY.md",
     "ROADMAP.md",
+    "AGENTS.md",
 )
 
 
@@ -84,3 +85,13 @@ def test_standard_count(repo: Path) -> None:
     assert len(errors) == 1
     assert "SECURITY.md:" in errors[0]
     assert "'six standard files'; there are eight standard files" in errors[0]
+
+
+def test_agent_rules(repo: Path) -> None:
+    assert check_docs.rule_errors() == []
+    agents = repo / "AGENTS.md"
+    agents.write_text(agents.read_text().replace("commented out", "removed").replace("the human's reason", "a reason"))
+    errors = check_docs.rule_errors()
+    assert len(errors) == 2
+    assert "1.6 names the ways a check is weakened; missing ['commented out']" in errors[0]
+    assert '10.9 says what a recorded lesson carries; missing ["the human\'s reason"]' in errors[1]

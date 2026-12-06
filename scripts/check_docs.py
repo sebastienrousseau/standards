@@ -30,6 +30,13 @@ NUMBERS = ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten
 STANDARD_COUNT = re.compile(
     r"\b(" + "|".join(NUMBERS) + r") (?:canonical |Markdown |standard )?(?:standards|files)\b", re.IGNORECASE
 )
+# Rules AGENTS.md must keep stating: (section heading prefix, rule, phrases).
+RULES = (
+    ("## 1.", "1.6 names the ways a check is weakened", ("skipped or deleted", "lowered", "commented out")),
+    ("## 2.", "2 requires proof before blaming existing code", ("the commit that introduced it",)),
+    ("## 9.", "9 requires the introducing commit", ("the commit that introduced it",)),
+    ("## 10.", "10.9 says what a recorded lesson carries", ("the human's reason", "two repositories or sessions")),
+)
 COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 
 
@@ -79,6 +86,24 @@ def gh_field_errors() -> list[str]:
     return errors
 
 
+def _section(text: str, prefix: str) -> str:
+    """The text of the level-2 section whose heading starts with prefix."""
+    match = re.search(rf"(?ms)^{re.escape(prefix)}.*?(?=^## |\Z)", text)
+    return match.group(0) if match else ""
+
+
+def rule_errors() -> list[str]:
+    """AGENTS.md still states each rule in RULES, in its section."""
+    agents = _read("AGENTS.md")
+    errors = []
+    for prefix, rule, phrases in RULES:
+        section = _section(agents, prefix)
+        missing = [p for p in phrases if p not in section]
+        if missing:
+            errors.append(f"AGENTS.md: {rule}; missing {missing}")
+    return errors
+
+
 def count_errors() -> list[str]:
     """A count of the standard files names as many as standards-sync carries."""
     want = NUMBERS[len(STANDARD_FILES) - 2]
@@ -107,7 +132,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.site:
         errors = site_errors(args.site)
     else:
-        errors = readme_errors() + template_errors() + version_errors() + gh_field_errors() + count_errors()
+        checks = (readme_errors, template_errors, version_errors, gh_field_errors, count_errors, rule_errors)
+        errors = [error for check in checks for error in check()]
     for error in errors:
         print(error)
     if not errors:

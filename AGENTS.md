@@ -126,6 +126,11 @@ starting the requested work.
      or ignore list to make a failing check pass. Fix the cause. A baseline
      (for example a complexity baseline) is only ever regenerated to record an
      improvement, never to absorb a regression.
+   - Do not weaken a check any other way either: a test skipped or deleted,
+     an assertion changed to match wrong output, a threshold or floor
+     lowered, a strict mode loosened, a check or component disabled or
+     commented out to get past an error. Each silences a failing check; fix
+     the cause instead, or report why it cannot be fixed.
    - Validators' own allowlists, legal texts (`LICENSE*`, `NOTICE`), and
      signing keys are left alone unless the task is explicitly about them.
 
@@ -217,6 +222,10 @@ starting the requested work.
   - State what could not be done: a test that could not run, a platform not
     tried, a reproducer that could not be built. An unverified claim reported
     as verified costs the reviewer more than the work saved.
+  - Blame existing code only with proof. A failure is put down to code
+    that was already there only by naming the commit that introduced it
+    (`git log -S`, `git bisect`) and showing it fail on that commit;
+    without that, it is the change's own failure.
 
 ---
 
@@ -642,7 +651,8 @@ adapted from the Linux kernel's rules for AI coding assistants.
 3. **Prove it is real.** For anything beyond a trivial bug, write a
    reproducer: a failing test, or a script and its output. If the bug cannot
    be reproduced, stop and say so; an unverified bug report is usually wrong,
-   and it costs a maintainer the time to find that out.
+   and it costs a maintainer the time to find that out. A bug attributed to
+   older code names the commit that introduced it.
 4. **Fix it.** An agent able to find a bug is almost always able to fix it,
    and a fix written in the same session, with the reasoning still at hand,
    is more accurate. Finding without fixing is the rare exception.
@@ -706,6 +716,13 @@ append-only. Source: <https://code.claude.com/docs/en/prompt-caching>.
    step that agents in a repository keep finding by failure goes into that
    repository's `AGENTS.md`, so the next session reads it instead of paying
    to find it again.
+   An entry records the human's reason in their own words and is not
+   written without one. It never relaxes an invariant in §1 or a gate: that
+   is a change to the standard, made by pull request. A lesson becomes a
+   change to these shared standards only when two repositories or sessions
+   show it, and the agent proposes it as a pull request to `standards` for
+   the human to merge.
+
 10. **Session hooks fail open.** A hook or plugin that runs in every session
     never blocks it on its own error, says what it did in one line, and
     can be undone; the names of the state it keeps are a compatibility
