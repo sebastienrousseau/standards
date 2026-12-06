@@ -772,6 +772,40 @@ of changing that repository itself.
    the user's approval, and an action one session was refused is not
    passed to another to carry out.
 
+### 10.2 Every agent runs the standards
+
+These standards bind every agent the same way, whichever it is. An agent
+that cannot meet a rule below does not work on the portfolio until it can.
+
+1. **Every agent loads `AGENTS.md`.** Each agent's own instruction file
+   leads to the standards: the user-level file it reads in every session
+   points to `~/Code/AGENTS.md`, and in every repository it reads the
+   repository's `AGENTS.md`. A file under another name imports or points
+   to `AGENTS.md`; it never holds a copy. Claude Code loads a project's
+   `AGENTS.md` only when the project has no `CLAUDE.md`, so a repository
+   with a `CLAUDE.md` imports it there (`@AGENTS.md`) or sets
+   `instructionFiles` to load both.
+2. **Hooks enforce what text cannot.** Every agent runs with the
+   portfolio's policy hook installed before its first tool call (in the
+   dotfiles: `dot cli hook install`), so the credential floor and the
+   policy apply whatever the agent remembers of its instructions.
+3. **One gate for every agent.** Whatever the agent, its work lands the
+   same way: on a branch (§3), through the pull request template and the
+   repository's single gate (§2), and to the human for merging (§4). Its
+   commits carry `Assisted-by: <agent>:<model>`, so the history shows which
+   agent did what. No agent is exempt.
+4. **The parity table lists the agents allowed.** A new agent is added
+   here, every column filled from its documentation or by checking it,
+   before it works on the portfolio. Where it cannot do what a column
+   asks, the cell says what it does instead.
+
+| Agent | Reads | Session name (10.1) | Remote access (10.1) | Policy hook |
+| :--- | :--- | :--- | :--- | :--- |
+| Claude Code | `CLAUDE.md`; a project's `AGENTS.md` only without a `CLAUDE.md` (else `@AGENTS.md` or `instructionFiles`) | `claude --name`, `/rename` | `--remote-control`, `/remote-control` | `dot cli hook install` |
+| Codex | `AGENTS.md`, `AGENTS.override.md` | named sessions | `codex remote-control` (experimental) | `dot cli hook install` |
+| Antigravity (`agy`) | `AGENTS.md`, `GEMINI.md`, `.agents/rules` | none: the tmux name | `agy --remote-control` | its own `.agents/hooks`; not yet wired by `dot cli hook install` |
+| Gemini CLI | `GEMINI.md` | none: the tmux name | none: the tmux name | `dot cli hook install` |
+
 ---
 
 ## 11. Dependencies: Build It Ourselves

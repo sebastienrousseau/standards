@@ -11,6 +11,14 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Added
 
+- `AGENTS.md` section 10.2, every agent runs the standards: each agent's
+  instruction file leads to `AGENTS.md` (a `CLAUDE.md` imports it, since
+  Claude Code reads a project's `AGENTS.md` only without one); every agent
+  runs with the policy hook (`dot cli hook install`); one gate and an
+  `Assisted-by: <agent>:<model>` trailer for every agent; and a parity
+  table of the agents allowed (Claude Code, Codex, Antigravity `agy`,
+  Gemini CLI), each cell checked against the agent's own binary or help.
+  `check_docs.py` fails if 10.1 or 10.2 loses a rule.
 - `AGENTS.md` 1.6 names every way a check gets weakened besides feeding a
   list (a test skipped or deleted, an assertion changed to match wrong
   output, a threshold lowered, a strict mode loosened, a check disabled or
