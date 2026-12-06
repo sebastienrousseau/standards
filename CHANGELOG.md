@@ -63,6 +63,9 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Changed
 
+- `KEYS.asc` lists the two Secretive (ECDSA) signing keys registered on
+  GitHub, for the MacBook Pro and the MacBook Neo, with the five ed25519
+  keys; release tags from 0.0.17 are signed with them.
 - AGENTS.md section 4: a branding or signature footer is named as
   boilerplate a commit message or pull request must not carry (a line the
   same on every commit informs no reader, and its `---` makes `git am`
