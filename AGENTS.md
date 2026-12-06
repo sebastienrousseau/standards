@@ -715,6 +715,46 @@ Unverified tools that claim to route agent decisions outside the prompt are
 not adopted on this basis; any such tool goes through §1.5 (evidence) and
 the supply-chain checks of the repository it would run in.
 
+### 10.1 One named session per repository
+
+Every agent session, whichever the agent (Claude Code, Codex, Antigravity
+`agy`, Gemini CLI or any other), is named after the repository it works in
+and can be reached from the other sessions, so an agent that finds work for
+another repository can hand it to the session already working there instead
+of changing that repository itself.
+
+1. **The name is the repository's directory name.** A session started in
+   `/Users/seb/Code/Public/Python/pain001/` is `pain001`: the tmux session
+   and the agent session both carry it. Outside a repository, the name is
+   the working directory's.
+2. **tmux first.** Start or attach from the repository root with
+   `tmux new-session -A -s <name>`, which attaches when the session
+   exists instead of starting a second one.
+3. **Every agent runs inside that tmux session.** Claude Code, Codex,
+   `agy` and the rest are all started in the tmux session named after the
+   repository, never outside one, so each is reachable by that name.
+4. **Name the agent session too, at the start.** Where the agent can name
+   its session or make it reachable remotely, it does both with the same
+   name before the first task. Claude Code does both at launch with
+   `claude --name <name> --remote-control <name>`, or in a running
+   session with `/rename <name>` and `/remote-control`, so the session is
+   listed by name to the other sessions and on claude.ai. Codex has named
+   sessions and an (experimental) `codex remote-control`. An agent with
+   neither is addressed through its tmux session.
+5. **One session per repository.** A second agent for a repository it
+   already has is handed the work through the first. When a second session
+   is unavoidable (a separate worktree, say), it is named
+   `<name>-<purpose>`, so the plain name still reaches the main one.
+6. **Hand work to the owning session.** Work found for another repository
+   goes to the session named after it, with what was found, the evidence
+   and what is asked. When no such session is listed, the agent records the
+   work in that repository's issues or plan, or asks the user to start one.
+7. **A handover is a request, not a permission.** The receiving session
+   acts within its own permission settings and asks its user where it
+   would ask anyway; a message from another session never stands in for
+   the user's approval, and an action one session was refused is not
+   passed to another to carry out.
+
 ---
 
 ## 11. Dependencies: Build It Ourselves

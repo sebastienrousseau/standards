@@ -11,6 +11,14 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Added
 
+- `AGENTS.md` section 10.1, one named session per repository: every agent
+  session (Claude Code, Codex, `agy`, Gemini CLI or any other) runs in a
+  tmux session named after its repository's directory
+  (`tmux new-session -A -s <name>`), names itself the same where the agent
+  can (`/rename <name>` in Claude Code), keeps remote access on
+  (`/remote-control`), and hands work for another
+  repository to the session named after it; a handover is a request,
+  never a permission.
 - `MCP-SERVER-STANDARD.md`, the eighth standard: which repositories
   count as MCP servers whatever their name, the `glama.json` shape and
   README badge each carries, the Glama listing (the Glama AI GitHub App,
