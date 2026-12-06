@@ -71,6 +71,11 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Changed
 
+- One scale and no em dashes in the standards: the REPO-STANDARD.md
+  rubric defines 0 (nothing exists) and says a category that does not
+  apply is n/a, left out of the average, matching the plan template's 0
+  to 10; the 24 em dashes in `AGENTS.md` and `REPO-STANDARD.md` are gone,
+  and the Makefile's em dash gate covers all eight standard files.
 - `KEYS.asc` lists the two Secretive (ECDSA) signing keys registered on
   GitHub, for the MacBook Pro and the MacBook Neo, with the five ed25519
   keys; release tags from 0.0.17 are signed with them.

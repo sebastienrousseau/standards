@@ -1,4 +1,4 @@
-# AGENTS.md — Code Repositories Standard
+# AGENTS.md: Code Repositories Standard
 
 Invariants and guidelines for AI-assisted development across all repositories in `~/Code` (`Public`, `Private`, `Work`, `Forks`). Read this before modifying any code.
 
@@ -307,7 +307,7 @@ starting the requested work.
      - In `.goreleaser.yaml`, `release.name_template` must be explicitly defined as `"{{ .ProjectName }} {{ .Version }}"` so default tag templates (`v<VERSION>`) are never produced by automation.
   3. **Tone of Voice & Character Prohibitions**:
      - Direct, human, concrete, friendly, explaining WHAT and WHY without marketing fluff, adjectives, or AI filler.
-     - Zero em dashes (`—`) anywhere in release titles or bodies; use commas, colons, parentheses, or spaced hyphens.
+     - Zero em dashes (U+2014) anywhere in release titles or bodies; use commas, colons, parentheses, or spaced hyphens.
   4. **Exact Section Hierarchy**:
      1. `## Highlights ⭐️`: 2 to 4 bullets (`* **<Headline>**: <one or two plain sentences>`). May include a family alignment note (e.g. `* **In lockstep with <project> <version>**, the family's Nth release.`).
      2. `## What's Changed`: `* <PR title> by @<author> in <PR URL>` (generated via GitHub API). A tag with no pull requests before it lists its commits in the same shape: `* <subject> by @<author> in <commit URL>`.
@@ -338,7 +338,7 @@ starting the requested work.
 
 - **Header**: `<type>: <subject>` (maximum 50 characters, imperative mood).
   - Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
-- **Body**: Explain WHAT and WHY (not HOW) — wrap strictly at 72 characters.
+- **Body**: Explain WHAT and WHY (not HOW); wrap strictly at 72 characters.
 - **Footer**: Reference issues or breaking changes (`Fixes #123`, `BREAKING CHANGE: description`).
 - **Signing & Hooks**: Repositories use SSH commit signing (`commit.gpgsign=true`) and signoffs (`format.signoff=true`). Keep commits atomic and working trees clean.
   - A commit signature proves which key made the commit. A `Signed-off-by:`
@@ -391,7 +391,7 @@ starting the requested work.
   with a blank line (a single newline soft-wraps into one paragraph in
   Markdown, so the blank line is what puts each on its own line). Not a
   descriptive paragraph above the Highlights. Write like a person: direct, concrete, no filler, no AI tells.
-  Never use the em dash character (`—`) anywhere in a PR body; use a comma, a
+  Never use the em dash character (U+2014) anywhere in a PR body; use a comma, a
   colon, parentheses, or a spaced hyphen instead. When opening a PR to an external
   upstream repository maintained by someone else, open with a bare-name greeting
   to the upstream maintainer on its own line, exactly `Hi <name>,` with no thanks
@@ -403,13 +403,13 @@ starting the requested work.
   the user's own fork is the source of truth, and changes reach upstream only
   through it, in this exact order:
   1. Open the change as a PR against the fork (`origin`, the user's repo).
-  2. Merge it into the fork's default branch — only on the user's explicit
+  2. Merge it into the fork's default branch, only on the user's explicit
      instruction for that specific PR (Merge Authority above still holds).
   3. Only then open the equivalent PR to the upstream repository, from the
      same head branch (so do not delete that branch on merge).
 
   Never open the upstream PR before the fork PR is merged, and never merge the
-  upstream PR — merging into another project's repository is the upstream
+  upstream PR: merging into another project's repository is the upstream
   maintainer's decision, not the user's and not the agent's, even if asked.
   Issues are filed on the fork only, never upstream.
 
