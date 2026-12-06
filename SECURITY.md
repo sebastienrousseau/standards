@@ -22,7 +22,7 @@ Only the latest release is supported; a fix ships as the next `0.0.x`.
 
 ## Scope
 
-`standards-sync` writes the five standard files into `~/Code` and the
+`standards-sync` writes the eight standard files into `~/Code` and the
 dotfiles, and git hooks into this checkout. In scope: anything that makes
 it write outside those paths, overwrite a file edited in place without
 `--force`, or run code it was not asked to. A rule in the standards that

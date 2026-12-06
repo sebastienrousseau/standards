@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/standards/main/.github/demo.gif" alt="standards-sync pushing the five standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/standards/main/.github/demo.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
 </p>
 
 ---
@@ -145,7 +145,7 @@ and measured across the portfolio by the compliance audit.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Standards | Seven canonical files, released together | Stable |
+| Standards | Eight canonical files, released together | Stable |
 | Sync | Drift check with diffs | Stable |
 | Sync | Push that keeps edits made in place | Stable |
 | Sync | Pull that adopts a `~/Code` edit | Stable |

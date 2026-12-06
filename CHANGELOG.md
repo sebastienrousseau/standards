@@ -84,6 +84,11 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Fixed
 
+- The count of standard files reads eight everywhere: `README.md` (the
+  demo's alt text and the capabilities table), `SECURITY.md`, `ROADMAP.md`
+  and `docs/ASSURANCE.md` still said five or seven. `check_docs.py` now
+  fails any count in those documents that differs from the files
+  `standards-sync` carries.
 - `MCP-SERVER-STANDARD.md`: the Go build step installs
   `ca-certificates` with `golang-go`, so `GOTOOLCHAIN=auto` and module
   downloads can verify HTTPS on `debian:trixie-slim`.

@@ -18,12 +18,19 @@ import re
 import sys
 from pathlib import Path
 
+from sync import STANDARD_FILES
+
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = "standards"
 AUTHOR_LINK = '<a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>'
 HEADING = re.compile(r"^## (.+?)\s*$", re.MULTILINE)
 TOKEN = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 GH_TITLE_FIELD = re.compile(r"gh release view[^`\n]*--json[^`\n]*\btitle\b")
+NUMBERS = ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+STANDARD_COUNT = re.compile(
+    r"\b(" + "|".join(NUMBERS) + r") (?:canonical |Markdown |standard )?(?:standards|files)\b", re.IGNORECASE
+)
+COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 
 
 def _read(name: str) -> str:
@@ -72,6 +79,18 @@ def gh_field_errors() -> list[str]:
     return errors
 
 
+def count_errors() -> list[str]:
+    """A count of the standard files names as many as standards-sync carries."""
+    want = NUMBERS[len(STANDARD_FILES) - 2]
+    errors = []
+    for name in COUNTED_DOCS:
+        for number, line in enumerate(_read(name).splitlines(), 1):
+            for match in STANDARD_COUNT.finditer(line):
+                if match.group(1).lower() != want:
+                    errors.append(f"{name}:{number}: '{match.group(0)}'; there are {want} standard files")
+    return errors
+
+
 def site_errors(site: Path) -> list[str]:
     """Every built page carries the author link."""
     pages = sorted(site.rglob("*.html"))
@@ -88,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.site:
         errors = site_errors(args.site)
     else:
-        errors = readme_errors() + template_errors() + version_errors() + gh_field_errors()
+        errors = readme_errors() + template_errors() + version_errors() + gh_field_errors() + count_errors()
     for error in errors:
         print(error)
     if not errors:
