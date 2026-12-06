@@ -7,7 +7,7 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
-## [Unreleased]
+## [0.0.17] - 2026-12-06
 
 ### Added
 
@@ -89,6 +89,9 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Changed
 
+- Dependencies: `astral-sh/setup-uv` 10.4.0 to 10.4.2 and
+  `actions/setup-node` 7.1.0 to 7.2.0 (Dependabot #27); shtab 1.13.0 to
+  1.14.0 in the dev tools (Dependabot #28).
 - One scale and no em dashes in the standards: the REPO-STANDARD.md
   rubric defines 0 (nothing exists) and says a category that does not
   apply is n/a, left out of the average, matching the plan template's 0
