@@ -741,7 +741,7 @@ another repository can hand it to the session already working there instead
 of changing that repository itself.
 
 1. **The name is the repository's directory name.** A session started in
-   `/Users/seb/Code/Public/Python/pain001/` is `pain001`: the tmux session
+   `~/Code/Public/Python/pain001/` is `pain001`: the tmux session
    and the agent session both carry it. Outside a repository, the name is
    the working directory's.
 2. **tmux first.** Start or attach from the repository root with

@@ -7,6 +7,12 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [0.0.18] - 2026-12-07
+
+### Fixed
+
+- `AGENTS.md` section 10.1.1: replaced the hardcoded `/Users/seb/Code/Public/Python/pain001/` example with `~/Code/Public/Python/pain001/` so the standard stays portable across macOS and Linux and passes downstream path-hygiene hooks when mirrored by `standards-sync`.
+
 ## [0.0.17] - 2026-12-06
 
 ### Added
@@ -433,6 +439,9 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.18]: https://github.com/sebastienrousseau/standards/compare/v0.0.17...v0.0.18
+[0.0.17]: https://github.com/sebastienrousseau/standards/compare/v0.0.16...v0.0.17
+[0.0.16]: https://github.com/sebastienrousseau/standards/compare/v0.0.15...v0.0.16
 [0.0.15]: https://github.com/sebastienrousseau/standards/compare/v0.0.14...v0.0.15
 [0.0.14]: https://github.com/sebastienrousseau/standards/compare/v0.0.13...v0.0.14
 [0.0.13]: https://github.com/sebastienrousseau/standards/compare/v0.0.12...v0.0.13
