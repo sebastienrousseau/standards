@@ -2,8 +2,15 @@
 <!--
 README template. Global rules: see ~/Code/AGENTS.md and ~/Code/REPO-STANDARD.md.
 Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5
-Every image (logo, demo) uses an absolute https URL so it renders on PyPI,
-crates.io, npm and other registries, which do not resolve relative paths.
+Every image (logo, demo, screenshot) comes only from cloudcdn.pro, never
+from raw.githubusercontent.com or a path in the repository: an absolute
+https URL renders on PyPI, crates.io, npm and other registries, which do
+not resolve relative paths. Only the badge row loads from the badge
+services. {{CDN_PROJECT}} is the project's folder on cloudcdn.pro,
+clients/{{CDN_PROJECT}}/ in sebastienrousseau/cloudcdn.pro, normally the
+repository name. The demo GIF's source is .github/demo.gif, which
+`make demo` renders; each release publishes it to cloudcdn.pro as
+clients/{{CDN_PROJECT}}/v1/images/demo.gif.
 The Glama badge is for MCP server repositories only (MCP-SERVER-STANDARD.md
 section 2), always last in the badge row; other repositories delete that line.
 -->
@@ -29,7 +36,7 @@ section 2), always last in the badge row; other repositories delete that line.
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/{{REPO_SLUG}}/main/.github/demo.gif" alt="{{DEMO_ALT_TEXT}}" width="100%" />
+  <img src="https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo.gif" alt="{{DEMO_ALT_TEXT}}" width="100%" />
 </p>
 
 ---

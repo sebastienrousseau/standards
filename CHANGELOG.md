@@ -7,6 +7,25 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [0.0.19] - 2026-12-08
+
+### Changed
+
+- `README-TEMPLATE.md` loads the demo GIF from cloudcdn.pro,
+  `https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo.gif`, instead of
+  `raw.githubusercontent.com`. Its header comment says every image comes
+  only from cloudcdn.pro, never from `raw.githubusercontent.com` or a
+  path in the repository, defines the new `{{CDN_PROJECT}}` placeholder
+  (the project's folder on cloudcdn.pro, normally the repository name),
+  and says `.github/demo.gif` stays the source `make demo` renders and
+  each release publishes to cloudcdn.pro.
+- `AGENTS.md` section 7.1.1 states the same: the demo block serves the
+  GIF from cloudcdn.pro, and `.github/demo.gif` is published there at
+  each release as `clients/<project>/v1/images/demo.gif`.
+- This repository's README loads its logo and demo from
+  `cloudcdn.pro/standards/v1/`, which `sebastienrousseau/cloudcdn.pro`
+  serves from its next release.
+
 ## [0.0.18] - 2026-12-07
 
 ### Fixed

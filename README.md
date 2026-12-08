@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/standards/main/.github/logo.svg" alt="standards logo" width="128" />
+  <img src="https://cloudcdn.pro/standards/v1/logos/standards.svg" alt="standards logo" width="128" />
 </p>
 
 <h1 align="center">standards</h1>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/standards/main/.github/demo.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
+  <img src="https://cloudcdn.pro/standards/v1/images/demo.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
 </p>
 
 ---
