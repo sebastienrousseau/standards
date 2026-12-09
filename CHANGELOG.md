@@ -11,6 +11,33 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Changed
 
+- Implementation plans follow one shape, modelled on the draft audit:
+  `IMPLEMENTATION-PLAN-TEMPLATE.md` is rewritten. The title is exactly
+  `<repo> - Plan` (was `<Project> Implementation Plan`), headings are
+  numbered Title Case, and the 14 sections run Status, Decisions,
+  Snapshot, Commercial Lens, Scored Audit, Findings, The Plan, Risks and
+  Trade-offs, Not to Build, Definition of Done, Method and Evidence,
+  Family Members, Sources and Plan History.
+- Plans carry two scorecards on one 0 to 10 scale: the Engineering
+  Scorecard (Architecture and Features, Performance and Resources,
+  Security and Supply Chain, Verification and Reliability, Product, DX
+  and Observability), drawn as bars in the header, and the eight
+  `REPO-STANDARD.md` categories in section 5. Every score names who
+  scored it and when.
+- Plan items are marked Kept, Modified, Added or Cut against the previous
+  plan and carry a Title Case state (Done, Partial, Next, Open, Blocked,
+  Dropped); findings carry a severity and a provenance (Verified, Read,
+  Claimed, Inferred, Unverified).
+- One plan per product family, in the lead repository; `AGENTS.md`
+  section 13 says so and adds an alphabetical index of every plan and
+  public repository, `docs/PLANS.md`.
+
+### Added
+
+- `docs/templates/implementation-plan.html`: the rendering every
+  `<repo> - Plan` artifact uses, with the scorecard bars, the section
+  links and the label pills.
+
 - `README-TEMPLATE.md` loads the demo GIF from cloudcdn.pro,
   `https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo-{{DEMO_VERSION}}.gif`,
   instead of `raw.githubusercontent.com`. Its header comment says every

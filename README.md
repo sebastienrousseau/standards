@@ -133,7 +133,7 @@ and measured across the portfolio by the compliance audit.
 | [`REPO-STANDARD.md`](REPO-STANDARD.md) | The eight-category scorecard and its phases | Rating and raising a repository |
 | [`README-TEMPLATE.md`](README-TEMPLATE.md) | The layout of every primary README | Writing or checking a README |
 | [`PR-TEMPLATE.md`](PR-TEMPLATE.md) | The shape of every pull request description | Opening a pull request |
-| [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md) | The structure, scales and tone of every implementation plan | Planning a repository's path to 10/10 |
+| [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md) | The title, sections, two scorecards, labels and tone of every `<repo> - Plan` | Planning a repository's path to 10/10 |
 | [`MCP-SERVER-STANDARD.md`](MCP-SERVER-STANDARD.md) | What counts as an MCP server, its glama.json, badge, Glama listing, tools and checks | Adding or auditing an MCP server |
 | [`WEBSITE-STANDARD.md`](WEBSITE-STANDARD.md) | Hosting, Cloudflare zone, build, SEO and checks for every website, and the per-site runbook | Launching or auditing a website |
 | `standards-sync` | Keeps every copy identical without losing an edit | `~/Code` and dotfiles upkeep |
