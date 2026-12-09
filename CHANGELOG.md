@@ -57,6 +57,13 @@ All notable changes to Standards are recorded here, in the form of
   `images/demo-0.0.19.gif`), which `sebastienrousseau/cloudcdn.pro`
   serves since its 0.0.34 release.
 
+### Fixed
+
+- `standards-sync` installed outside the clone finds the clone that
+  `~/Code`'s standards link to, wherever the dotfiles put it
+  (`standards_repo`). It took `~/Code` itself before, so
+  `--install-hooks` failed: `~/Code` has no `.git`.
+
 ## [0.0.18] - 2026-12-07
 
 ### Fixed
