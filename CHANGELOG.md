@@ -7,7 +7,7 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
-## [0.0.19] - 2026-12-08
+## [0.0.19] - 2026-12-10
 
 ### Changed
 
@@ -28,7 +28,7 @@ All notable changes to Standards are recorded here, in the form of
 - This repository's README loads its logo and demo from
   `cloudcdn.pro/standards/v1/` (`logos/standards.svg` and
   `images/demo-0.0.19.gif`), which `sebastienrousseau/cloudcdn.pro`
-  serves from its next release.
+  serves since its 0.0.34 release.
 
 ## [0.0.18] - 2026-12-07
 
