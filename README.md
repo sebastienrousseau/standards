@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/standards/v1/images/demo.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
+  <img src="https://cloudcdn.pro/standards/v1/images/demo-0.0.19.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
 </p>
 
 ---

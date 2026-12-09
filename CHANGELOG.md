@@ -12,18 +12,22 @@ All notable changes to Standards are recorded here, in the form of
 ### Changed
 
 - `README-TEMPLATE.md` loads the demo GIF from cloudcdn.pro,
-  `https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo.gif`, instead of
-  `raw.githubusercontent.com`. Its header comment says every image comes
-  only from cloudcdn.pro, never from `raw.githubusercontent.com` or a
-  path in the repository, defines the new `{{CDN_PROJECT}}` placeholder
-  (the project's folder on cloudcdn.pro, normally the repository name),
-  and says `.github/demo.gif` stays the source `make demo` renders and
-  each release publishes to cloudcdn.pro.
-- `AGENTS.md` section 7.1.1 states the same: the demo block serves the
-  GIF from cloudcdn.pro, and `.github/demo.gif` is published there at
-  each release as `clients/<project>/v1/images/demo.gif`.
+  `https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo-{{DEMO_VERSION}}.gif`,
+  instead of `raw.githubusercontent.com`. Its header comment says every
+  image, the logo included, comes only from cloudcdn.pro, never from
+  `raw.githubusercontent.com` or a path in the repository, and defines
+  two new placeholders: `{{CDN_PROJECT}}`, the project's folder on
+  cloudcdn.pro (normally the repository name), and `{{DEMO_VERSION}}`,
+  the version of the release that published the demo shown.
+- A published image is immutable: cloudcdn.pro caches it for up to a
+  year, so a changed logo, demo or screenshot is published under a new
+  name carrying the version of the release that ships it, and the
+  README points at that name. `.github/demo.gif` stays the source
+  `make demo` renders. The template's header and `AGENTS.md` section
+  7.1.1 both say so.
 - This repository's README loads its logo and demo from
-  `cloudcdn.pro/standards/v1/`, which `sebastienrousseau/cloudcdn.pro`
+  `cloudcdn.pro/standards/v1/` (`logos/standards.svg` and
+  `images/demo-0.0.19.gif`), which `sebastienrousseau/cloudcdn.pro`
   serves from its next release.
 
 ## [0.0.18] - 2026-12-07

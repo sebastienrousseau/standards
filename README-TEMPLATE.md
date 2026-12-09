@@ -8,9 +8,16 @@ https URL renders on PyPI, crates.io, npm and other registries, which do
 not resolve relative paths. Only the badge row loads from the badge
 services. {{CDN_PROJECT}} is the project's folder on cloudcdn.pro,
 clients/{{CDN_PROJECT}}/ in sebastienrousseau/cloudcdn.pro, normally the
-repository name. The demo GIF's source is .github/demo.gif, which
-`make demo` renders; each release publishes it to cloudcdn.pro as
-clients/{{CDN_PROJECT}}/v1/images/demo.gif.
+repository name. {{LOGO_URL}} is a cloudcdn.pro URL too, normally
+https://cloudcdn.pro/{{CDN_PROJECT}}/v1/logos/{{CDN_PROJECT}}.svg.
+A published image is immutable: cloudcdn.pro caches it for up to a
+year, so a changed image is published under a new name carrying the
+version of the release that ships it, and the README points at that
+name. The demo GIF's source is .github/demo.gif, which `make demo`
+renders; a release that changes it publishes it to cloudcdn.pro as
+clients/{{CDN_PROJECT}}/v1/images/demo-{{DEMO_VERSION}}.gif, where
+{{DEMO_VERSION}} is that release's version (0.0.26), and the README
+keeps the newest one.
 The Glama badge is for MCP server repositories only (MCP-SERVER-STANDARD.md
 section 2), always last in the badge row; other repositories delete that line.
 -->
@@ -36,7 +43,7 @@ section 2), always last in the badge row; other repositories delete that line.
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo.gif" alt="{{DEMO_ALT_TEXT}}" width="100%" />
+  <img src="https://cloudcdn.pro/{{CDN_PROJECT}}/v1/images/demo-{{DEMO_VERSION}}.gif" alt="{{DEMO_ALT_TEXT}}" width="100%" />
 </p>
 
 ---

@@ -540,13 +540,21 @@ language has an established equivalent.
 
 - Every primary README shows a visual demo directly under the badge row,
   in the template's demo block, with alt text that says what the demo
-  shows. Like every image in a README, it is served only from
-  cloudcdn.pro, `https://cloudcdn.pro/<project>/v1/images/demo.gif`,
-  never from `raw.githubusercontent.com` or a path in the repository.
-- `.github/demo.gif` is the demo's source, and each release publishes it
-  to cloudcdn.pro as `clients/<project>/v1/images/demo.gif` in
+  shows. Like every image in a README (the logo is
+  `https://cloudcdn.pro/<project>/v1/logos/<project>.svg`), it is served
+  only from cloudcdn.pro,
+  `https://cloudcdn.pro/<project>/v1/images/demo-<version>.gif`, never
+  from `raw.githubusercontent.com` or a path in the repository.
+- `.github/demo.gif` is the demo's source. A release that changes it
+  publishes it to cloudcdn.pro as
+  `clients/<project>/v1/images/demo-<version>.gif` in
   `sebastienrousseau/cloudcdn.pro`, where `<project>` is the project's
-  folder there (normally the repository name).
+  folder there (normally the repository name) and `<version>` is that
+  release's version, and the README moves to the new name.
+- A published image is immutable. cloudcdn.pro caches it for up to a
+  year, so a file published under a name is never replaced: a changed
+  logo, demo or screenshot gets a new name carrying the version of the
+  release that ships it.
 - The demo is rendered from a committed recipe, never recorded by hand:
   a VHS tape (`.github/demo.tape`, <https://github.com/charmbracelet/vhs>)
   behind a `make demo` target (or the ecosystem's task-runner
