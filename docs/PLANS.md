@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 35 plans, 191 repositories covered.
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 192 repositories covered.
 
 ## Plans
 
@@ -45,6 +45,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | petitcarnets - Plan | [`petitcarnets`](https://github.com/sebastienrousseau/petitcarnets/blob/main/docs/IMPLEMENTATION-PLAN.md) | 0: none | [artifact](https://claude.ai/artifact/UG4aB8Vkdqijm3HGoyUENx) |
 | rlg - Plan | [`rlg`](https://github.com/sebastienrousseau/rlg/blob/main/docs/IMPLEMENTATION-PLAN.md) | 1: `rustlogs.github.io` | [artifact](https://claude.ai/artifact/3aRpVsUaqQUZXUL1odYgXJ) |
 | rousseau-agent - Plan | [`rousseau-agent`](https://github.com/sebastienrousseau/rousseau-agent/blob/main/docs/IMPLEMENTATION-PLAN.md) | 1: `rousseau-agent.github.io` | [artifact](https://claude.ai/artifact/QDFuv1wJzpwnTiwjwxJ7tX) |
+| satellion.github.io - Plan | [`satellion.github.io`](https://github.com/sebastienrousseau/satellion.github.io/blob/main/docs/IMPLEMENTATION-PLAN.md) | 0: none | [artifact](https://claude.ai/artifact/HunYU3RnSPqK86MkhadqTn) |
 | sebastienrousseau.github.io - Plan | [`sebastienrousseau.github.io`](https://github.com/sebastienrousseau/sebastienrousseau.github.io/blob/main/docs/IMPLEMENTATION-PLAN.md) | 0: none | [artifact](https://claude.ai/artifact/YFrCa2ME1v7A5boyrs5ais) |
 | standards - Plan | [`standards`](https://github.com/sebastienrousseau/standards/blob/main/docs/IMPLEMENTATION-PLAN.md) | 0: none | [artifact](https://claude.ai/artifact/5XCe5jQrQnkWcoa2duCRA1) |
 | static-site-generator - Plan | [`static-site-generator`](https://github.com/sebastienrousseau/static-site-generator/blob/main/docs/IMPLEMENTATION-PLAN.md) | 2: `ssg-themes.github.io`, `static-site-generator.github.io` | [artifact](https://claude.ai/artifact/XsMrhSeH9Y7MiRPhw6knmg) |
@@ -275,7 +276,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`rust-password-generator`](https://github.com/sebastienrousseau/rust-password-generator) | No plan |
 | [`rustdev`](https://github.com/sebastienrousseau/rustdev) | langdev - Plan |
 | [`rustlogs.github.io`](https://github.com/sebastienrousseau/rustlogs.github.io) | rlg - Plan |
-| [`satellion.github.io`](https://github.com/sebastienrousseau/satellion.github.io) | No plan |
+| [`satellion.github.io`](https://github.com/sebastienrousseau/satellion.github.io) | satellion.github.io - Plan |
 | [`scoop-bucket`](https://github.com/sebastienrousseau/scoop-bucket) | No plan |
 | [`sebastienrousseau`](https://github.com/sebastienrousseau/sebastienrousseau) | No plan |
 | [`sebastienrousseau.github.io`](https://github.com/sebastienrousseau/sebastienrousseau.github.io) | sebastienrousseau.github.io - Plan |
