@@ -48,8 +48,9 @@ def _source_candidates() -> Iterator[tuple[Path, bool]]:
     for parent in Path(__file__).resolve().parents:
         yield parent / "defaults" / "Code", True
         yield parent, True
-    home = Path.home()
+    home, linked = Path.home(), Path.home() / "Code" / STANDARD_FILES[0]  # may link into the dotfiles' clone
     for candidate in (
+        *([_resolved(linked).parent] if linked.is_symlink() else []),  # that clone; ~/Code has no .git
         home / "Code" / "Public" / "Other" / "standards",
         home / "Code",
         home / ".dotfiles" / "defaults" / "Code",

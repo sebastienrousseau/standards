@@ -36,6 +36,12 @@ def test_source_from_home_candidates(home: Path, monkeypatch: pytest.MonkeyPatch
     assert sync.find_canonical_source() is None
     write_standards(home / "Code")
     assert sync.find_canonical_source() == home / "Code"
+    clone = home / "Code" / "Public" / "Python" / "standards"  # wherever the dotfiles' standards_repo puts it
+    write_standards(clone)
+    for name in sync.STANDARD_FILES:
+        (home / "Code" / name).unlink()
+        (home / "Code" / name).symlink_to(clone / name)
+    assert sync.find_canonical_source() == clone  # the clone ~/Code links to, which has the .git
 
 
 def test_source_from_dotfiles_checkout(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

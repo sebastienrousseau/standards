@@ -26,7 +26,8 @@ using another source the user did not name. Otherwise
 1. The directories above the running script, each first as
    `<dir>/defaults/Code` (a dotfiles checkout) and then as `<dir>` (this
    repository).
-2. `~/Code/Public/Other/standards`, `~/Code`, `~/.dotfiles/defaults/Code`
+2. The clone `~/Code/AGENTS.md` links to, then
+   `~/Code/Public/Other/standards`, `~/Code`, `~/.dotfiles/defaults/Code`
    and `~/.local/share/chezmoi/defaults/Code`.
 
 ## Finding the targets

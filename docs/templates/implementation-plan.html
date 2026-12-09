@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!--
+  The rendering of IMPLEMENTATION-PLAN-TEMPLATE.md that every "<repo> - Plan"
+  artifact on claude.ai uses. Copy it, fill every {{PLACEHOLDER}} from the
+  repository's docs/IMPLEMENTATION-PLAN.md, keep every section, id, heading and
+  class. Do not restyle per plan: the same look, labels and order everywhere.
+  Pills: .t.k Kept, .t.m Modified, .t.a Added, .t.c Cut;
+         .s.done Done, .s.part Partial, .s.next Next, .s.open Open,
+         .s.block Blocked, .s.drop Dropped;
+         .sev.crit Critical, .sev.high High, .sev.med Medium, .sev.low Low;
+         .t.v Verified or Read, .t.u Unverified or Claimed, .t.i Inferred.
+  A score bar's width is the score times ten, in per cent. "n/a" gets no bar.
+-->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{REPO}} - Plan</title>
+<meta name="claude:search" content="The implementation plan for {{REPO}}: a scored audit out of ten in five engineering categories and the eight repository-standard categories, the evidence behind each score, and a phased plan to reach ten with every item marked kept, modified, added or cut. Also called a roadmap, engineering review or gap analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@400&display=swap">
+<style>
+/* VOICE: a sober engineering review; conclusion first, every claim with its evidence.
+   IDEA: a lab poster: a deep band carrying the finding and the scorecard, then calm white panels.
+   PICTURE: the scorecard, five bars from today's score towards ten, with the gap hatched.
+   COLOUR and TYPE: oxford blue band, white panels, magenta only for the gap still to close; Red Hat Display and Text.
+   LAYOUT: band with title, headline, figures and scorecard; a row of section links; sections in one readable column. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#070f26);--panel:light-dark(#fff,#0d1838);--ink:light-dark(#0b1f4b,#e6ebf5);--ink2:light-dark(#3d4a66,#b4bfd6);--rule:light-dark(#d8deea,#22315a);--band:#0b1f4b;--mag:#e0115f;--magsoft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#11684a,#5fd3a0);--okb:light-dark(#e3f4ec,#0f2f24);--mod:light-dark(#8a5a00,#f0bd52);--modb:light-dark(#fff3d6,#33270a);--add:light-dark(#1f4fb0,#8fb4ff);--addb:light-dark(#e6eeff,#14244a);--cut:light-dark(#7a2531,#ff9aa8);--cutb:light-dark(#fbe9ec,#3a1419);--mute:light-dark(#4a5568,#c3cad8);--muteb:light-dark(#eceff4,#1a2446);--code:light-dark(#edf0f6,#111f45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header.band{background:var(--band);color:#fff}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font:700 13px/1.2 "Red Hat Text";letter-spacing:.08em;text-transform:uppercase;color:#b9c4e4;margin:0 0 10px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.06 "Red Hat Display",sans-serif;margin:0 0 10px;text-wrap:balance}
+.headline{font:700 clamp(19px,2.2vw,24px)/1.3 "Red Hat Display";margin:0 0 14px;max-width:44ch;text-wrap:balance}
+.lede{font-size:17px;max-width:68ch;color:#d5dcf0;margin:0}
+.meta{font-size:13px;color:#b9c4e4;margin-top:14px}.meta b{color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.fig{background:#13295f;border-radius:8px;padding:12px 14px}.fig b{display:block;font:700 30px/1.1 "Red Hat Display";color:#fff}.fig span{font-size:13px;color:#b9c4e4}
+.score{background:#fff;color:#0b1f4b;border-radius:10px;padding:18px 20px}
+.score h2{font:700 17px/1.2 "Red Hat Display";margin:0 0 12px;border:0;padding:0}
+.row{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #e3e8f2}
+.row:first-of-type{border-top:0}.row .n{font-size:14px;line-height:1.25}.row .v{font:700 18px "Red Hat Display";text-align:right;white-space:nowrap}
+.row.avg .n,.row.avg .v{font-weight:700}
+.bar{height:14px;border-radius:7px;background:repeating-linear-gradient(135deg,#fbd3e1 0 6px,#fde7ef 6px 12px);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#0b1f4b;border-radius:7px}
+.key{font-size:13px;color:#4a5878;margin-top:10px}.key em{font-style:normal;color:var(--mag);font-weight:700}
+.super{background:var(--cutb);color:var(--cut);border-left:4px solid var(--cut);padding:10px max(5vw,16px);font-weight:700}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--rule);font-size:14px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav.scroll a{color:var(--ink2);text-decoration:none;white-space:nowrap}nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--mag)}
+main{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+section{margin-top:44px}
+h2{font:700 clamp(24px,3vw,32px)/1.1 "Red Hat Display";margin:0 0 10px;text-wrap:balance}
+h3{font:700 19px/1.25 "Red Hat Display";margin:28px 0 8px}
+h4{font:700 16px/1.3 "Red Hat Display";margin:20px 0 6px}
+p,li{max-width:76ch}a{color:var(--add)}
+code{font:13.5px/1.5 "Red Hat Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px}pre code{background:none;padding:0}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font:700 13px/1.3 "Red Hat Text";color:var(--ink2);padding:9px 12px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--rule) 35%,transparent)}
+td{padding:9px 12px;border-top:1px solid var(--rule);vertical-align:top}tr:first-child td{border-top:0}
+td.num{text-align:right;white-space:nowrap;font-weight:700}
+.t,.s,.sev{display:inline-block;font:700 12px/1 "Red Hat Text";padding:4px 7px;border-radius:4px;white-space:nowrap}
+.t.k{color:var(--ok);background:var(--okb)}.t.m{color:var(--mod);background:var(--modb)}.t.a{color:var(--add);background:var(--addb)}.t.c{color:var(--cut);background:var(--cutb)}
+.t.v{color:var(--ok);background:var(--okb)}.t.u{color:var(--cut);background:var(--cutb)}.t.i{color:var(--mod);background:var(--modb)}
+.s.done{color:var(--ok);background:var(--okb)}.s.part,.s.next{color:var(--add);background:var(--addb)}.s.open{color:var(--mute);background:var(--muteb)}.s.block{color:var(--mod);background:var(--modb)}.s.drop{color:var(--cut);background:var(--cutb)}
+.sev.crit{color:#fff;background:var(--cut)}.sev.high{color:var(--cut);background:var(--cutb)}.sev.med{color:var(--mod);background:var(--modb)}.sev.low{color:var(--mute);background:var(--muteb)}
+.call{border-left:4px solid var(--mag);background:var(--magsoft);padding:10px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.cat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:4px 20px 14px;margin:16px 0}
+.cat h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.cat h3 span{color:var(--mag);white-space:nowrap}
+.wp{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:2px 20px 12px;margin:14px 0}
+.wp ul{padding-left:1.1em}
+.small{font-size:14px;color:var(--ink2)}
+:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row{grid-template-columns:8.5em minmax(0,1fr) 2.8em}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--ink2)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<!-- Superseded banner: keep only when this plan has a successor.
+<div class="super">Superseded on {{DATE}} by <a href="{{SUCCESSOR_URL}}">{{SUCCESSOR_TITLE}}</a>. Kept until the owner deletes it; do not act on it.</div>
+-->
+
+<header class="band"><div class="wrap top">
+<div>
+<p class="eyebrow">Implementation Plan · {{FAMILY_OR_DOMAIN}}</p>
+<h1>{{REPO}} - Plan</h1>
+<p class="headline">{{HEADLINE: the audit's conclusion in one sentence}}</p>
+<p class="lede">{{LEDE: what was audited (<code>{{OWNER/REPO}}</code> at <code>{{SHORT_SHA}}</code>, {{DATE}}), against what, the average today and its change, and the gap to 10.}}</p>
+<p class="meta"><b>Status</b> {{Accepted}} · <b>As of</b> {{YYYY-MM-DD}} · <b>Baseline</b> {{VERSION}} at <code>{{SHORT_SHA}}</code> · <b>Owner</b> {{OWNER}} · <b>Next review</b> {{YYYY-MM-DD}} · <b>Plan version</b> {{N}}</p>
+<div class="figs">
+<div class="fig"><b>{{7.4}}</b><span>engineering average, {{up from 6.8 on YYYY-MM-DD}}</span></div>
+<div class="fig"><b>{{VALUE}}</b><span>{{headline metric, with date}}</span></div>
+<div class="fig"><b>{{VALUE}}</b><span>{{delivery metric, e.g. PRs merged since the last plan}}</span></div>
+</div>
+</div>
+<div class="score" aria-label="Engineering Scorecard">
+<h2>Engineering Scorecard, Today Against 10</h2>
+<div class="row"><span class="n">Architecture and Features</span><div class="bar"><i style="width:{{70}}%"></i></div><span class="v">{{7}}</span></div>
+<div class="row"><span class="n">Performance and Resources</span><div class="bar"><i style="width:{{70}}%"></i></div><span class="v">{{7}}</span></div>
+<div class="row"><span class="n">Security and Supply Chain</span><div class="bar"><i style="width:{{80}}%"></i></div><span class="v">{{8}}</span></div>
+<div class="row"><span class="n">Verification and Reliability</span><div class="bar"><i style="width:{{80}}%"></i></div><span class="v">{{8}}</span></div>
+<div class="row"><span class="n">Product, DX and Observability</span><div class="bar"><i style="width:{{70}}%"></i></div><span class="v">{{7}}</span></div>
+<div class="row avg"><span class="n">Average</span><div class="bar"><i style="width:{{74}}%"></i></div><span class="v">{{7.4}}</span></div>
+<p class="key">Solid: score today. <em>Hatched</em>: the gap this plan closes. {{Scored by Claude on YYYY-MM-DD from the evidence below (was a, b, c, d, e); not re-scored by the maintainer.}}</p>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#status">1. Status</a><a href="#decisions">2. Decisions</a><a href="#snapshot">3. Snapshot</a><a href="#lens">4. Commercial Lens</a><a href="#audit">5. Scored Audit</a><a href="#findings">6. Findings</a><a href="#plan">7. The Plan</a><a href="#risks">8. Risks</a><a href="#notbuild">9. Not to Build</a><a href="#done">10. Definition of Done</a><a href="#method">11. Method</a><a href="#family">12. Family</a><a href="#sources">13. Sources</a><a href="#history">14. History</a></nav>
+
+<main>
+<section id="status">
+<h2>1. Status</h2>
+<h3>Status on {{YYYY-MM-DD}}</h3>
+<p>{{Two or three sentences: where the project stands, what shipped since the last status, what is next.}}</p>
+<div class="tw"><table class="stack"><thead><tr><th>Measure</th><th>Value</th><th>How It Was Measured</th></tr></thead><tbody>
+<tr><td>Release</td><td>{{v0.0.23, YYYY-MM-DD}}</td><td><code>gh release view --json tagName,publishedAt</code></td></tr>
+<tr><td>Default branch CI</td><td>{{green at SHORT_SHA}}</td><td><code>gh run list --branch main</code></td></tr>
+<tr><td>Open alerts</td><td>{{0 Dependabot, 0 code scanning, 0 secret scanning}}</td><td><code>gh api repos/{{OWNER/REPO}}/…/alerts?state=open</code></td></tr>
+<tr><td>Open issues and PRs</td><td>{{0 and 1}}</td><td><code>gh issue list</code>, <code>gh pr list</code></td></tr>
+<tr><td>OpenSSF Scorecard</td><td>{{8.1}}</td><td>{{api.securityscorecards.dev, YYYY-MM-DD}}</td></tr>
+<tr><td>Coverage</td><td>{{100.0%}}</td><td>{{CI job and run}}</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>State</th><th>Evidence</th><th>What Is Left</th></tr></thead><tbody>
+<tr><td>{{P0.1 Title}}</td><td><span class="s done">Done</span></td><td>{{PR #253, tag v0.0.21}}</td><td>{{Nothing}}</td></tr>
+</tbody></table></div>
+<p><strong>Next:</strong> {{the one release being worked on now, and its first task}}.</p>
+<h3>Earlier Status</h3>
+<ul><li>{{YYYY-MM-DD}}: {{one line}}.</li></ul>
+</section>
+
+<section id="decisions">
+<h2>2. Decisions</h2>
+<h3>Open</h3>
+<div class="tw"><table class="stack"><thead><tr><th>ID</th><th>Question</th><th>Options</th><th>Recommendation</th><th>Blocks</th></tr></thead><tbody>
+<tr><td>D{{n}}</td><td>{{one line}}</td><td>{{A; B; C}}</td><td>{{option and why}}</td><td>{{item IDs}}</td></tr>
+</tbody></table></div>
+<h3>Made</h3>
+<div class="tw"><table class="stack"><thead><tr><th>ID</th><th>Decision</th><th>Date</th><th>Effect on the Plan</th></tr></thead><tbody>
+<tr><td>D{{n}}</td><td>{{what was decided}}</td><td>{{YYYY-MM-DD}}</td><td>{{items it adds, cuts or reorders}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="snapshot">
+<h2>3. Snapshot</h2>
+<p><strong>What it does.</strong> {{one concrete paragraph}}</p>
+<p><strong>Stack.</strong> {{language, versions, package and line counts, dependencies, ADRs, workflows, required checks}}</p>
+<p><strong>Family.</strong> {{members alphabetically; full table in section 12}}</p>
+<p><strong>The plan.</strong> {{previous version and date; what is shipped, partial and open}}</p>
+<h3>Drift Between the Plan and the Code</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Plan Says</th><th>Code or Repository Says</th><th>Action</th></tr></thead><tbody>
+<tr><td>{{claim}}</td><td>{{truth at SHORT_SHA}}</td><td>{{fix, or <span class="t v">Resolved</span> and by what}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="lens">
+<h2>4. Commercial Lens</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Pillar</th><th>Answer</th></tr></thead><tbody>
+<tr><td>What</td><td>{{problem and solution; open core boundary}}</td></tr>
+<tr><td>Why us</td><td>{{expertise, assets, moat}}</td></tr>
+<tr><td>Why now</td><td>{{timing, with dates}}</td></tr>
+<tr><td>Why this investment</td><td>{{why this plan; what it displaces}}</td></tr>
+<tr><td>Expected returns</td><td>{{adoption, revenue model or de-risking, and how measured}}</td></tr>
+</tbody></table></div>
+<p><strong>Not in scope commercially:</strong> {{monetisation that would break trust}}.</p>
+<h3>The 2027 Horizon</h3>
+<ul><li><strong>{{Shift}}.</strong> {{what changes, dated sources, meaning for the project}}</li></ul>
+<h3>Competitors</h3>
+<p class="small">{{Adoption figures from where, on what date. Vendor claims are their own and were not independently checked.}}</p>
+<div class="tw"><table class="stack"><thead><tr><th>Tool</th><th>Adoption</th><th>Best At</th><th>Where {{REPO}} Stands</th></tr></thead><tbody>
+<tr><td>{{name}}</td><td>{{stars, date}}</td><td>{{one line}}</td><td>{{one line, honest}}</td></tr>
+</tbody></table></div>
+<h4>Table Stakes {{REPO}} Lacks</h4>
+<ul><li>{{item}}</li></ul>
+<h4>Advantages {{REPO}} Can Own</h4>
+<ul><li><strong>{{advantage}}.</strong> {{evidence}}</li></ul>
+<h3>Research Baseline</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Work</th><th>Idea</th><th>Use in {{REPO}}</th><th>Mark</th></tr></thead><tbody>
+<tr><td>{{authors, venue, arXiv}}</td><td>{{one line}}</td><td>{{where it applies}}</td><td><span class="t a">Added</span> {{P2.1}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="audit">
+<h2>5. Scored Audit</h2>
+<h3>Engineering Scorecard</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Category</th><th>Current</th><th>Primary Bottleneck</th><th>Key Unlock to 10</th></tr></thead><tbody>
+<tr><td>Architecture and Features</td><td class="num">{{7}}/10</td><td>{{one line}}</td><td>{{one line, item ID}}</td></tr>
+<tr><td>Performance and Resources</td><td class="num">{{7}}/10</td><td>{{one line}}</td><td>{{one line, item ID}}</td></tr>
+<tr><td>Security and Supply Chain</td><td class="num">{{8}}/10</td><td>{{one line}}</td><td>{{one line, item ID}}</td></tr>
+<tr><td>Verification and Reliability</td><td class="num">{{8}}/10</td><td>{{one line}}</td><td>{{one line, item ID}}</td></tr>
+<tr><td>Product, DX and Observability</td><td class="num">{{7}}/10</td><td>{{one line}}</td><td>{{one line, item ID}}</td></tr>
+</tbody></table></div>
+
+<!-- One .cat block per category, all five, in the order above. -->
+<div class="cat"><h3>Architecture and Features <span>{{7}} → 10</span></h3>
+<p><strong>Strong.</strong> {{what earns the score, with paths, PRs, ADRs}}</p>
+<p><strong>Blockers.</strong></p>
+<ul><li>{{what costs points, with finding ID and evidence}}</li></ul>
+<p><strong>Plan blind spots.</strong> {{what the previous plan missed}}</p>
+<p><strong>The 10/10 bar.</strong> {{conditions anyone can check}}. <strong>Gate:</strong> {{required CI job}}.</p>
+</div>
+
+<h3>Repository Standard</h3>
+<div class="tw"><table class="stack"><thead><tr><th>#</th><th>Category</th><th>Score</th><th>Evidence</th><th>Gate That Holds It</th></tr></thead><tbody>
+<tr><td>C1</td><td>Identity and README</td><td class="num">{{7}}</td><td>{{evidence}}</td><td>{{CI job}}</td></tr>
+<tr><td>C2</td><td>Documentation</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C3</td><td>Build and Install UX</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C4</td><td>Releases and Pre-built Binaries</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C5</td><td>Packaging and Distribution</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C6</td><td>Quality Gates in CI</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C7</td><td>Supply Chain and Security</td><td class="num"></td><td></td><td></td></tr>
+<tr><td>C8</td><td>Community and Governance</td><td class="num"></td><td></td><td></td></tr>
+<tr><td></td><td><strong>Average</strong></td><td class="num">{{x.x}}</td><td></td><td></td></tr>
+</tbody></table></div>
+<h3>Score History</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Engineering</th><th>Repository</th><th>Change and Reason</th></tr></thead><tbody>
+<tr><td>{{YYYY-MM-DD}}</td><td class="num">{{7.4}}</td><td class="num">{{7.9}}</td><td>{{reason}}</td></tr>
+</tbody></table></div>
+<h3>Ceilings Code Cannot Lift</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>Today</th><th>Ceiling Now</th><th>What Lifts It</th></tr></thead><tbody>
+<tr><td>{{Scorecard Code-Review}}</td><td>{{0}}</td><td>{{0 with one maintainer}}</td><td>{{a second maintainer}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="findings">
+<h2>6. Findings</h2>
+<div class="tw"><table class="stack"><thead><tr><th>ID</th><th>Severity</th><th>Category</th><th>Finding</th><th>Evidence</th><th>Provenance</th><th>Fixed By</th></tr></thead><tbody>
+<tr><td>F{{n}}</td><td><span class="sev high">High</span></td><td>{{category}}</td><td>{{one sentence}}</td><td><code>{{path:line}}</code></td><td><span class="t v">Verified</span></td><td>{{P1.6}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="plan">
+<h2>7. The Plan</h2>
+<p>Every item is marked <span class="t k">Kept</span>, <span class="t m">Modified</span>, <span class="t a">Added</span> or <span class="t c">Cut</span> against plan {{previous version}}, and carries a state. Each phase is shippable on its own.</p>
+<h3>P0: Critical Fixes and Live Obligations ({{releases}})</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>Mark</th><th>State</th><th>Change</th><th>Done When</th></tr></thead><tbody>
+<tr><td>P0.{{n}} {{title}}</td><td><span class="t a">Added</span></td><td><span class="s done">Done</span></td><td>{{change}}</td><td>{{check}}<br><b>{{Done YYYY-MM-DD.}}</b> {{evidence}}</td></tr>
+</tbody></table></div>
+<h3>P1: Core Architecture and Performance ({{releases}})</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>Mark</th><th>State</th><th>Change</th><th>Done When</th></tr></thead><tbody>
+<tr><td>P1.{{n}} {{title}}</td><td><span class="t k">Kept</span></td><td><span class="s next">Next</span></td><td>{{change}}</td><td>{{check}}</td></tr>
+</tbody></table></div>
+<h3>P2: Differentiators Backed by Research ({{releases}})</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Item</th><th>Mark</th><th>State</th><th>Change</th><th>Done When</th></tr></thead><tbody>
+<tr><td>P2.{{n}} {{title}}</td><td><span class="t m">Modified</span></td><td><span class="s open">Open</span></td><td>{{change}}</td><td>{{check}}</td></tr>
+</tbody></table></div>
+<h3>Item Detail</h3>
+<!-- One .wp block per item that is not Done or Cut. -->
+<div class="wp"><h4>P{{n}}.{{n}}. {{Title}}</h4><ul>
+<li><strong>Problem:</strong> {{finding IDs and file:line}}</li>
+<li><strong>Change:</strong> {{what will be built}}</li>
+<li><strong>Files:</strong> <code>{{path}}</code></li>
+<li><strong>Interface:</strong> {{API, flags, config keys}}</li>
+<li><strong>Test first:</strong> {{test that fails on today's code}}</li>
+<li><strong>Done when:</strong> {{check}}</li>
+<li><strong>Gate:</strong> {{CI job}}</li>
+<li><strong>Breaking:</strong> {{none or what}}</li>
+<li><strong>Rollback:</strong> {{how}}</li>
+<li><strong>Effort:</strong> {{S / M / L}} · <strong>Depends on:</strong> {{IDs}} · <strong>Owner:</strong> {{name}}</li>
+</ul>
+<pre><code>{{the new signature, type or command}}</code></pre></div>
+<h3>Release Map</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Release</th><th>Phase</th><th>Items</th><th>Breaking</th><th>Categories Lifted</th><th>Target</th></tr></thead><tbody>
+<tr><td>{{0.0.59}}</td><td>{{P0}}</td><td>{{P0.1 to P0.4}}</td><td>{{No}}</td><td>{{categories}}</td><td>{{YYYY-MM}}</td></tr>
+</tbody></table></div>
+<p><strong>This week:</strong> {{the two or three tasks on the critical path}}.</p>
+</section>
+
+<section id="risks">
+<h2>8. Risks and Trade-offs</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Risk or Trade-off</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th><th>Trigger to Act</th></tr></thead><tbody>
+<tr><td>{{one line}}</td><td>{{Low}}</td><td>{{High}}</td><td>{{one line}}</td><td>{{signal}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="notbuild">
+<h2>9. Not to Build</h2>
+<ul><li><span class="t c">Cut</span> {{work left out}}: {{why, with evidence}}.</li></ul>
+<p class="small">Unchanged and still out of scope: {{list}}.</p>
+</section>
+
+<section id="done">
+<h2>10. Definition of Done</h2>
+<p>The plan is complete when:</p>
+<ul>
+<li>every Engineering Scorecard and Repository Standard category meets its 10/10 bar on the default branch;</li>
+<li>every bar's gate is a required status check;</li>
+<li>the last two releases kept every category (no waivers);</li>
+<li>every claim in the README and docs points to the test or benchmark that proves it;</li>
+<li>the ceilings in section 5 are lifted or still recorded with their reason.</li>
+</ul>
+</section>
+
+<section id="method">
+<h2>11. Method and Evidence</h2>
+<p><strong>Read:</strong> {{files, docs, sites}}, at <code>{{SHORT_SHA}}</code> on {{DATE}}. <strong>Not done:</strong> {{what was not measured}}.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Command</th><th>Result</th><th>Date</th></tr></thead><tbody>
+<tr><td><code>{{make check}}</code></td><td>{{result}}</td><td>{{YYYY-MM-DD}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="family">
+<h2>12. Family Members</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Repository</th><th>Role</th><th>Latest Release</th><th>Plan Coverage</th></tr></thead><tbody>
+<tr><td><code>{{OWNER/REPO}}</code></td><td>{{Lead}}</td><td>{{v0.0.23}}</td><td>{{This plan}}</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="sources">
+<h2>13. Sources</h2>
+<p class="small">{{Repository facts read on DATE at SHA. <span class="t v">Verified</span> means the primary page was found; <span class="t u">Unverified</span> means it was not.}}</p>
+<ul class="small">
+<li><span class="t v">Verified</span> {{authors, title, venue}}, <a href="{{URL}}">{{label}}</a></li>
+<li><span class="t u">Unverified</span> {{what was looked for}}</li>
+</ul>
+</section>
+
+<section id="history">
+<h2>14. Plan History</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Plan Version</th><th>Date</th><th>Change</th></tr></thead><tbody>
+<tr><td>{{1}}</td><td>{{YYYY-MM-DD}}</td><td>{{first plan, from the audit at SHA}}</td></tr>
+</tbody></table></div>
+</section>
+</main>
+</body></html>
