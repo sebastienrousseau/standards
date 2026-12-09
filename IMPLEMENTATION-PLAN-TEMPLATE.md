@@ -101,7 +101,7 @@ against what, the average today and its change, and the gap to 10.}}
 | Plan version | {{N}} (history in section 14) |
 | View | {{ARTIFACT_URL}} |
 
-**Key Figures**
+**Key Figures:**
 
 | Figure | Value | Source |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ against what, the average today and its change, and the gap to 10.}}
 | {{headline metric}} | {{value}} | {{command or URL, date}} |
 | {{delivery metric, e.g. PRs merged since last plan}} | {{value}} | {{`gh pr list --state merged`}} |
 
-**Engineering Scorecard**
+**Engineering Scorecard:**
 
 | Category | Score | Gap to 10 |
 | --- | --- | --- |
