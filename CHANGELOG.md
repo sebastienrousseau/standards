@@ -7,6 +7,16 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [0.0.20] - 2026-12-10
+
+### Fixed
+
+- `WEBSITE-STANDARD.md` section 7: the 404 check follows redirects and
+  passes on `404` after at most one. Rule 4 (trailing slash) cannot tell
+  a directory from a missing page, so on every site that has it a
+  missing path answers 301 to its slash form, then 404; the check asked
+  for a bare `404` and failed on every such site.
+
 ## [0.0.19] - 2026-12-10
 
 ### Changed
