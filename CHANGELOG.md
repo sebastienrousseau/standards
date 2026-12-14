@@ -7,6 +7,14 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [0.0.21] - 2026-12-14
+
+### Fixed
+
+- The terminal-colour test clears inherited `NO_COLOR` before checking
+  coloured output, then sets it to verify plain output. The suite now
+  works when the calling shell has `NO_COLOR` set.
+
 ## [0.0.20] - 2026-12-10
 
 ### Fixed
