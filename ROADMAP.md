@@ -23,6 +23,6 @@ one release pull request at a time.
 
 - A general-purpose file synchroniser: `standards-sync` manages exactly
   the eight standard files.
-- Distribution packages, container images or frozen binaries
+- Container images or frozen binaries
   ([docs/packaging.md](docs/packaging.md) explains why).
 - Windows support.

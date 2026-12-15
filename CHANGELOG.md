@@ -7,6 +7,23 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [Unreleased]
+
+### Changed
+
+- Upgrade markdownlint-cli2 from 0.24.1 to 0.24.2 (markdownlint 0.42.2),
+  the Nix installer action from 32.1.0 to 32.1.1, and the CodeQL SARIF
+  upload action from 4.39.6 to 4.39.7. Both actions remain pinned by
+  commit SHA; the Markdown linter keeps the same 88 package names.
+
+### Fixed
+
+- The terminal-colour test clears inherited `NO_COLOR` before checking
+  coloured output, then sets it to verify plain output. The suite now
+  works when the calling shell has `NO_COLOR` set.
+- The roadmap no longer lists distribution packages as unplanned;
+  `make pkg` and CI already build them.
+
 ## [0.0.20] - 2026-12-10
 
 ### Fixed

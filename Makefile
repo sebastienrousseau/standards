@@ -8,7 +8,7 @@
 UV       ?= uv
 RUN      := $(UV) run --frozen
 NPX      ?= npx --yes
-MDLINT   := markdownlint-cli2@0.24.1
+MDLINT   := markdownlint-cli2@0.24.2
 VERSION  := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 BUILD    := build
 SHELLS   := bash zsh fish

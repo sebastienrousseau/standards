@@ -146,6 +146,7 @@ def test_check_sync_quiet_drift_warns_once(source: Path, tmp_path: Path, capsys:
 
 
 def test_quiet_drift_warning_is_plain_unless_a_terminal(source: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.delenv("NO_COLOR", raising=False)
     sync.check_sync(source, [("M", tmp_path / "missing")], quiet=True)
     assert "\033[" not in capsys.readouterr().out
     monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
