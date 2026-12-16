@@ -27,7 +27,7 @@ using another source the user did not name. Otherwise
    `<dir>/defaults/Code` (a dotfiles checkout) and then as `<dir>` (this
    repository).
 2. The clone `~/Code/AGENTS.md` links to, then
-   `~/Code/Public/Other/standards`, `~/Code`, `~/.dotfiles/defaults/Code`
+   `~/Code/Public/Python/standards`, `~/Code`, `~/.dotfiles/defaults/Code`
    and `~/.local/share/chezmoi/defaults/Code`.
 
 ## Finding the targets

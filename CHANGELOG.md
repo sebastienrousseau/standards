@@ -7,6 +7,18 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [0.0.22] - 2026-12-16
+
+### Fixed
+
+- `standards-sync` looks for the standards clone at
+  `~/Code/Public/Python/standards`, where the repository lives, instead
+  of `~/Code/Public/Other/standards`. On a host whose `~/Code` holds
+  plain copies rather than links into the clone, it took `~/Code` as
+  its source: with no git history there it could not recognise a
+  published version, so `--check` reported the clone's newer files as
+  drift and `--push` kept stale copies.
+
 ## [0.0.21] - 2026-12-16
 
 ### Changed
@@ -523,6 +535,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
 [0.0.21]: https://github.com/sebastienrousseau/standards/compare/v0.0.20...v0.0.21
 [0.0.20]: https://github.com/sebastienrousseau/standards/compare/v0.0.19...v0.0.20
 [0.0.19]: https://github.com/sebastienrousseau/standards/compare/v0.0.18...v0.0.19
