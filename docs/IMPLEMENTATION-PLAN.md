@@ -36,7 +36,7 @@ that waits on AgtMLS.
 | Figure | Value | Source |
 | --- | --- | --- |
 | Engineering average | 9.0 for the v0.0.23 candidate (6.0 on `main`, up from 4.5) | section 5, scored 2026-12-16 |
-| `pipelines@main` callers | 14, each with a pull request that pins by SHA | `gh search code`, 2026-12-16 |
+| `pipelines@main` callers | 15 repositories, 26 workflow references; 6 have a pinning pull request | `gh search code`, default branches, 2026-12-16 |
 | Releases since plan 4 | 5 (v0.0.18 to v0.0.22) | `gh release list`, 2026-12-16 |
 
 **Engineering Scorecard:**
@@ -85,7 +85,7 @@ Rulesets now protect `main` in all three repositories.
 | P0.5 Ruleset for standards | Done | ruleset 29748609, 2026-12-16 | Nothing |
 | P0.6 Audit false negatives | Partial | PR #15: the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15; skip every virtualenv folder (F45) |
 | P0.7 pipelines hygiene and README | Partial | PR #44 green | Merge and release v0.0.7 |
-| P0.8 Pin every pipelines caller | Partial | 14 pull requests open | Merge each in its repository's next release |
+| P0.8 Pin every pipelines caller | Partial | 6 pull requests green (audiotext, dtt, pain, password-generator-pro, pulse, talkwave) | 9 `docs.yml` callers wait on pipelines v0.0.7 (F46) |
 | P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 14 of 24 | Deployed manual (P1.12), packaging (D16) |
 | P0.12 Publish to the tap and the AUR | Next | tap and AUR at 0.0.16 | Run with the v0.0.23 release script |
 | P1.1 Released copies, not links | Partial | `feat/v0.0.23`, ADR 0007 | Dotfiles stop linking (P0.4) |
@@ -173,7 +173,7 @@ P0.9.
 | --- | --- | --- |
 | Template has 15 sections, title `<Project> Implementation Plan` | 14 sections, title `<repo> - Plan` since v0.0.19 | Resolved: this plan follows v0.0.19 |
 | code-portfolio-compliance v0.0.5 is PR #10, next | v0.0.5 released 2026-12-06; v0.0.6 is PR #15 | Resolved in section 12 |
-| 46 `@main` references in 18 repositories | 44 in 14 repositories (excluding `pipelines`) | Re-measured; P0.8 |
+| 46 `@main` references in 18 repositories | 26 workflow references in 15 repositories, 13 in docs (excluding `pipelines`) | Re-measured; P0.8 |
 | `standards` has no ruleset | ruleset 29748609 active since 2026-12-16 | Resolved by P0.5 |
 | `docs/PLANS.md` lists standards with no members | the owner kept all three repositories in this plan | `docs/PLANS.md` updated in v0.0.23 |
 
@@ -295,10 +295,11 @@ other way. code-portfolio-compliance runs Scorecard (D10).
 
 **Blockers.**
 
-- F42: 14 callers run `pipelines@main` until their pull requests merge.
+- F42, F46: 15 callers run `pipelines@main`; 6 have a pull request,
+  and 9 call `docs.yml` with inputs only pipelines v0.0.7 has.
 - Ceilings in the table below.
 
-**Plan blind spots.** Plan 4 counted 18 callers; the search finds 14, and
+**Plan blind spots.** Plan 4 counted 18 callers; the search finds 15, and
 21 repositories pin a SHA but comment it `# main`.
 
 **The 10/10 bar.** (1) No `pipelines` reference that is not a full SHA
@@ -421,8 +422,9 @@ repository's docs job.
 | F39 | Medium | Documentation | The standards manual is served by GitHub Pages, against the owner's Workers rule | `gh api .../pages`: `build_type` workflow | Verified | P1.12 |
 | F40 | Medium | Documentation | code-portfolio-compliance has no deployed manual and no API docs (C2.L2, C6.L2) | self-audit, 2026-12-16 | Verified | P1.12 |
 | F41 | Medium | Verification and Reliability | The audit fails standards on C4.L3 and C5.L2 for a static binary, SLSA wording and a container it cannot have | audit of the candidate tree, 2026-12-16 | Verified | P0.6 |
-| F42 | High | Security and Supply Chain | 14 callers use `pipelines@main`; 21 repositories fail the new C7.L2 | `gh search code`; audit, 2026-12-16 | Verified | P0.8 |
+| F42 | High | Security and Supply Chain | 15 callers use `pipelines@main` in 26 workflow references; 21 repositories fail the new C7.L2 | `gh search code`; audit, 2026-12-16 | Verified | P0.8 |
 | F44 | Medium | Documentation | pipelines `docs.yml` `type: static` uploads a checked-out folder only, so a site built in CI cannot be deployed without committing generated output | `docs.yml` at `b73a5af` and on `main` | Verified | P1.12 |
+| F46 | Medium | Security and Supply Chain | 9 callers (cmn, frontmatter-gen, html-generator, http-handle, langweave, mdx-gen, qrc, staticweaver, vrd) pass `host: cloudflare` to `docs.yml`, which v0.0.6 does not declare, so they cannot pin until v0.0.7; `codex` guides still recommend `@main` (12 lines) | each file diffed at `b73a5af` and `main`, 2026-12-16 | Verified | P0.8 |
 | F45 | Low | Verification and Reliability | The audit counts programs in virtualenv folders other than `.venv` (such as `.venv-docs`) as shipped | workspace run of PR #15, 2026-12-16 | Verified | P0.6 |
 | F43 | Low | Community and Governance | Stale Dependabot branches with no pull request in code-portfolio-compliance and pipelines | `gh api .../branches` | Verified | P0.13 |
 
@@ -442,7 +444,7 @@ phase is shippable on its own.
 | P0.5 Branch hygiene and a ruleset (WP-S12) | Kept | Done | Ruleset 29748609 | `gh api .../rulesets`. 2026-12-16 |
 | P0.6 Audit false negatives (WP-S8) | Modified | Partial | Container-only n/a; SLSA attestations, interpreted programs, CLI containers (PR #15); virtualenv folders | PR #15 merged; the standards tree audits L3 |
 | P0.7 pipelines hygiene and README (WP-S11) | Kept | Partial | Template README, CoC, docs, ruleset | PR #44 merged, v0.0.7 released |
-| P0.8 Pin every pipelines caller (WP-S10) | Modified | Partial | SHA pins in pipelines and 14 callers; audit check | `gh search code` finds no non-SHA reference on a default branch |
+| P0.8 Pin every pipelines caller (WP-S10) | Modified | Partial | SHA pins in pipelines and 15 callers, the 9 `docs.yml` callers at v0.0.7; codex guides; audit check | `gh search code` finds no non-SHA reference on a default branch |
 | P0.9 Protect, scan, re-tier code-portfolio-compliance (WP-S9) | Kept | Partial | Ruleset, Scorecard, `tier: L2` | Self-audit passes L2 |
 | P0.10 Correct the v0.0.22 notes | Added | Done | Release page edited, file fixed | `gh release view v0.0.22`. 2026-12-16 |
 | P0.11 Find the clone in `Public/Python` | Added | Done | Discovery path fixed | v0.0.22, PR #38 |
@@ -523,8 +525,9 @@ phase is shippable on its own.
 
 #### P0.8. Pin every pipelines caller (WP-S10)
 
-- **Problem:** F13, F14, F42.
-- **Change:** SHA pins with a version comment in 14 callers, each in its
+- **Problem:** F13, F14, F42, F46.
+- **Change:** SHA pins with a version comment in 15 callers (6 at v0.0.6
+  now, 9 at v0.0.7 once released) and in the codex guides, each in its
   next release; Dependabot moves them.
 - **Files:** `.github/workflows/*.yml` in each caller.
 - **Interface:** the pin form below.
@@ -739,7 +742,7 @@ The plan is complete when:
 | `standards-sync --check` (0.0.23 build) | 8 `[LINKED]` in `~/Code` | 2026-12-16 |
 | `python3 tools/audit_compliance.py` (PR #15) | 274 repositories: L0 182, L1 86, L2 6, L3 0 | 2026-12-16 |
 | Same, on a clone of `feat/v0.0.23` | standards L3, 21 of 21 signals, plan check passes | 2026-12-16 |
-| `gh search code 'sebastienrousseau/pipelines/.github/workflows'` | 87 references, 44 `@main` in 14 repositories | 2026-12-16 |
+| `gh search code 'sebastienrousseau/pipelines/.github/workflows'` | 68 files; 39 non-SHA references on default branches (26 workflow, 13 docs) in 16 repositories | 2026-12-16 |
 | `gh api repos/.../rulesets` | active on all three | 2026-12-16 |
 
 ## 12. Family Members
@@ -771,7 +774,7 @@ uv and the repositories' own gates.
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D14 made; F31 to F43; P0.10 to P0.13, P1.9 to P1.12 added |
+| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D14 made; F31 to F46; P0.10 to P0.13, P1.9 to P1.12 added |
 | 4 | 2026-12-09 | Reformatted to the v0.0.19 template, not re-verified |
 | 3 | 2026-12-06 | v0.0.17 built; F27 to F30; WP-S18 to WP-S21 |
 | 2 | 2026-12-03 | Framework review: F22 to F26, D8, M6 |
