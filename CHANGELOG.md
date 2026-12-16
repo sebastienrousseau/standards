@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.23] - 2026-12-16
+
 ### Added
 
 - `standards-sync --ref REF` reads the standards at a tag or commit of
@@ -33,9 +35,12 @@ All notable changes to Standards are recorded here, in the form of
   `AGENTS.md` section 13 (rules 9 and 10) say so.
 - `make bench` (`scripts/bench.py`): time and memory budgets for
   `standards-sync --check`, which the git hooks run on every commit, and
-  for the plan linter. Measured at 36 ms and 32 ms, 18.4 MiB each, on 2026-12-16;
-  the budgets are 150 ms and 48 MiB. CI runs it on every operating system
+  for the plan linter. Measured at 36 ms and 32 ms, 18.4 MiB each, on
+  2026-12-16; the budgets are 150 ms and 48 MiB. CI runs it on every operating system
   and Python version in the test matrix.
+- `docs/IMPLEMENTATION-PLAN.md`: this repository's own plan (AGENTS.md
+  13.1), which `make lint` checks. `code-portfolio-compliance` and
+  `pipelines` are members of it (`docs/PLANS.md`).
 
 ### Changed
 
@@ -54,7 +59,6 @@ All notable changes to Standards are recorded here, in the form of
   itself and not the file it points to, with a regular file holding the
   released text, and says so. It used to leave a link into the source
   alone and write through a link to anywhere else.
-
 - `standards-sync` is now the package `standards_sync` (`src/`), split
   from `scripts/sync.py` with no change in behaviour, since that file had
   reached the 500-line ceiling (ADR 0006). Every public name is still
@@ -597,6 +601,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
 [0.0.21]: https://github.com/sebastienrousseau/standards/compare/v0.0.20...v0.0.21
 [0.0.20]: https://github.com/sebastienrousseau/standards/compare/v0.0.19...v0.0.20
