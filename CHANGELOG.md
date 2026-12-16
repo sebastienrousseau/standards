@@ -7,7 +7,7 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
-## [Unreleased]
+## [0.0.22] - 2026-12-16
 
 ### Fixed
 
@@ -535,6 +535,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
 [0.0.21]: https://github.com/sebastienrousseau/standards/compare/v0.0.20...v0.0.21
 [0.0.20]: https://github.com/sebastienrousseau/standards/compare/v0.0.19...v0.0.20
 [0.0.19]: https://github.com/sebastienrousseau/standards/compare/v0.0.18...v0.0.19
