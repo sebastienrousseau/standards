@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Behaviour of scripts/sync.py: drift checks, push, pull, hooks."""
+"""Behaviour of the standards_sync package: drift checks, push, pull, hooks."""
 
 from __future__ import annotations
 
@@ -9,8 +9,10 @@ import sys
 from pathlib import Path
 
 import pytest
-import sync
 from conftest import git_commit, write_standards
+
+import standards_sync as sync
+from standards_sync import check, cli, discovery, transfer
 
 # --- drift checks -------------------------------------------------------------
 
@@ -188,7 +190,7 @@ def test_an_interrupted_copy_leaves_the_target_whole(source: Path, tmp_path: Pat
         Path(dst).write_text("half")
         raise OSError("disk full")
 
-    monkeypatch.setattr(sync.shutil, "copy2", half_copy)
+    monkeypatch.setattr(transfer.shutil, "copy2", half_copy)
     assert sync.push_sync(source, [("T", target)]) == 1
     assert (target / "AGENTS.md").read_text() == "AGENTS.md v1\n"
     assert sorted(p.name for p in target.iterdir()) == sorted(sync.STANDARD_FILES)
@@ -341,7 +343,7 @@ def test_install_hooks_reports_a_failed_write(source: Path, capsys) -> None:
 def test_main_dispatch(argv: list[str], called: str, source: Path, home: Path, monkeypatch) -> None:
     monkeypatch.setenv("STANDARDS_REPO", str(source))
     seen: list[str] = []
-    monkeypatch.setattr(sync, called, lambda *a, **k: seen.append(called) or 7)
+    monkeypatch.setattr(cli, called, lambda *a, **k: seen.append(called) or 7)
     monkeypatch.setattr(sys, "argv", ["standards-sync", *argv])
     assert sync.main() == 7
     assert seen == [called]
@@ -359,7 +361,7 @@ def test_contradictory_options_warn(case, source: Path, home: Path, monkeypatch,
     argv, runs, warning = case
     monkeypatch.setenv("STANDARDS_REPO", str(source))
     seen: list[str] = []
-    monkeypatch.setattr(sync, runs, lambda *a, **k: seen.append(runs) or 0)
+    monkeypatch.setattr(cli, runs, lambda *a, **k: seen.append(runs) or 0)
     monkeypatch.setattr(sys, "argv", ["standards-sync", *argv])
     assert sync.main() == 0
     assert seen == [runs]
@@ -403,7 +405,7 @@ def test_unreadable_files_are_skipped(tmp_path: Path, monkeypatch: pytest.Monkey
     src, dst = tmp_path / "src", tmp_path / "dst"
     src.write_text("one\n")
     dst.write_text("two\n")
-    sync._print_diff(src / "missing", dst, "F", "T")
+    check._print_diff(src / "missing", dst, "F", "T")
     monkeypatch.setattr(Path, "open", _raise)
     assert sync.compute_hash(src) == ""
     monkeypatch.setattr(Path, "exists", _raise)
@@ -412,13 +414,13 @@ def test_unreadable_files_are_skipped(tmp_path: Path, monkeypatch: pytest.Monkey
 
 
 def test_without_git_nothing_counts_as_published(source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sync.shutil, "which", lambda _name: None)
+    monkeypatch.setattr(transfer.shutil, "which", lambda _name: None)
     assert sync.published_blobs(source, "AGENTS.md") == set()
 
 
 def test_same_file_check_tolerates_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (tmp_path / "a").write_text("a")
-    monkeypatch.setattr(sync.os.path, "samefile", _raise)
+    monkeypatch.setattr(transfer.os.path, "samefile", _raise)
     assert sync.is_same_file(tmp_path / "a", tmp_path / "a") is False
 
 
@@ -431,7 +433,7 @@ def test_cli_options_are_stable() -> None:
 
 
 def test_check_without_source_exits_zero(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(sync, "__file__", str(tmp_path / "bin" / "standards-sync"))
+    monkeypatch.setattr(discovery, "__file__", str(tmp_path / "bin" / "standards-sync"))
     monkeypatch.setattr(sys, "argv", ["standards-sync", "--check"])
     assert sync.main() == 0
     monkeypatch.setattr(sys, "argv", ["standards-sync", "--push"])

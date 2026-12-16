@@ -75,7 +75,7 @@ them is a breaking change and is called out in the CHANGELOG:
 - **Output stability**: push never overwrites a file edited in place
   without `--force`. A change that would make it do so is breaking even
   if no option changes.
-- **Python API**: the public functions of `scripts/sync.py`, checked
+- **Python API**: the public functions of the `standards_sync` package, checked
   against the last release by `make api`.
 
 A deprecation comes before any removal or change of the contract above.

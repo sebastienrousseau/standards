@@ -20,11 +20,11 @@ INSTALL   ?= install
 
 .PHONY: all install uninstall pkg
 
-all: man completions ## Generate the manpage and completions
+all: man completions zipapp ## Build the command, its manpage and completions
 
 install: all ## Install standards-sync, its manpage and completions under DESTDIR/PREFIX
 	$(INSTALL) -d $(DESTDIR)$(BINDIR) $(DESTDIR)$(MANDIR) $(DESTDIR)$(BASHCOMP) $(DESTDIR)$(ZSHCOMP) $(DESTDIR)$(FISHCOMP)
-	$(INSTALL) -m 755 scripts/sync.py $(DESTDIR)$(BINDIR)/standards-sync
+	$(INSTALL) -m 755 $(BUILD)/standards-sync $(DESTDIR)$(BINDIR)/standards-sync
 	$(INSTALL) -m 644 $(BUILD)/man/standards-sync.1 $(DESTDIR)$(MANDIR)/standards-sync.1
 	$(INSTALL) -m 644 $(BUILD)/completions/standards-sync.bash $(DESTDIR)$(BASHCOMP)/standards-sync
 	$(INSTALL) -m 644 $(BUILD)/completions/standards-sync.zsh $(DESTDIR)$(ZSHCOMP)/_standards-sync

@@ -11,8 +11,8 @@ the weaknesses that matter here.
 
 1. **The standards**: eight Markdown files that people and AI agents follow
    when they change any repository in the portfolio.
-2. **standards-sync**: one Python file (`scripts/sync.py`, standard library
-   only) that copies those eight files between this repository, `~/Code`
+2. **standards-sync**: one Python package (`src/standards_sync`, standard
+   library only, installed as a single executable zipapp) that copies those eight files between this repository, `~/Code`
    and the dotfiles copies, and checks them for drift.
 
 ## Security requirements

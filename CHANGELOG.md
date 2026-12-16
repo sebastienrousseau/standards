@@ -7,6 +7,18 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [Unreleased]
+
+### Changed
+
+- `standards-sync` is now the package `standards_sync` (`src/`), split
+  from `scripts/sync.py` with no change in behaviour, since that file had
+  reached the 500-line ceiling (ADR 0006). Every public name is still
+  importable from `standards_sync`. `make install`, the release's
+  `standards-sync` asset and the distribution packages install one
+  executable file, a zipapp of the package built with the standard
+  library (`make zipapp`), byte-identical across builds of one commit.
+
 ## [0.0.22] - 2026-12-16
 
 ### Fixed

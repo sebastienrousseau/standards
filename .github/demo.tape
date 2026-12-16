@@ -17,7 +17,7 @@ Set TypingSpeed 35ms
 Set Theme "Catppuccin Mocha"
 
 Hide
-Type "rm -rf build/demo && mkdir -p build/demo && export STANDARDS_REPO=$PWD STANDARDS_TARGETS=$PWD/build/demo PS1='$ ' && alias standards-sync='python3 scripts/sync.py' && clear"
+Type "rm -rf build/demo && mkdir -p build/demo && export STANDARDS_REPO=$PWD STANDARDS_TARGETS=$PWD/build/demo PS1='$ ' && make -s zipapp >/dev/null && alias standards-sync='python3 build/standards-sync' && clear"
 Enter
 Show
 

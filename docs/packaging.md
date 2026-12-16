@@ -14,8 +14,9 @@ For anyone packaging `standards-sync`.
   wheel and sdist. With `SOURCE_DATE_EPOCH` set, two builds are
   byte-identical; CI builds twice and compares (`make reproducible`).
 - **Install**: `make DESTDIR=<stage> PREFIX=/usr install` installs the
-  command, its manpage and bash, zsh and fish completions under FHS
-  paths. The manpage and completions are generated from the argument
+  command, one executable zipapp built from the package with the standard
+  library (`make zipapp`), and its manpage and bash, zsh and fish
+  completions, under FHS paths. The manpage and completions are generated from the argument
   parser at build time; none is committed.
 - **Tests**: `python3 -m pytest tests` needs only `pytest` and `git`, and
   no network.

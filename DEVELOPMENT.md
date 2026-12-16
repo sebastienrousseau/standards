@@ -29,17 +29,18 @@ The dev container (`.devcontainer/`) boots with the same tools.
 | `make fuzz-atheris` | coverage-guided fuzzing with Atheris (Linux x86-64 only; CI's `fuzz` job) |
 | `make smoke` | the command end to end, standard library only; `PYTHON=python3.9` checks the floor |
 | `make docs` | the manual, built strict, and the author link on every page |
-| `make api` | no breaking change to `sync.py`'s public API since the last release |
+| `make api` | no breaking change to `standards_sync`'s public API since the last release |
 | `make audit` | pip-audit over every locked dependency |
-| `make reproducible` | two builds give byte-identical wheel and sdist |
+| `make reproducible` | two builds give byte-identical wheel, sdist and zipapp |
 
 Install hooks run the same checks before each commit:
 `uvx pre-commit install` (the config is `.pre-commit-config.yaml`).
 
 ## Tests
 
-- `tests/`: behaviour of `scripts/sync.py`, against temporary git
-  repositories and a temporary `HOME`; and of the check scripts.
+- `tests/`: behaviour of the `standards_sync` package (`src/`), against
+  temporary git repositories and a temporary `HOME`; and of the check and
+  build scripts.
 - `fuzz/`: Hypothesis properties. Each `@example` is a corpus entry,
   replayed on every run; add one for every bug a fuzz run finds.
 

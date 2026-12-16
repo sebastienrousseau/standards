@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Property-based fuzzing of the parts of sync.py that take outside input.
+"""Property-based fuzzing of the parts of standards_sync that take outside input.
 
 STANDARDS_TARGETS is parsed from the environment, and blob_of decides
 whether a file in the workspace may be overwritten, so it is checked
@@ -20,9 +20,10 @@ import pytest
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import sync
+import standards_sync as sync
+from standards_sync.discovery import _env_targets
 
 GIT = shutil.which("git")
 PATH_TEXT = st.text(st.characters(blacklist_categories=("Cs",), blacklist_characters="\x00"), max_size=40)
@@ -36,7 +37,7 @@ PATH_TEXT = st.text(st.characters(blacklist_categories=("Cs",), blacklist_charac
 @example(f"/  /{os.pathsep} ./ /{os.pathsep}")  # Atheris, PR #12: normalises to Path(" ")
 @settings(max_examples=300, deadline=None)
 def test_env_targets_never_yield_blank_entries(value: str) -> None:
-    targets = sync._env_targets(value)
+    targets = _env_targets(value)
     assert len(targets) <= value.count(os.pathsep) + 1
     for label, path in targets:
         assert label

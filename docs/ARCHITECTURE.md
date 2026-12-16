@@ -3,10 +3,20 @@
 
 # Architecture
 
-`standards-sync` is one Python file, `scripts/sync.py`, with no
-dependencies beyond the standard library and `git`. The dotfiles vendor it
-byte for byte as `~/.local/bin/standards-sync`, so it stays a single file
-([ADR 0002](adr/0002-one-canonical-source.md)).
+`standards-sync` is the Python package `standards_sync`
+(`src/standards_sync`), with no dependencies beyond the standard library
+and `git`. Its modules follow the work it does: `discovery` finds the
+source and the targets, `check` compares them, `transfer` pushes and
+pulls, `hooks` installs the git hooks and `cli` reads the command line.
+The package re-exports every public name, so `import standards_sync`
+gives the whole API.
+
+The wheel installs the command as an entry point. Everywhere else,
+`make install`, the release's `standards-sync` asset and the distribution
+packages, it is one executable file: a zipapp of the package that
+`scripts/build_zipapp.py` builds with sorted, uncompressed entries and
+fixed timestamps, so two builds of one commit are byte-identical
+([ADR 0006](adr/0006-a-package-when-sync-grows.md)).
 
 ## The files it manages
 

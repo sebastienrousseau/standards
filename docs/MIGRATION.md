@@ -19,7 +19,7 @@ standards-sync --check    # every target [OK] or linked
 
 ## From the vendored script to an installed command
 
-The dotfiles install `scripts/sync.py` as `~/.local/bin/standards-sync`.
+Older dotfiles installed `scripts/sync.py` as `~/.local/bin/standards-sync`.
 To install it from this repository instead, with its manpage and
 completions:
 

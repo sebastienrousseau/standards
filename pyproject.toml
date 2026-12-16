@@ -59,16 +59,14 @@ dev = [
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
-# scripts/sync.py is the one source file until it next grows (docs/adr/0006).
-# The wheel installs it as a module.
+# The package standards_sync (docs/adr/0006). The wheel installs it with the
+# standards-sync entry point; make zipapp packs it as one executable file.
 [tool.hatch.build.targets.wheel]
-bypass-selection = true
-
-[tool.hatch.build.targets.wheel.force-include]
-"scripts/sync.py" = "standards_sync.py"
+packages = ["src/standards_sync"]
 
 [tool.hatch.build.targets.sdist]
 include = [
+  "src/",
   "scripts/",
   "tests/",
   "fuzz/",
@@ -99,11 +97,11 @@ testpaths = ["tests", "fuzz"]
 addopts = "-q --strict-markers"
 
 [tool.coverage.run]
-source = ["scripts"]
+source = ["src", "scripts"]
 branch = true
 
 [tool.coverage.report]
-# 95 percent, branches included: sync.py writes into the workspace and the
+# 95 percent, branches included: standards-sync writes into the workspace and the
 # dotfiles, so every overwrite decision is tested, and so is every arm that
 # tolerates an unreadable path. The margin is for platform-specific arms.
 fail_under = 95
