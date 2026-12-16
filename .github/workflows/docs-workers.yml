@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Builds the manual and deploys it to Cloudflare Workers static assets on
+# the route sebastienrousseau.com/standards/*, so every link to the
+# manual keeps working (owner decision D15, WEBSITE-STANDARD.md section
+# 1). docs.yml keeps deploying GitHub Pages as the fallback until the
+# Worker has served the manual for one full release. Runs only on main:
+# it needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets,
+# which the owner creates. A workflow of its own, since both deploys
+# upload an artifact named github-pages.
+
+name: Docs on Workers
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: docs-workers-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  manual:
+    if: github.ref == 'refs/heads/main'
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@4b2473aa78394f157881db0230205d49d7fbc3a7 # v0.0.7 (pre-release head; repin to the tag at release)
+    # The union of docs.yml's jobs; the Pages deploy itself is skipped
+    # with host: cloudflare.
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      pages: write
+    with:
+      type: static
+      setup-uv: true
+      python-version: "3.13"
+      build-command: make docs-workers
+      output-directory: build/workers
+      host: cloudflare
+      domain: sebastienrousseau.com/standards
+      zone: sebastienrousseau.com
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

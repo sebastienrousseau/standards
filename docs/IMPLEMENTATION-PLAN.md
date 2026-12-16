@@ -84,15 +84,16 @@ Rulesets now protect `main` in all three repositories.
 | --- | --- | --- | --- |
 | P0.5 Ruleset for standards | Done | ruleset 29748609, 2026-12-16 | Nothing |
 | P0.6 Audit false negatives | Partial | PR #15 (`457b9cf` skips every virtualenv): the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15 |
-| P0.7 pipelines hygiene and README | Partial | PR #44 green | Merge and release v0.0.7 |
-| P0.8 Pin every pipelines caller | Partial | 6 pull requests green (audiotext, dtt, pain, password-generator-pro, pulse, talkwave) | 9 `docs.yml` callers wait on pipelines v0.0.7 (F46) |
-| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 15 of 24 | Packaging (D16); the manual's first deploy (P1.12) |
+| P0.7 pipelines hygiene and README | Partial | PR #44 merged (`b8d5bd6`); PR #45 green | Merge #45, release v0.0.7 |
+| P0.8 Pin every pipelines caller | Partial | 6 merged (audiotext #8, dtt #172, pain #19, password-generator-pro #56, pulse #7, talkwave #17) | 9 `docs.yml` callers wait on pipelines v0.0.7 (F46) |
+| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 15 of 24 | `pkg/` packages on PR #15 (D16); the manual's first deploy (P1.12) |
 | P0.12 Publish to the tap and the AUR | Next | tap and AUR at 0.0.16 | Run with the v0.0.23 release script |
 | P1.1 Released copies, not links | Partial | `feat/v0.0.23`, ADR 0007 | Dotfiles stop linking (P0.4) |
 | P1.3 Plan linter | Done | `scripts/check_plan.py`, `make lint` | Nothing |
 | P1.9 This plan in the repository | Done | `docs/IMPLEMENTATION-PLAN.md` | Nothing |
 | P1.10 Time and memory budgets | Done | `make bench`, CI test matrix | Nothing |
 | P1.11 standards-sync as a package | Done | `src/standards_sync/`, ADR 0006 carried out | Nothing |
+| P0.13 Stale Dependabot branches | Done | three deleted 2026-12-16, head SHAs recorded | Nothing |
 
 **Next:** merge PR #39, #15 and #44 on green, then release standards
 v0.0.23, code-portfolio-compliance v0.0.6 and pipelines v0.0.7 with the
@@ -115,8 +116,6 @@ handover scripts, and the dotfiles' switch from links to copies.
 | --- | --- | --- | --- | --- |
 | D2 | How fast must each repository carry its plan? | A: in each repository's next release; B: a sweep now; C: only repositories with an artifact | A, tracked by the audit's plan signal | P1.4 |
 | D7 | Is there a commercial angle for the standards and the audit? | A: internal only; B: a hosted audit; C: a public reference | The owner states pillars 4 and 5; the plan assumes A | Section 4 |
-| D15 | Where does the standards manual live on Workers? | A: keep `sebastienrousseau.com/standards/` as a route on the site's Worker; B: `standards.sebastienrousseau.com` with redirects | A: no URL changes for the 260 repositories that link to it | P1.12 |
-| D16 | How does code-portfolio-compliance meet C5.L2? | A: distribution packages (`pkg/`), like standards; B: a container image, with a base image approved by name; C: declare it not applicable at L2 and stay L1 on C5 | A: it reuses the recipes standards already builds and tests | P0.9 |
 
 ### Made
 
@@ -136,6 +135,8 @@ handover scripts, and the dotfiles' switch from links to copies.
 | D12 | The tap and the AUR are updated by the owner's release script | 2026-12-16 | P0.12 |
 | D13 | Manuals deploy to Cloudflare Workers, prepared by Claude, token and route by the owner | 2026-12-16 | P1.12 |
 | D14 | code-portfolio-compliance API docs come from `pydoc`, no new dependency | 2026-12-16 | P1.12 |
+| D15 | The standards manual stays at `sebastienrousseau.com/standards/`, a route of its own Worker (option A) | 2026-12-16 | P1.12 |
+| D16 | code-portfolio-compliance meets C5.L2 with `pkg/` distribution packages (option A) | 2026-12-16 | P0.9 |
 
 ## 3. Snapshot
 
@@ -449,7 +450,7 @@ phase is shippable on its own.
 | P0.10 Correct the v0.0.22 notes | Added | Done | Release page edited, file fixed | `gh release view v0.0.22`. 2026-12-16 |
 | P0.11 Find the clone in `Public/Python` | Added | Done | Discovery path fixed | v0.0.22, PR #38 |
 | P0.12 Publish to the tap and the AUR | Added | Next | Release script updates both | `brew info` and the AUR show 0.0.23 |
-| P0.13 Delete stale Dependabot branches | Added | Next | Owner deletes three branches | `gh api .../branches` lists none |
+| P0.13 Delete stale Dependabot branches | Added | Done | Three branches deleted, head SHAs recorded | `gh api .../branches` lists none. 2026-12-16 |
 
 ### P1: Core Architecture and Performance (standards 0.0.23, code-portfolio-compliance 0.0.6)
 
@@ -466,7 +467,7 @@ phase is shippable on its own.
 | P1.9 This plan in the repository | Added | Done | `docs/IMPLEMENTATION-PLAN.md` | `make lint` |
 | P1.10 Time and memory budgets | Added | Partial | `make bench` in standards; the audit next | Both repositories gate a budget |
 | P1.11 standards-sync as a package | Added | Done | `src/standards_sync/`, zipapp | `make reproducible` |
-| P1.12 Manuals on Workers | Added | Partial | pipelines `build-command` (PR #44); code-portfolio-compliance `make manual`, `make api-docs` and a Workers deploy from `main` (PR #15); standards manual moved | Both manuals live on Workers |
+| P1.12 Manuals on Workers | Added | Partial | pipelines `build-command` (PR #44) and `setup-uv` (PR #45); standards `docs-workers.yml`; code-portfolio-compliance `make manual`, `make api-docs` and a Workers deploy from `main` (PR #15); standards manual moved | Both manuals live on Workers |
 
 ### P2: Differentiators Backed by Research (standards 0.0.23, pipelines 0.0.8)
 
@@ -571,21 +572,6 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 - **Rollback:** publish the previous recipe.
 - **Effort:** S · **Depends on:** the v0.0.23 release · **Owner:** Sebastien Rousseau
 
-#### P0.13. Delete stale Dependabot branches
-
-- **Problem:** F43.
-- **Change:** the owner deletes `dependabot/uv/dev-tools-8c64c55303`,
-  `dependabot/uv/dev-tools-a0c23c93b0` and
-  `dependabot/pip/requirements/filelock-4.3.0`.
-- **Files:** none.
-- **Interface:** none.
-- **Test first:** `gh api .../branches` lists them.
-- **Done when:** it does not.
-- **Gate:** `delete_branch_on_merge`.
-- **Breaking:** none.
-- **Rollback:** recreate from the commit.
-- **Effort:** S · **Depends on:** none · **Owner:** Sebastien Rousseau
-
 #### P1.1. Released copies, not links (WP-S4)
 
 - **Problem:** F1, F2.
@@ -647,7 +633,10 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 - **Change:** pipelines `docs.yml` gains a `build-command` for
   `type: static` (v0.0.7); code-portfolio-compliance builds a manual and
   `pydoc` API pages (D14, `make api-docs` done on PR #15) and deploys
-  them with it (`host: cloudflare`); the standards manual moves per D15.
+  them with it (`host: cloudflare`); the standards manual deploys to the
+  route `sebastienrousseau.com/standards/*` (D15) through
+  `docs-workers.yml` and `make docs-workers`, with `setup-uv` (pipelines
+  PR #45); GitHub Pages stays the fallback for one release.
 - **Files:** `Makefile`, `.github/workflows/docs.yml` in both.
 - **Interface:** the manuals' URLs.
 - **Test first:** the self-audit fails C2.L2 and C6.L2.
@@ -656,7 +645,7 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 - **Gate:** each docs job.
 - **Breaking:** none while GitHub Pages stays the fallback.
 - **Rollback:** GitHub Pages.
-- **Effort:** M · **Depends on:** D13, D15, the owner's token · **Owner:** Sebastien Rousseau
+- **Effort:** M · **Depends on:** D13, D15, pipelines PR #45, the owner's token · **Owner:** Sebastien Rousseau
 
 #### P2.2. Enforce 1.6 on pull requests (WP-S15)
 
@@ -681,7 +670,6 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 | pipelines 0.0.7 | P0 | P0.7, P0.8 | No | Security, Product | next |
 | Each caller's next release | P0 | P0.8 | No | Security | 2026-12 |
 | dotfiles next release | P0, P1 | P0.4, P1.8 | No | Architecture | 2026-12 |
-| Owner, after the releases | P0 | P0.13 | No | Community | 2026-12 |
 | Each repository's next release | P1 | P1.4 | No | Architecture | rolling |
 | pipelines 0.0.8 | P2 | P2.2 | No (opt-in) | Verification | after AgtMLS |
 
@@ -775,7 +763,7 @@ uv and the repositories' own gates.
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D14 made; F31 to F46; P0.10 to P0.13, P1.9 to P1.12 added |
+| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D16 made; F31 to F46; P0.10 to P0.13, P1.9 to P1.12 added |
 | 4 | 2026-12-09 | Reformatted to the v0.0.19 template, not re-verified |
 | 3 | 2026-12-06 | v0.0.17 built; F27 to F30; WP-S18 to WP-S21 |
 | 2 | 2026-12-03 | Framework review: F22 to F26, D8, M6 |

@@ -41,6 +41,12 @@ All notable changes to Standards are recorded here, in the form of
 - `docs/IMPLEMENTATION-PLAN.md`: this repository's own plan (AGENTS.md
   13.1), which `make lint` checks. `code-portfolio-compliance` and
   `pipelines` are members of it (`docs/PLANS.md`).
+- The manual also deploys to Cloudflare Workers static assets on the
+  route `sebastienrousseau.com/standards/*` (`docs-workers.yml`,
+  `make docs-workers`, owner decision D15), so its address does not
+  change. GitHub Pages stays the fallback for one release
+  (`WEBSITE-STANDARD.md` section 1). The deploy runs from `main` once
+  the owner adds the Cloudflare secrets.
 
 ### Changed
 

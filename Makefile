@@ -14,7 +14,7 @@ BUILD    := build
 SHELLS   := bash zsh fish
 PYTHON   ?= python3
 
-.PHONY: help check lint fmt test bench fuzz fuzz-atheris smoke docs linkcheck api audit man completions \
+.PHONY: help check lint fmt test bench fuzz fuzz-atheris smoke docs docs-workers linkcheck api audit man completions \
         zipapp templates dist reproducible sbom demo clean
 
 help: ## List the tasks
@@ -63,6 +63,10 @@ docs: ## Build the manual with warnings as errors, then check every page
 	$(RUN) zensical build --strict --clean
 	rm -rf $(BUILD)/site && mkdir -p $(BUILD) && mv site $(BUILD)/site
 	$(RUN) python scripts/check_docs.py --site $(BUILD)/site
+
+docs-workers: docs ## Lay the manual out for Workers, under standards/ as the route serves it
+	rm -rf $(BUILD)/workers && mkdir -p $(BUILD)/workers
+	cp -R $(BUILD)/site $(BUILD)/workers/standards
 
 REMAP := --remap 'https://raw.githubusercontent.com/sebastienrousseau/standards/main/(.*) file://$(CURDIR)/$$1' \
          --remap 'https://github.com/sebastienrousseau/standards/blob/main/(.*) file://$(CURDIR)/$$1' \
