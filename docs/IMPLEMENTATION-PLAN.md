@@ -82,10 +82,10 @@ Rulesets now protect `main` in all three repositories.
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
 | P0.5 Ruleset for standards | Done | ruleset 29748609, 2026-12-16 | Nothing |
-| P0.6 Audit false negatives | Partial | PR #15 (container only) | SLSA, interpreted programs, CLI containers (F41) |
+| P0.6 Audit false negatives | Partial | PR #15: the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15; skip every virtualenv folder (F45) |
 | P0.7 pipelines hygiene and README | Partial | PR #44 green | Merge and release v0.0.7 |
 | P0.8 Pin every pipelines caller | Partial | 14 pull requests open | Merge each in its repository's next release |
-| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15 | Manual and API docs (P1.12), packaging (D16) |
+| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 14 of 24 | Deployed manual (P1.12), packaging (D16) |
 | P0.12 Publish to the tap and the AUR | Next | tap and AUR at 0.0.16 | Run with the v0.0.23 release script |
 | P1.1 Released copies, not links | Partial | `feat/v0.0.23`, ADR 0007 | Dotfiles stop linking (P0.4) |
 | P1.3 Plan linter | Done | `scripts/check_plan.py`, `make lint` | Nothing |
@@ -421,6 +421,8 @@ repository's docs job.
 | F40 | Medium | Documentation | code-portfolio-compliance has no deployed manual and no API docs (C2.L2, C6.L2) | self-audit, 2026-12-16 | Verified | P1.12 |
 | F41 | Medium | Verification and Reliability | The audit fails standards on C4.L3 and C5.L2 for a static binary, SLSA wording and a container it cannot have | audit of the candidate tree, 2026-12-16 | Verified | P0.6 |
 | F42 | High | Security and Supply Chain | 14 callers use `pipelines@main`; 21 repositories fail the new C7.L2 | `gh search code`; audit, 2026-12-16 | Verified | P0.8 |
+| F44 | Medium | Documentation | pipelines `docs.yml` `type: static` uploads a checked-out folder only, so a site built in CI cannot be deployed without committing generated output | `docs.yml` at `b73a5af` and on `main` | Verified | P1.12 |
+| F45 | Low | Verification and Reliability | The audit counts programs in virtualenv folders other than `.venv` (such as `.venv-docs`) as shipped | workspace run of PR #15, 2026-12-16 | Verified | P0.6 |
 | F43 | Low | Community and Governance | Stale Dependabot branches with no pull request in code-portfolio-compliance and pipelines | `gh api .../branches` | Verified | P0.13 |
 
 ## 7. The Plan
@@ -437,7 +439,7 @@ phase is shippable on its own.
 | P0.3 Secretive keys in `KEYS.asc` (WP-S20) | Kept | Done | Both ECDSA keys | v0.0.17 preflight |
 | P0.4 Carry the files to every target (WP-S3) | Modified | Blocked | Dotfiles copy instead of link, pin 0.0.23 | `standards-sync --check` exits 0 on both hosts. Blocked by the dotfiles release |
 | P0.5 Branch hygiene and a ruleset (WP-S12) | Kept | Done | Ruleset 29748609 | `gh api .../rulesets`. 2026-12-16 |
-| P0.6 Audit false negatives (WP-S8) | Modified | Partial | Container-only n/a; SLSA evidence, interpreted programs, CLI containers | The candidate standards tree audits L3 |
+| P0.6 Audit false negatives (WP-S8) | Modified | Partial | Container-only n/a; SLSA attestations, interpreted programs, CLI containers (PR #15); virtualenv folders | PR #15 merged; the standards tree audits L3 |
 | P0.7 pipelines hygiene and README (WP-S11) | Kept | Partial | Template README, CoC, docs, ruleset | PR #44 merged, v0.0.7 released |
 | P0.8 Pin every pipelines caller (WP-S10) | Modified | Partial | SHA pins in pipelines and 14 callers; audit check | `gh search code` finds no non-SHA reference on a default branch |
 | P0.9 Protect, scan, re-tier code-portfolio-compliance (WP-S9) | Kept | Partial | Ruleset, Scorecard, `tier: L2` | Self-audit passes L2 |
@@ -491,10 +493,11 @@ phase is shippable on its own.
 
 #### P0.6. Audit false negatives (WP-S8)
 
-- **Problem:** F11, F41.
+- **Problem:** F11, F41, F45.
 - **Change:** count `attest-build-provenance` as SLSA; mark the static
   binary not applicable for interpreted programs; mark the container not
-  applicable for a command-line tool shipped through `pkg/`.
+  applicable for a command-line tool shipped through `pkg/` (all three on
+  PR #15); skip every virtualenv folder.
 - **Files:** `tools/checks_c4.py`, `tools/checks_c5.py`, tests.
 - **Interface:** reason strings in `audit.json`.
 - **Test first:** a Python CLI fixture fails C4.L3 today.
@@ -636,10 +639,11 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 
 #### P1.12. Manuals on Workers
 
-- **Problem:** F39, F40.
-- **Change:** code-portfolio-compliance builds a manual and `pydoc` API
-  pages (D14) and deploys them with pipelines' `docs.yml`
-  (`host: cloudflare`); the standards manual moves per D15.
+- **Problem:** F39, F40, F44.
+- **Change:** pipelines `docs.yml` gains a `build-command` for
+  `type: static` (v0.0.7); code-portfolio-compliance builds a manual and
+  `pydoc` API pages (D14, `make api-docs` done on PR #15) and deploys
+  them with it (`host: cloudflare`); the standards manual moves per D15.
 - **Files:** `Makefile`, `.github/workflows/docs.yml` in both.
 - **Interface:** the manuals' URLs.
 - **Test first:** the self-audit fails C2.L2 and C6.L2.
@@ -732,7 +736,8 @@ The plan is complete when:
 | `make check` (standards, `feat/v0.0.23`) | all gates passed, 155 tests, 99% | 2026-12-16 |
 | `make bench` | 36 ms and 32 ms, 18.4 MiB; budgets 150 ms, 48 MiB | 2026-12-16 |
 | `standards-sync --check` (0.0.23 build) | 8 `[LINKED]` in `~/Code` | 2026-12-16 |
-| `python3 tools/audit_compliance.py` | 274 repositories: L0 182, L1 86, L2 6, L3 0 | 2026-12-16 |
+| `python3 tools/audit_compliance.py` (PR #15) | 274 repositories: L0 182, L1 86, L2 6, L3 0 | 2026-12-16 |
+| Same, on a clone of `feat/v0.0.23` | standards L3, 21 of 21 signals, plan check passes | 2026-12-16 |
 | `gh search code 'sebastienrousseau/pipelines/.github/workflows'` | 87 references, 44 `@main` in 14 repositories | 2026-12-16 |
 | `gh api repos/.../rulesets` | active on all three | 2026-12-16 |
 
