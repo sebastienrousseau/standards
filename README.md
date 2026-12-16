@@ -87,10 +87,14 @@ yay -S standards-sync               # or any AUR helper
 Each [release](https://github.com/sebastienrousseau/standards/releases)
 also carries a `.deb` and a `.rpm`, and the recipes for Arch (AUR),
 Homebrew and Nix; [docs/packaging.md](docs/packaging.md) lists them.
+[Repology](https://repology.org/project/standards-sync/versions) tracks
+where it is packaged.
 
 The [dotfiles](https://github.com/sebastienrousseau/dotfiles) also install
-it as `~/.local/bin/standards-sync`, and link `~/Code`'s standards to a
-clone of this repository.
+it as `~/.local/bin/standards-sync`. From 0.0.23, `~/Code` holds copies of
+the latest release, not links into a clone: `standards-sync --check`
+reports a link as `[LINKED]` and `--push` replaces it
+([ADR 0007](docs/adr/0007-released-copies-not-links.md)).
 
 ---
 
@@ -163,8 +167,19 @@ governance, not a product with alternatives, and no comparison is claimed.
 
 ## Benchmarks
 
-This section does not apply: `standards-sync` hashes and copies eight
-small text files, and no performance claim is made.
+`make bench` (`scripts/bench.py`) runs `standards-sync --check`, which
+the git hooks run on every commit, and the plan linter ten times each on a
+fixture of the eight standard files and two targets, and fails when the
+median time or the peak memory of a run passes its budget. CI runs it on
+Linux and macOS for every Python version in the test matrix.
+
+| Command | Median, measured | Peak memory, measured | Budget |
+| :--- | :--- | :--- | :--- |
+| `standards-sync --check` | 36 ms | 18.4 MiB | 150 ms, 48 MiB |
+| `scripts/check_plan.py` | 32 ms | 18.4 MiB | 150 ms, 48 MiB |
+
+Measured on 2026-12-16 on a Linux x86-64 laptop with Python 3.13; most of
+the time is interpreter start-up.
 
 ---
 

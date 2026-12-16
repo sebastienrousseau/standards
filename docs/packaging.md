@@ -61,5 +61,6 @@ from the release page; nixpkgs is the next submission.
 There is no container image: the command edits files in the user's home
 directory and their workspace, so a container would need the home
 directory mounted to do anything, and would add nothing a package does
-not. There is no frozen binary either: the command is a single Python
-file that runs on the system `python3`.
+not. There is no frozen binary either: the command is a zipapp, one
+file built from the `standards_sync` package with the standard library,
+that runs on the system `python3` (ADR 0006).

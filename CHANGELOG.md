@@ -20,6 +20,22 @@ All notable changes to Standards are recorded here, in the form of
   `[UNLINKED]` drift (AGENTS.md section 10.2, finding F28). A missing
   file is not drift. `standards-sync` never writes these files; the
   dotfiles own them.
+- `scripts/check_plan.py`: a standard-library linter for implementation
+  plans (decision D3). It checks the title against the Baseline field, the
+  14 sections in order, the As of and Next review dates, the em dash
+  rule, the Mark, State, Severity and Provenance labels, the chain from
+  finding to plan item to release map and decision, both scorecards and
+  their averages, and the depth that `.compliance.yml` criticality asks
+  for. `make lint` runs it on `docs/IMPLEMENTATION-PLAN.md`.
+- Plan depth follows criticality (decision D8): an incubator writes
+  sections 1, 2, 6, 10 and 11 in full, a standard plan every section, and
+  a core plan also links the ADR for every decision made. The template and
+  `AGENTS.md` section 13 (rules 9 and 10) say so.
+- `make bench` (`scripts/bench.py`): time and memory budgets for
+  `standards-sync --check`, which the git hooks run on every commit, and
+  for the plan linter. Measured at 36 ms and 32 ms, 18.4 MiB each, on 2026-12-16;
+  the budgets are 150 ms and 48 MiB. CI runs it on every operating system
+  and Python version in the test matrix.
 
 ### Changed
 
@@ -46,6 +62,12 @@ All notable changes to Standards are recorded here, in the form of
   `standards-sync` asset and the distribution packages install one
   executable file, a zipapp of the package built with the standard
   library (`make zipapp`), byte-identical across builds of one commit.
+
+### Fixed
+
+- `.github/releases/v0.0.22.md`: the second highlight said `--push`
+  stopped spreading old copies; it never did. It kept stale copies, and
+  now updates them.
 
 ## [0.0.22] - 2026-12-16
 

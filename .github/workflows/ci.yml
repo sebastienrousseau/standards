@@ -66,6 +66,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Tests with the coverage gate
         run: make test
+      - name: Time and memory budgets (scripts/bench.py)
+        run: make bench
       - name: Fuzz corpus replay and property tests
         run: make fuzz
 

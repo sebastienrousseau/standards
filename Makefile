@@ -14,13 +14,13 @@ BUILD    := build
 SHELLS   := bash zsh fish
 PYTHON   ?= python3
 
-.PHONY: help check lint fmt test fuzz fuzz-atheris smoke docs linkcheck api audit man completions \
+.PHONY: help check lint fmt test bench fuzz fuzz-atheris smoke docs linkcheck api audit man completions \
         zipapp templates dist reproducible sbom demo clean
 
 help: ## List the tasks
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 
-check: lint test fuzz smoke docs api audit reproducible ## Run every gate CI runs
+check: lint test bench fuzz smoke docs api audit reproducible ## Run every gate CI runs
 	@echo "make check: all gates passed"
 
 lint: ## Lint and format checks, complexity, spelling, Markdown, REUSE, workflows, docs
@@ -28,6 +28,7 @@ lint: ## Lint and format checks, complexity, spelling, Markdown, REUSE, workflow
 	$(RUN) ruff format --check .
 	$(RUN) python scripts/check_complexity.py
 	$(RUN) python scripts/check_docs.py
+	$(RUN) python scripts/check_plan.py docs/IMPLEMENTATION-PLAN.md
 	$(RUN) python scripts/check_lock.py
 	$(RUN) codespell
 	$(RUN) reuse lint --quiet
@@ -42,6 +43,9 @@ fmt: ## Format the Python sources
 test: ## Unit tests with the coverage gate
 	$(RUN) coverage run -m pytest tests
 	$(RUN) coverage report
+
+bench: ## Time and memory budgets for standards-sync --check and the plan linter
+	$(RUN) python scripts/bench.py
 
 smoke: ## End-to-end run of the command with the standard library only (PYTHON=python3.9 for the floor)
 	$(PYTHON) tests/smoke.py
