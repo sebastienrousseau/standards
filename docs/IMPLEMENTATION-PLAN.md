@@ -4,8 +4,9 @@
 # standards - Plan
 
 **The v0.0.23 candidate meets every bar to 9 in code and CI; what stands
-between it and the release is merging four pull requests, five owner
-actions, and the dotfiles switching `~/Code` from links to copies.**
+between it and the release is merging the three release pull requests,
+the owner actions in section 1, and the dotfiles switching `~/Code` from
+links to copies.**
 
 This plan audits `sebastienrousseau/standards` at `880a233` (`main`,
 release v0.0.22, 2026-12-16) and its v0.0.23 candidate on `feat/v0.0.23`,
@@ -34,8 +35,8 @@ that waits on AgtMLS.
 
 | Figure | Value | Source |
 | --- | --- | --- |
-| Engineering average | 9.0 / 10 for the v0.0.23 candidate, 6.0 on `main`, up from 4.5 | section 5, scored 2026-12-16 |
-| `pipelines@main` callers | 14 repositories, each with a pull request that pins by SHA | `gh search code`, 2026-12-16 |
+| Engineering average | 9.0 for the v0.0.23 candidate (6.0 on `main`, up from 4.5) | section 5, scored 2026-12-16 |
+| `pipelines@main` callers | 14, each with a pull request that pins by SHA | `gh search code`, 2026-12-16 |
 | Releases since plan 4 | 5 (v0.0.18 to v0.0.22) | `gh release list`, 2026-12-16 |
 
 **Engineering Scorecard:**
