@@ -75,12 +75,31 @@ def is_same_file(a: Path, b: Path) -> bool:
         return False
 
 
-def _push_one(src_dir: Path, fname: str, dst: Path, force: bool) -> str:
-    """Push one standard file to `dst`: "copied", "linked", "kept", "error" or "absent"."""
-    src = src_dir / fname
+def _replace_link(src: Path, dst: Path) -> None:
+    """Replace the link `dst` itself, not the file it points to, with a copy of `src`, in one rename."""
+    tmp = dst.with_name(f".{dst.name}.standards-sync.tmp")
+    try:
+        shutil.copy2(src, tmp)
+        os.replace(tmp, dst)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _push_one(src_dir: Path, fname: str, dst: Path, force: bool, files: Path | None = None) -> str:
+    """Push one standard file from `files` (or `src_dir`) to `dst`: "copied", "linked", "kept", "error" or "absent".
+
+    A link is replaced by a copy: the file it points to keeps its content, so
+    nothing is lost, and a target holds a released copy, never a link.
+    """
+    src = (files or src_dir) / fname
     try:
         if not src.is_file():
             return "absent"
+        if dst.is_symlink():
+            link = os.readlink(dst)
+            _replace_link(src, dst)
+            print(f"  [COPIED] {fname}: replaced the link to {link} with a copy")
+            return "copied"
         if is_same_file(src, dst):
             print(f"  [LINKED]  {fname}")
             return "linked"
@@ -103,7 +122,7 @@ def push_file(src_dir: Path, fname: str, dst: Path, force: bool) -> bool:
     return _push_one(src_dir, fname, dst, force) == "kept"
 
 
-def _push_target(src_dir: Path, label: str, target_dir: Path, force: bool) -> list[str]:
+def _push_target(src_dir: Path, label: str, target_dir: Path, force: bool, files: Path | None) -> list[str]:
     """Push every standard file into one target; return each file's outcome."""
     try:
         target_dir.mkdir(parents=True, exist_ok=True)
@@ -111,23 +130,27 @@ def _push_target(src_dir: Path, label: str, target_dir: Path, force: bool) -> li
         print(f"Cannot update {label} ({target_dir}): {e}")
         return ["error"] * len(STANDARD_FILES)
     print(f"Updating: {label} ({target_dir})")
-    outcomes = [_push_one(src_dir, fname, target_dir / fname, force) for fname in STANDARD_FILES]
+    outcomes = [_push_one(src_dir, fname, target_dir / fname, force, files) for fname in STANDARD_FILES]
     print()
     return outcomes
 
 
-def push_sync(src_dir: Path | None, targets: list[tuple[str, Path]], force: bool = False) -> int:
+def push_sync(
+    src_dir: Path | None, targets: list[tuple[str, Path]], force: bool = False, files: Path | None = None
+) -> int:
     """Propagate canonical repo files to all target destinations.
 
-    A target file edited in place is kept and reported, unless `force`:
-    adopt it with --pull, or overwrite it with --push --force. A target
-    that links to the source is reported as linked and left alone.
+    The files are read from `files`, the released text, or from `src_dir`
+    when it is None; `src_dir`'s history tells a published version from an
+    edit. A target file edited in place is kept and reported, unless
+    `force`: adopt it with --pull, or overwrite it with --push --force. A
+    target file that is a link is replaced by a copy.
     """
     if src_dir is None:
         print("Cannot push: no standards source directory located.")
         return 1
     print(f"Synchronizing {len(STANDARD_FILES)} standard files to {len(targets)} targets...\n")
-    outcomes = [o for label, target_dir in targets for o in _push_target(src_dir, label, target_dir, force)]
+    outcomes = [o for label, target_dir in targets for o in _push_target(src_dir, label, target_dir, force, files)]
     kept, errors = outcomes.count("kept"), outcomes.count("error")
     if kept:
         print(f"Push synchronization kept {kept} file(s) edited in place; nothing of them was overwritten.")
@@ -168,8 +191,8 @@ def _pull_one(src_dir: Path, code_dir: Path, fname: str, force: bool) -> str:
     return "pulled"
 
 
-def pull_sync(src_dir: Path | None, force: bool = False) -> int:
-    """Pull edits from ~/Code into the source, then push; [STALE] files only with `force`."""
+def pull_sync(src_dir: Path | None, force: bool = False, files: Path | None = None) -> int:
+    """Pull edits from ~/Code into the source, then push `files` (or `src_dir`); [STALE] files only with `force`."""
     if src_dir is None:
         print("Cannot pull: no standards destination directory located.")
         return 1
@@ -182,5 +205,5 @@ def pull_sync(src_dir: Path | None, force: bool = False) -> int:
     print(f"Pulling standards from workspace root ({code_dir}) into repo...\n")
     stale = [_pull_one(src_dir, code_dir, fname, force) for fname in STANDARD_FILES].count("stale")
     print("\nPull complete. Running push to update dotfiles mirrors...")
-    pushed = push_sync(src_dir, [t for t in get_target_dirs(src_dir) if t[0] != "Workspace Root"])
+    pushed = push_sync(src_dir, [t for t in get_target_dirs(src_dir) if t[0] != "Workspace Root"], files=files)
     return 1 if stale else pushed

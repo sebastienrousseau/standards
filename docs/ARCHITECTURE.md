@@ -50,47 +50,69 @@ and `~/.local/share/chezmoi/defaults/Code`, keeping only those that exist
 it). The source itself, and a second path to a directory already listed,
 are dropped by comparing resolved paths.
 
+## The released text
+
+The targets hold released copies, never links
+([ADR 0007](adr/0007-released-copies-not-links.md)). When the source is a
+git clone with a `v*` tag, check and push read the eight files from the
+newest such tag (`git tag --list 'v*' --sort=-v:refname`), written by
+`git show <tag>:./<file>` into a temporary directory that is removed when
+the command ends. `--ref REF` reads another tag or commit, and an unknown
+one is an error; `--ref WORKTREE` reads the working tree, for a
+maintainer trying unreleased text. A source without git, or without a
+tag, is read from its working tree. Unless `-q` is given, the command
+first names the source and the revision it reads.
+
 ## The three operations
 
 **Check** (`--check`) compares SHA-256 digests. Each file is `[OK]`,
 `[MISSING]` or `[DRIFTED]`, with the first lines of a unified diff for a
-drifted one. It changes nothing and exits 1 on any drift. With `-q` it
-prints one warning line, or nothing.
+drifted one. A target file that is a symbolic link is
+`[LINKED] <file> -> <link target> (not a released copy)` and counts as
+drift whatever it holds: a link into the source shows its working tree,
+not a release. Check changes nothing and exits 1 on any drift. With `-q`
+it prints one warning line, or nothing.
 
 **Push** (`--push`, the default) copies each file to each target, with two
 exceptions:
 
-- A target that is a link to the source file is `[LINKED]` and left alone:
-  it is always in sync, and copying a file onto itself fails.
-- A target file whose content is neither the source's nor any version
-  this repository has committed was edited in place. It is `[KEPT]`, and
-  the push exits 1 ([ADR 0003](adr/0003-keep-edits-made-in-place.md)).
-  `--pull` adopts the edit; `--push --force` overwrites it.
+- A target file that is a symbolic link is replaced, the link itself and
+  not the file it points to, by a regular file holding the released text,
+  and reported as `[COPIED] <file>: replaced the link to <target> with a
+  copy`. Nothing is lost: the file the link pointed to is untouched.
+- A target file whose content is neither the released text nor any
+  version this repository has committed was edited in place. It is
+  `[KEPT]`, and the push exits 1
+  ([ADR 0003](adr/0003-keep-edits-made-in-place.md)). `--pull` adopts the
+  edit; `--push --force` overwrites it.
 
 "Any version this repository has committed" is the set of git blob ids in
 `git log --raw` for that file. `blob_of` computes a file's blob id the way
 `git hash-object` does, and the fuzz suite checks the two agree.
 
-**Pull** (`--pull`) copies the eight files from `~/Code` into the source,
-then pushes to every target except `~/Code`. A file in `~/Code` that holds
+**Pull** (`--pull`) copies the eight files from `~/Code` into the source's
+working tree, then pushes the released text to every target except
+`~/Code`. A file in `~/Code` that holds
 an earlier version this repository committed was left behind, not edited:
 it is `[STALE]` and not pulled, since pulling it would roll the source and
 every mirror back, and the pull exits 1. `--pull --force` adopts it.
 
 Every write, push or pull, goes to a temporary file beside the real one
 and replaces it in one rename (`atomic_copy`), so an interrupted run never
-leaves a half-written standard. A link to another file is written through,
-and a read-only file is refused, as an in-place write would be.
+leaves a half-written standard. A read-only file is refused, as an
+in-place write would be.
 
 ## Git hooks
 
 `--install-hooks` writes `post-commit` and `post-merge` hooks into the
-source checkout that run `standards-sync --push`, so a commit or a pull
-here reaches the copies at once.
+source checkout that run `standards-sync --push`. Since the push reads
+the newest release, a commit or a merge reaches the copies with the first
+push after it is tagged, not before.
 
-## How ~/Code links to this repository
+## Why ~/Code holds copies, not links
 
-The dotfiles (`install/migrate/link-standards.sh`) make each file in
-`~/Code` a symbolic link into this clone when the clone exists. An edit in
-`~/Code` is then an edit here, visible to `git status`, and push and pull
-both leave the link alone.
+The dotfiles used to make each file in `~/Code` a symbolic link into this
+clone. Agents then read whatever branch the clone had checked out, and a
+check compared each link with itself. `~/Code` now holds released copies
+([ADR 0007](adr/0007-released-copies-not-links.md)): check reports a link
+as `[LINKED]` drift, and push replaces it with the released file.

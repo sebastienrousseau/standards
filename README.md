@@ -174,7 +174,10 @@ small text files, and no performance claim is made.
 - **Safe push.** A target file is overwritten only if it is missing,
   identical, or a version this repository committed. An edit made in
   place is kept and named, and the push exits 1.
-- **Links respected.** A target that links to the source is left alone.
+- **Released copies.** The copies hold the latest release, read from
+  the newest `v*` tag of the source clone, not its working tree;
+  `--ref WORKTREE` tries unreleased text. A target file that is a link is
+  `[LINKED]` drift, and a push replaces it with a copy.
 - **Pull.** An edit made in `~/Code` is adopted, then pushed to the
   dotfiles copies.
 - **Checks that bind this repository too.** CI holds the README to
@@ -199,12 +202,13 @@ Without them, the source is found from the script's location or under
 ## Examples
 
 ```bash
-standards-sync --check          # what differs, with diffs; changes nothing
+standards-sync --check          # what differs from the latest release, with diffs; changes nothing
 standards-sync --check -q       # one warning line, or silence
 standards-sync --push           # bring every copy up to date
 standards-sync --push --force   # also overwrite files edited in place
 standards-sync --pull           # adopt an edit made in ~/Code
-standards-sync --install-hooks  # push after every commit and merge here
+standards-sync --push --ref WORKTREE  # push unreleased text from the working tree
+standards-sync --install-hooks  # push the latest release after every commit and merge here
 ```
 
 ---

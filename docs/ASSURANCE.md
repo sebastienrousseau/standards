@@ -63,9 +63,10 @@ the targets, the hooks and the clone directly.
   `contents: write`. Checkouts do not persist credentials.
 - **Fail-safe defaults.** A push keeps any target content it does not
   recognise as a published version and exits 1; overwriting it needs
-  `--force` (R2). A link to the source is left alone.
-- **Economy of mechanism.** One standard-library Python file, no runtime
-  dependencies, every function under the complexity ceilings.
+  `--force` (R2). A link in a target is drift, and a push replaces the
+  link itself, never the file it points to.
+- **Economy of mechanism.** One standard-library Python package, no
+  runtime dependencies, every function under the complexity ceilings.
 - **Complete mediation.** Every change to `main`, including dependency
   updates, goes through the same pull request gate (R1).
 - **Open design.** Everything, including the release and signing
@@ -78,7 +79,7 @@ the targets, the hooks and the clone directly.
 | Path traversal or writes outside the targets (CWE-22, CWE-73) | File names come only from the fixed `STANDARD_FILES` list, never from input; targets are the directories the user configured. |
 | OS command injection (CWE-78) | `git` is the only command run, with a fixed argument list and no shell. |
 | Silent loss of an edit made in place | Content is compared with every version this repository committed (git blob ids) before any overwrite. |
-| Following a symbolic link (CWE-59) | A target that links to the source is detected and left alone. A target file that links elsewhere is written through, which only someone who can already write the user's files can arrange (trust boundary 2). |
+| Following a symbolic link (CWE-59) | A target file that is a link is never written through: check reports it as `[LINKED]` drift and push replaces the link itself with a regular file, in one rename. |
 | Partial writes and roll-backs | Every write is a temporary file renamed over the target, so an interrupted run leaves the old file whole; a pull refuses a `~/Code` copy that is an earlier published version (`[STALE]`); an explicit `STANDARDS_REPO` that is missing is an error, not a fallback to another source. |
 | Unsafe error handling | Errors are caught by type (`OSError`), reported per file, and never silenced; ruff forbids blind `except`. |
 | Supply-chain substitution (CWE-494, CWE-829) | Actions pinned by commit SHA; dependencies locked in `uv.lock`, constrained away from advised versions, audited with OSV and dependency review; signed tags, Sigstore-signed checksums and SLSA provenance on releases. |

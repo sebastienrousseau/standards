@@ -9,7 +9,29 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Added
+
+- `standards-sync --ref REF` reads the standards at a tag or commit of
+  the source; `--ref WORKTREE` reads its working tree, for maintainers
+  trying unreleased text. An unknown revision is an error.
+
 ### Changed
+
+- The copies hold the latest release, not the clone's working tree
+  (ADR 0007, owner decision D1). When the source is a git clone with a
+  `v*` tag, `--check` and `--push` read the standard files from the
+  newest one, so the `post-commit` and `post-merge` hooks now push only
+  released text. Without git or a tag, the working tree is read as
+  before. Whether a target holds a published version is still decided
+  from the whole history (ADR 0003).
+- `--check` reports a target file that is a symbolic link as
+  `[LINKED] <file> -> <link target> (not a released copy)` and counts it
+  as drift, so it exits 1 where it used to report `[OK]`: a link into
+  the clone showed whatever branch was checked out.
+- `--push` replaces a target file that is a symbolic link, the link
+  itself and not the file it points to, with a regular file holding the
+  released text, and says so. It used to leave a link into the source
+  alone and write through a link to anywhere else.
 
 - `standards-sync` is now the package `standards_sync` (`src/`), split
   from `scripts/sync.py` with no change in behaviour, since that file had

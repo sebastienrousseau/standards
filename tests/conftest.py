@@ -51,3 +51,7 @@ def source(tmp_path: Path) -> Path:
     subprocess.run([*GIT, "init", "-q", str(repo)], check=True)
     git_commit(repo, "v1")
     return repo
+
+
+def git_tag(repo: Path, tag: str) -> None:
+    subprocess.run([*GIT, "-C", str(repo), "tag", tag], check=True)

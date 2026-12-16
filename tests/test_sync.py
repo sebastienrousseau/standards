@@ -148,15 +148,6 @@ def test_push_force_overwrites_an_edit(source: Path, tmp_path: Path) -> None:
     assert (target / "AGENTS.md").read_text() == "AGENTS.md v1\n"
 
 
-def test_push_leaves_linked_targets_alone(source: Path, tmp_path: Path, capsys) -> None:
-    target = tmp_path / "t"
-    target.mkdir()
-    for name in sync.STANDARD_FILES:
-        (target / name).symlink_to(source / name)
-    assert sync.push_sync(source, [("T", target)]) == 0
-    assert capsys.readouterr().out.count("[LINKED]") == len(sync.STANDARD_FILES)
-
-
 def test_push_reports_an_unwritable_target(source: Path, tmp_path: Path, capsys) -> None:
     blocker = tmp_path / "file"
     blocker.write_text("not a directory")
@@ -194,19 +185,6 @@ def test_an_interrupted_copy_leaves_the_target_whole(source: Path, tmp_path: Pat
     assert sync.push_sync(source, [("T", target)]) == 1
     assert (target / "AGENTS.md").read_text() == "AGENTS.md v1\n"
     assert sorted(p.name for p in target.iterdir()) == sorted(sync.STANDARD_FILES)
-
-
-def test_push_writes_through_a_link_to_another_file(source: Path, tmp_path: Path) -> None:
-    target, elsewhere = tmp_path / "t", tmp_path / "elsewhere"
-    write_standards(target)
-    write_standards(elsewhere)
-    (target / "AGENTS.md").unlink()
-    (target / "AGENTS.md").symlink_to(elsewhere / "AGENTS.md")
-    write_standards(source, body="v2")
-    git_commit(source, "v2")
-    assert sync.push_sync(source, [("T", target)]) == 0
-    assert (target / "AGENTS.md").is_symlink()
-    assert (elsewhere / "AGENTS.md").read_text() == "AGENTS.md v2\n"
 
 
 def test_push_skips_files_missing_from_source(source: Path, tmp_path: Path) -> None:
@@ -429,7 +407,18 @@ def test_same_file_check_tolerates_errors(tmp_path: Path, monkeypatch: pytest.Mo
 
 def test_cli_options_are_stable() -> None:
     options = {o for a in sync.build_parser()._actions for o in a.option_strings}
-    assert options == {"-h", "--help", "--check", "-q", "--quiet", "--push", "--force", "--pull", "--install-hooks"}
+    assert options == {
+        "-h",
+        "--help",
+        "--check",
+        "-q",
+        "--quiet",
+        "--push",
+        "--force",
+        "--pull",
+        "--install-hooks",
+        "--ref",
+    }
 
 
 def test_check_without_source_exits_zero(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

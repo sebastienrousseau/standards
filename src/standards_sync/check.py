@@ -33,13 +33,24 @@ def _say(quiet: bool, *lines: str) -> None:
         print(*lines, sep="\n")
 
 
-_STATE_LINE = {"missing": "  [MISSING] {}", "drifted": "  [DRIFTED] {}", "ok": "  [OK]      {}"}
+_STATE_LINE = {
+    "missing": "  [MISSING] {}",
+    "drifted": "  [DRIFTED] {}",
+    "ok": "  [OK]      {}",
+    "linked": "  [LINKED]  {} -> {} (not a released copy)",
+}
 
 
 def _file_state(src: Path, dst: Path) -> str:
-    """Compare `dst` with `src`: "skip", "missing", "drifted" or "ok"."""
+    """Compare `dst` with `src`: "skip", "linked", "missing", "drifted" or "ok".
+
+    A link is drift whatever it points to: a target holds a released copy,
+    and a link into the source shows its working tree, not a release.
+    """
     try:
         src_hash = compute_hash(src) if src.is_file() else ""
+        if src_hash and dst.is_symlink():
+            return "linked"
         if src_hash and not dst.exists():
             return "missing"
     except OSError:
@@ -72,7 +83,7 @@ def check_target_file(src: Path, dst: Path, fname: str, label: str, quiet: bool)
     state = _file_state(src, dst)
     if state == "skip":
         return False
-    _say(quiet, _STATE_LINE[state].format(fname))
+    _say(quiet, _STATE_LINE[state].format(fname, os.readlink(dst) if state == "linked" else ""))
     if state == "drifted" and not quiet:
         _print_diff(src, dst, fname, label)
     return state != "ok"
