@@ -14,6 +14,12 @@ All notable changes to Standards are recorded here, in the form of
 - `standards-sync --ref REF` reads the standards at a tag or commit of
   the source; `--ref WORKTREE` reads its working tree, for maintainers
   trying unreleased text. An unknown revision is an error.
+- `standards-sync --check` reads the agents' user-level entry files
+  (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`)
+  and reports one that exists but does not point to `AGENTS.md` as
+  `[UNLINKED]` drift (AGENTS.md section 10.2, finding F28). A missing
+  file is not drift. `standards-sync` never writes these files; the
+  dotfiles own them.
 
 ### Changed
 

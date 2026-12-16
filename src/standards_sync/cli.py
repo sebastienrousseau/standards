@@ -80,7 +80,7 @@ def _run(args: argparse.Namespace, src_dir: Path | None, files: Path | None) -> 
     if args.pull:
         return pull_sync(src_dir, force=args.force, files=files)
     if args.check:
-        return check_sync(files, targets, quiet=args.quiet)
+        return check_sync(files, targets, quiet=args.quiet, agents_home=Path.home())
 
     return push_sync(src_dir, targets, force=args.force, files=files)
 

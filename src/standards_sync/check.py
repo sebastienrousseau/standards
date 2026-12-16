@@ -10,6 +10,7 @@ import os
 import sys
 from pathlib import Path
 
+from .agents import agent_file_states
 from .discovery import STANDARD_FILES
 
 
@@ -103,6 +104,17 @@ def _check_target(src_dir: Path, label: str, target_dir: Path, quiet: bool) -> i
     return drift
 
 
+def _check_agents(home: Path, canonical: Path, quiet: bool) -> int:
+    """Report each agent entry file under `home`; return how many skip AGENTS.md."""
+    states = agent_file_states(home, canonical)
+    _say(quiet, f"Agent entry files ({home})")
+    for state, rel in states:
+        line = f"  [OK]      ~/{rel}" if state == "ok" else f"  [UNLINKED] ~/{rel} does not point to AGENTS.md"
+        _say(quiet, line)
+    _say(quiet, "")
+    return [state for state, _ in states].count("unlinked")
+
+
 def _colour() -> bool:
     """Whether to colour output: on a terminal, unless NO_COLOR is set (no-color.org)."""
     return sys.stdout.isatty() and "NO_COLOR" not in os.environ
@@ -122,8 +134,14 @@ def _report_drift(drift_count: int, quiet: bool) -> int:
     return 1
 
 
-def check_sync(src_dir: Path | None, targets: list[tuple[str, Path]], quiet: bool = False) -> int:
-    """Verify all targets match source files byte-for-byte. Return 0 if in sync, 1 if drifted."""
+def check_sync(
+    src_dir: Path | None, targets: list[tuple[str, Path]], quiet: bool = False, agents_home: Path | None = None
+) -> int:
+    """Verify all targets match source files byte-for-byte. Return 0 if in sync, 1 if drifted.
+
+    With `agents_home`, the agent entry files under it must also point to
+    AGENTS.md; the command line passes the home directory.
+    """
     if src_dir is None:
         _say(quiet, "No standards source directory located.")
         return 0
@@ -132,4 +150,6 @@ def check_sync(src_dir: Path | None, targets: list[tuple[str, Path]], quiet: boo
         f"Checking synchronization for {len(STANDARD_FILES)} standard files across {len(targets)} targets...\n",
     )
     drift_count = sum(_check_target(src_dir, label, target_dir, quiet) for label, target_dir in targets)
+    if agents_home is not None:
+        drift_count += _check_agents(agents_home, src_dir, quiet)
     return _report_drift(drift_count, quiet)

@@ -43,7 +43,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as scratch:
         command = build_zipapp.build(Path(scratch) / "standards-sync", 0)
         target = Path(scratch) / "Code"
-        env = {**os.environ, "STANDARDS_REPO": str(ROOT), "STANDARDS_TARGETS": str(target)}
+        # HOME is the scratch directory too, so the agent files checked are none of the user's.
+        env = {**os.environ, "HOME": scratch, "STANDARDS_REPO": str(ROOT), "STANDARDS_TARGETS": str(target)}
         status, _ = sync(command, env, "--push")
         expect(status == 0 and (target / "AGENTS.md").is_file(), "push copies the standards")
         status, out = sync(command, env, "--check")

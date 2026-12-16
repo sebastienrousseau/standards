@@ -70,8 +70,16 @@ first names the source and the revision it reads.
 drifted one. A target file that is a symbolic link is
 `[LINKED] <file> -> <link target> (not a released copy)` and counts as
 drift whatever it holds: a link into the source shows its working tree,
-not a release. Check changes nothing and exits 1 on any drift. With `-q`
-it prints one warning line, or nothing.
+not a release. Check also reads each agent's user-level entry file
+(AGENTS.md section 10.2) and reports, as drift, one that exists but does
+not lead to the standards: `[UNLINKED] ~/.claude/CLAUDE.md does not point
+to AGENTS.md`. `~/.claude/CLAUDE.md` must import an `AGENTS.md` with `@`
+or name `~/Code/AGENTS.md`; `~/.codex/AGENTS.md` must name
+`~/Code/AGENTS.md` or be the standard itself (start with its title
+line); `~/.gemini/GEMINI.md` must name `~/Code/AGENTS.md`. A missing file
+is not drift, since that agent may not be installed. standards-sync never
+writes these files: the dotfiles own them. Check changes nothing and
+exits 1 on any drift. With `-q` it prints one warning line, or nothing.
 
 **Push** (`--push`, the default) copies each file to each target, with two
 exceptions:

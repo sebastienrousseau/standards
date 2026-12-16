@@ -69,7 +69,8 @@ them is a breaking change and is called out in the CHANGELOG:
   written, an existing hook kept, no source, a `STANDARDS_REPO` that
   does not hold the standards, or a `--ref` that names no revision.
 - **Status words**: `[OK]`, `[MISSING]`, `[DRIFTED]`, `[COPIED]`, `[KEPT]`,
-  `[LINKED]`, `[PULLED]`, `[STALE]` and `[ERROR]`, which scripts may match.
+  `[LINKED]`, `[PULLED]`, `[STALE]`, `[UNLINKED]` and `[ERROR]`, which
+  scripts may match.
 - **Environment**: `STANDARDS_REPO` (when set, the only source) and
   `STANDARDS_TARGETS`.
 - **Output stability**: push never overwrites a file edited in place

@@ -3,14 +3,16 @@
 """standards-sync keeps the canonical standards, ~/Code and the dotfiles copies identical.
 
 The modules: `discovery` (the source and the targets), `release` (the
-released text to compare and push), `check` (drift), `transfer` (push and
-pull), `hooks` (git hooks) and `cli` (the command line). Every public
-name is importable from the package itself, as it was from the single
-file it was split from (docs/adr/0006).
+released text to compare and push), `agents` (the agents' entry files),
+`check` (drift), `transfer` (push and pull), `hooks` (git hooks) and
+`cli` (the command line). Every public name is importable from the
+package itself, as it was from the single file it was split from
+(docs/adr/0006).
 """
 
 from __future__ import annotations
 
+from .agents import AGENT_FILES, agent_file_states
 from .check import check_sync, check_target_file, compute_hash
 from .cli import EPILOG, build_parser, main
 from .discovery import STANDARD_FILES, find_canonical_source, get_target_dirs
@@ -29,9 +31,11 @@ from .transfer import (
 )
 
 __all__ = [
+    "AGENT_FILES",
     "EPILOG",
     "STANDARD_FILES",
     "WORKTREE",
+    "agent_file_states",
     "atomic_copy",
     "blob_of",
     "build_parser",

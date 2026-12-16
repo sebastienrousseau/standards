@@ -178,6 +178,10 @@ small text files, and no performance claim is made.
   the newest `v*` tag of the source clone, not its working tree;
   `--ref WORKTREE` tries unreleased text. A target file that is a link is
   `[LINKED]` drift, and a push replaces it with a copy.
+- **Agents pointed at the standards.** `--check` reports an agent's
+  entry file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`,
+  `~/.gemini/GEMINI.md`) that exists but does not lead to `AGENTS.md` as
+  `[UNLINKED]` drift. It never writes them; the dotfiles do.
 - **Pull.** An edit made in `~/Code` is adopted, then pushed to the
   dotfiles copies.
 - **Checks that bind this repository too.** CI holds the README to
