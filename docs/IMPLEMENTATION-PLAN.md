@@ -83,10 +83,10 @@ Rulesets now protect `main` in all three repositories.
 | Item | State | Evidence | What Is Left |
 | --- | --- | --- | --- |
 | P0.5 Ruleset for standards | Done | ruleset 29748609, 2026-12-16 | Nothing |
-| P0.6 Audit false negatives | Partial | PR #15: the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15; skip every virtualenv folder (F45) |
+| P0.6 Audit false negatives | Partial | PR #15 (`457b9cf` skips every virtualenv): the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15 |
 | P0.7 pipelines hygiene and README | Partial | PR #44 green | Merge and release v0.0.7 |
 | P0.8 Pin every pipelines caller | Partial | 6 pull requests green (audiotext, dtt, pain, password-generator-pro, pulse, talkwave) | 9 `docs.yml` callers wait on pipelines v0.0.7 (F46) |
-| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 14 of 24 | Deployed manual (P1.12), packaging (D16) |
+| P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 15 of 24 | Packaging (D16); the manual's first deploy (P1.12) |
 | P0.12 Publish to the tap and the AUR | Next | tap and AUR at 0.0.16 | Run with the v0.0.23 release script |
 | P1.1 Released copies, not links | Partial | `feat/v0.0.23`, ADR 0007 | Dotfiles stop linking (P0.4) |
 | P1.3 Plan linter | Done | `scripts/check_plan.py`, `make lint` | Nothing |
@@ -466,7 +466,7 @@ phase is shippable on its own.
 | P1.9 This plan in the repository | Added | Done | `docs/IMPLEMENTATION-PLAN.md` | `make lint` |
 | P1.10 Time and memory budgets | Added | Partial | `make bench` in standards; the audit next | Both repositories gate a budget |
 | P1.11 standards-sync as a package | Added | Done | `src/standards_sync/`, zipapp | `make reproducible` |
-| P1.12 Manuals on Workers | Added | Partial | code-portfolio-compliance manual and API docs; standards manual moved | Both manuals live on Workers |
+| P1.12 Manuals on Workers | Added | Partial | pipelines `build-command` (PR #44); code-portfolio-compliance `make manual`, `make api-docs` and a Workers deploy from `main` (PR #15); standards manual moved | Both manuals live on Workers |
 
 ### P2: Differentiators Backed by Research (standards 0.0.23, pipelines 0.0.8)
 
@@ -742,6 +742,7 @@ The plan is complete when:
 | `standards-sync --check` (0.0.23 build) | 8 `[LINKED]` in `~/Code` | 2026-12-16 |
 | `python3 tools/audit_compliance.py` (PR #15) | 274 repositories: L0 182, L1 86, L2 6, L3 0 | 2026-12-16 |
 | Same, on a clone of `feat/v0.0.23` | standards L3, 21 of 21 signals, plan check passes | 2026-12-16 |
+| Same, PR #15 at `35e842f`, workspace | L0 182, L1 85, L2 7, L3 0; code-portfolio-compliance L1, 15 of 24 (only C5.L2 fails at L2) | 2026-12-16 |
 | `gh search code 'sebastienrousseau/pipelines/.github/workflows'` | 68 files; 39 non-SHA references on default branches (26 workflow, 13 docs) in 16 repositories | 2026-12-16 |
 | `gh api repos/.../rulesets` | active on all three | 2026-12-16 |
 
