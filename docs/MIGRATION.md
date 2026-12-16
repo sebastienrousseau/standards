@@ -7,7 +7,7 @@
 
 Older dotfiles installed plain copies of the standards in `~/Code`, and
 an edit there could be overwritten by the next push. With a clone at
-`~/Code/Public/Other/standards`, `chezmoi apply` from the current dotfiles
+`~/Code/Public/Python/standards`, `chezmoi apply` from the current dotfiles
 replaces each copy with a link into the clone. A copy edited in place is kept and named
 instead; adopt it first:
 

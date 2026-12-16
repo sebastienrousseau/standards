@@ -1,0 +1,84 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+"""Behaviour of scripts/sync.py: where it finds the source and its targets."""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+import pytest
+import sync
+from conftest import write_standards
+
+# --- discovery ----------------------------------------------------------------
+
+
+def test_source_from_environment(home: Path, source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STANDARDS_REPO", str(source))
+    assert sync.find_canonical_source() == source
+
+
+def test_an_explicit_source_that_is_missing_is_not_replaced(home: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.setenv("STANDARDS_REPO", str(tmp_path / "missing"))
+    assert sync.find_canonical_source() is None
+    for argv in (["--check"], ["--install-hooks"], ["--push"]):
+        monkeypatch.setattr(sys, "argv", ["standards-sync", *argv])
+        assert sync.main() == 1
+        assert f"STANDARDS_REPO={tmp_path / 'missing'} does not hold the standards" in capsys.readouterr().err
+
+
+def test_source_from_home_candidates(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    detached = tmp_path / "detached" / "bin" / "standards-sync"
+    detached.parent.mkdir(parents=True)
+    monkeypatch.setattr(sync, "__file__", str(detached))
+    assert sync.find_canonical_source() is None
+    write_standards(home / "Code")
+    assert sync.find_canonical_source() == home / "Code"
+    clone = home / "Code" / "Public" / "Python" / "standards"  # wherever the dotfiles' standards_repo puts it
+    write_standards(clone)
+    for name in sync.STANDARD_FILES:
+        (home / "Code" / name).unlink()
+        (home / "Code" / name).symlink_to(clone / name)
+    assert sync.find_canonical_source() == clone  # the clone ~/Code links to, which has the .git
+
+
+def test_the_clone_wins_over_copies_in_code(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    # A host whose ~/Code holds plain copies, not links: the clone is still the source.
+    detached = tmp_path / "detached" / "bin" / "standards-sync"
+    detached.parent.mkdir(parents=True)
+    monkeypatch.setattr(sync, "__file__", str(detached))
+    write_standards(home / "Code", body="old")
+    clone = home / "Code" / "Public" / "Python" / "standards"
+    write_standards(clone)
+    assert sync.find_canonical_source() == clone
+
+
+def test_source_from_dotfiles_checkout(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    dotfiles = tmp_path / "dotfiles"
+    write_standards(dotfiles / "defaults" / "Code")
+    script = dotfiles / "bin" / "standards-sync"
+    script.parent.mkdir(parents=True)
+    monkeypatch.setattr(sync, "__file__", str(script))
+    assert sync.find_canonical_source() == dotfiles / "defaults" / "Code"
+
+
+def test_targets_from_environment(home: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    a, b = tmp_path / "a", tmp_path / "b"
+    monkeypatch.setenv("STANDARDS_TARGETS", f"{a}{os.pathsep} {os.pathsep}{b}")
+    assert sync.get_target_dirs(tmp_path) == [("a", a), ("b", b)]
+
+
+def test_default_targets_are_existing_dirs_and_workspace(home: Path, source: Path) -> None:
+    (home / ".dotfiles" / "defaults" / "Code").mkdir(parents=True)
+    assert sync.get_target_dirs(source) == [
+        ("Workspace Root", home / "Code"),
+        ("Chezmoi Dotfiles", home / ".dotfiles" / "defaults" / "Code"),
+    ]
+
+
+def test_default_targets_skip_the_source_itself(home: Path) -> None:
+    code = home / "Code"
+    write_standards(code)
+    assert sync.get_target_dirs(code) == []
