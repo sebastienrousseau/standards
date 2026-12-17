@@ -10,6 +10,9 @@ strict: true
 
 theme:
   name: material
+  # System fonts: no request to Google Fonts, which the site CSP blocks
+  # and which would hand every visitor's address to a third party.
+  font: false
   features:
     - navigation.sections
     - content.code.copy

@@ -25,6 +25,9 @@ All notable changes to Standards are recorded here, in the form of
   Sigstore bundle are listed too; 0.0.23 shipped without those two lines,
   added to its live notes by hand. The publish audit fails when an asset
   has no checksum line.
+- The manual uses system fonts (`theme.font: false`) instead of loading
+  them from Google Fonts, which sent every reader's address to Google and
+  which the site's Content-Security-Policy (pipelines 0.0.8) blocks.
 
 ## [0.0.23] - 2026-12-17
 
