@@ -138,6 +138,16 @@ to its slash form before the 404; search engines treat that as a 404.
 - **Title** 60 characters or fewer, unique per page. **Description** 110
   to 160 characters, unique per page.
 - **One `h1`** per page; content headings start at `h2`.
+- **A diagram for every article.** Every new article carries at least one
+  Mermaid diagram that supports its argument: the flow, sequence,
+  architecture or decision the text explains, placed beside the section it
+  illustrates. It is written as a fenced `mermaid` block, not an image, so
+  its text stays searchable, translatable and themable, and every locale
+  carries it with translated labels. The prose still states what the
+  diagram shows, so the article reads without it. It renders under the
+  site's CSP in light and dark mode with no unstyled shape and no clipped
+  or overflowing label. The site's build fails an article dated on or after
+  the date it adopted this rule that has no diagram.
 - **Index control.** The 404 page, form thank-you pages and every retired
   path carry `<meta name="robots" content="noindex, follow">` and are left
   out of the sitemap.
@@ -237,6 +247,7 @@ Last verified: YYYY-MM-DD
 - [ ] Canonical, og:url, hreflang, sitemap and links use /x/
 - [ ] Titles <= 60, descriptions 110 to 160, unique
 - [ ] One h1 per page
+- [ ] Every new article has a Mermaid diagram, in every locale, readable in light and dark
 - [ ] noindex on 404, thank-you and retired pages; not in the sitemap
 - [ ] JSON-LD valid
 - [ ] llms.txt

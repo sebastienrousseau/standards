@@ -9,6 +9,14 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Added
+
+- `WEBSITE-STANDARD.md` section 4: every new article carries at least one
+  Mermaid diagram that supports its argument, as a fenced `mermaid` block
+  with translated labels in every locale, readable in light and dark mode
+  under the site's CSP. Each site's build fails a new article without one.
+  The runbook checklist gains the matching item.
+
 ### Fixed
 
 - The release notes list the SHA-256 of every asset the release attaches.
