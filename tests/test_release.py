@@ -4,7 +4,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from collections.abc import Callable
 from pathlib import Path
 
@@ -140,14 +142,19 @@ def test_notes(tagged, monkeypatch, tmp_path: Path, capsys) -> None:
     entries = [{"title": "feat: v0.0.3", "author": "new", "url": "https://x/pull/5"}]
     monkeypatch.setattr(release, "changes", lambda *_: entries)
     monkeypatch.setattr(release, "new_contributors", lambda e: e)
-    sums = tmp_path / "SHA256SUMS"
-    sums.write_text("abc  standards_sync-0.0.3.tar.gz\n")
-    assert release.main(["notes", "v0.0.3", "--sums", str(sums)]) == 0
+    assets = tmp_path / "release"
+    assets.mkdir()
+    (assets / "standards_sync-0.0.3.tar.gz").write_bytes(b"sdist")
+    (assets / "SHA256SUMS").write_text("sum of the sdist\n")
+    (assets / "SHA256SUMS.sigstore.json").write_text("{}")
+    assert release.main(["notes", "v0.0.3", "--assets", str(assets)]) == 0
     notes = capsys.readouterr().out
     assert notes.startswith("## Highlights ⭐️\n\n* **Safe push**: kept edits.\n\n## What's Changed\n\n")
     assert "* feat: v0.0.3 by @new in https://x/pull/5\n" in notes
     assert "## New Contributors\n\n* @new made their first contribution in https://x/pull/5\n" in notes
-    assert "```text\nabc  standards_sync-0.0.3.tar.gz\n```" in notes
+    digests = {name: hashlib.sha256((assets / name).read_bytes()).hexdigest() for name in sorted(os.listdir(assets))}
+    block = "".join(f"{digest}  {name}\n" for name, digest in digests.items())
+    assert f"```text\n{block}```" in notes, "every asset, SHA256SUMS and its signature included"
     assert notes.endswith(
         "**Full Changelog**: https://github.com/sebastienrousseau/standards/compare/v0.0.2...v0.0.3\n"
     )

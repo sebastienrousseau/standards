@@ -146,7 +146,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          uv run --frozen python scripts/release.py notes "$TAG" --sums release/SHA256SUMS > notes.md
+          uv run --frozen python scripts/release.py notes "$TAG" --assets release > notes.md
           cat notes.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -176,9 +176,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          gh release view "$TAG" --repo "$REPO" --json name,body > live.json
+          gh release view "$TAG" --repo "$REPO" --json name,body,assets > live.json
           python3 - "$TAG" <<'PY'
-          import json, sys
+          import json, re, sys
           tag = sys.argv[1]
           live = json.load(open("live.json"))
           want = f"standards {tag[1:]}"
@@ -189,6 +189,8 @@ jobs:
           order = [body.find(s) for s in sections]
           problems += ["sections out of order"] if order != sorted(order) else []
           problems += ["em dash in body"] if "\u2014" in body else []
+          summed = {line.split("  ", 1)[1] for line in body.splitlines() if re.match(r"[0-9a-f]{64}  ", line)}
+          problems += [f"no checksum for {a['name']}" for a in live["assets"] if a["name"] not in summed]
           print("\n".join(problems) or "release audit: title and notes match")
           sys.exit(1 if problems else 0)
           PY

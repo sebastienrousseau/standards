@@ -9,6 +9,15 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Fixed
+
+- The release notes list the SHA-256 of every asset the release attaches.
+  `scripts/release.py notes` now hashes the release directory
+  (`--assets DIR`, replacing `--sums FILE`), so `SHA256SUMS` and its
+  Sigstore bundle are listed too; 0.0.23 shipped without those two lines,
+  added to its live notes by hand. The publish audit fails when an asset
+  has no checksum line.
+
 ## [0.0.23] - 2026-12-17
 
 ### Added
