@@ -9,14 +9,16 @@ main, and every version carrier names that version. With `--remote` it also
 requires zero open Dependabot alerts and zero open issues, through `gh`; run
 it so before pushing the tag.
 
-`notes TAG --sums FILE` prints the release notes: the hand-written Highlights
-from .github/releases/TAG.md, then What's Changed, New Contributors, Checksums
-and the Full Changelog link.
+`notes TAG --assets DIR` prints the release notes: the hand-written
+Highlights from .github/releases/TAG.md, then What's Changed, New
+Contributors, the SHA-256 of every file in DIR (the assets the release
+attaches, SHA256SUMS and its signature included) and the Full Changelog link.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -125,6 +127,12 @@ def new_contributors(entries: list[dict[str, str]]) -> list[dict[str, str]]:
     return first
 
 
+def digests(directory: Path) -> str:
+    """`sha256sum` lines for every file in the directory, sorted by name."""
+    files = sorted(path for path in directory.iterdir() if path.is_file())
+    return "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in files)
+
+
 def compose(
     tag: str, highlights: str, entries: list[dict[str, str]], newcomers: list[dict[str, str]], sums: str
 ) -> str:
@@ -153,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     pre.add_argument("--remote", action="store_true", help="also require zero open alerts and issues")
     notes = sub.add_parser("notes")
     notes.add_argument("tag")
-    notes.add_argument("--sums", type=Path, required=True, help="the SHA256SUMS file")
+    notes.add_argument("--assets", type=Path, required=True, help="the directory of release assets")
     args = parser.parse_args(argv)
     try:
         if args.command == "preflight":
@@ -166,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
             entries = changes(args.tag, previous_tag(args.tag))
             highlights = run("git", "show", f"{args.tag}:.github/releases/{args.tag}.md")
             body = "\n".join(line for line in highlights.splitlines() if line.startswith("* "))
-            sums = args.sums.read_text(encoding="utf-8")
+            sums = digests(args.assets)
             print(compose(args.tag, body, entries, new_contributors(entries), sums), end="")
     except PreflightError as error:
         print(f"release: {error}", file=sys.stderr)
