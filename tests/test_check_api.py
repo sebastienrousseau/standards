@@ -11,11 +11,15 @@ import check_api
 import pytest
 from conftest import GIT, git_commit
 
+PACKAGE = Path("src") / "standards_sync"
+REEXPORT = "from .core import keep\n\n__all__ = ['keep']\n"
+
 
 @pytest.fixture
 def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     root = tmp_path / "repo"
     (root / "scripts").mkdir(parents=True)
+    (root / PACKAGE).mkdir(parents=True)
     (root / "README.md").write_text("x\n")
     subprocess.run([*GIT, "init", "-q", str(root)], check=True)
     git_commit(root, "no sync.py yet")
@@ -24,25 +28,46 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return root
 
 
-def _release(root: Path, tag: str, source: str) -> None:
-    (root / "scripts" / "sync.py").write_text(source)
+def _package(root: Path, core: str) -> None:
+    """The working tree's package: `core` in a submodule, re-exported."""
+    (root / PACKAGE / "__init__.py").write_text(REEXPORT)
+    (root / PACKAGE / "core.py").write_text(core)
+
+
+def _tag(root: Path, tag: str) -> None:
     git_commit(root, tag)
     subprocess.run([*GIT, "-C", str(root), "update-ref", f"refs/tags/{tag}", "HEAD"], check=True)
 
 
-def test_no_release_with_sync_py(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_no_release_with_the_api(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert check_api.baseline_tag() is None
     assert check_api.main() == 0
     assert "nothing to compare" in capsys.readouterr().out
 
 
 def test_unchanged_and_broken_api(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    _release(repo, "v0.0.2", "def keep(a):\n    return a\n\n\ndef gone():\n    return 1\n")
+    (repo / "scripts" / "sync.py").write_text("def keep(a):\n    return a\n\n\ndef gone():\n    return 1\n")
+    _tag(repo, "v0.0.2")
     assert check_api.baseline_tag() == "v0.0.2"
+    _package(repo, "def keep(a):\n    return a\n")
+    (repo / PACKAGE / "__init__.py").write_text("from .core import keep\n\n\ndef gone():\n    return 1\n")
     assert check_api.main() == 0
     assert "no breaking change since v0.0.2" in capsys.readouterr().out
-    (repo / "scripts" / "sync.py").write_text("def keep(a, b):\n    return a\n")
+    _package(repo, "def keep(a, b):\n    return a\n")
     assert check_api.main() == 1
     out = capsys.readouterr().out
     assert "gone" in out
     assert "keep" in out
+
+
+def test_a_package_release_is_the_baseline(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (repo / "scripts" / "sync.py").write_text("def keep(a):\n    return a\n")
+    _tag(repo, "v0.0.2")
+    (repo / "scripts" / "sync.py").unlink()
+    _package(repo, "def keep(a):\n    return a\n")
+    _tag(repo, "v0.0.3")
+    assert check_api.baseline_tag() == "v0.0.3"
+    assert check_api.main() == 0
+    _package(repo, "def keep(a, b):\n    return a\n")
+    assert check_api.main() == 1
+    assert capsys.readouterr().out.count("Parameter was added as required") == 1

@@ -11,8 +11,9 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-import sync
+import standards_sync as sync
 
 GIT = ["git", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
 
@@ -50,3 +51,7 @@ def source(tmp_path: Path) -> Path:
     subprocess.run([*GIT, "init", "-q", str(repo)], check=True)
     git_commit(repo, "v1")
     return repo
+
+
+def git_tag(repo: Path, tag: str) -> None:
+    subprocess.run([*GIT, "-C", str(repo), "tag", tag], check=True)

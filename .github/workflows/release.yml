@@ -80,8 +80,8 @@ jobs:
           SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
           export SOURCE_DATE_EPOCH
           uv build --out-dir release
-          make man completions sbom
-          cp scripts/sync.py release/standards-sync
+          make man completions sbom zipapp
+          cp build/standards-sync release/standards-sync
           cp build/man/standards-sync.1 build/standards-sync.cdx.json release/
           tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=0 --group=0 --numeric-owner \
             -czf "release/standards-sync-completions-$version.tar.gz" -C build completions

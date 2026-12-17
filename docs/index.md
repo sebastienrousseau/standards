@@ -22,17 +22,19 @@ identical.
 
 ## Where the copies live
 
-The files in this repository are the canonical source. `~/Code` links to
-them, and the dotfiles carry copies for machines without a clone. A rule is
-changed here, in a pull request, and `standards-sync` carries it to the
-copies; see [Architecture](ARCHITECTURE.md).
+The files in this repository are the canonical source. `~/Code` and the
+dotfiles hold copies of the latest release, never links into a clone. A
+rule is changed here, in a pull request, and once it is released
+`standards-sync` carries it to the copies; see
+[Architecture](ARCHITECTURE.md).
 
 ## standards-sync
 
 ```bash
-standards-sync --check   # report drift, change nothing
-standards-sync --push    # copy this repository's files to every target
-standards-sync --pull    # adopt an edit made in ~/Code, then push it on
+standards-sync --check   # report drift from the latest release, change nothing
+standards-sync --push    # copy the latest release's files to every target
+standards-sync --pull    # adopt an edit made in ~/Code, then push the release on
+standards-sync --check --ref WORKTREE  # compare with the working tree instead
 ```
 
 [Policies and stability](POLICIES.md) lists what each release promises,

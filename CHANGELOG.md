@@ -7,6 +7,78 @@ All notable changes to Standards are recorded here, in the form of
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [AGENTS.md](AGENTS.md) section 3.
 
+## [Unreleased]
+
+## [0.0.23] - 2026-12-17
+
+### Added
+
+- `standards-sync --ref REF` reads the standards at a tag or commit of
+  the source; `--ref WORKTREE` reads its working tree, for maintainers
+  trying unreleased text. An unknown revision is an error.
+- `standards-sync --check` reads the agents' user-level entry files
+  (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`)
+  and reports one that exists but does not point to `AGENTS.md` as
+  `[UNLINKED]` drift (AGENTS.md section 10.2, finding F28). A missing
+  file is not drift. `standards-sync` never writes these files; the
+  dotfiles own them.
+- `scripts/check_plan.py`: a standard-library linter for implementation
+  plans (decision D3). It checks the title against the Baseline field, the
+  14 sections in order, the As of and Next review dates, the em dash
+  rule, the Mark, State, Severity and Provenance labels, the chain from
+  finding to plan item to release map and decision, both scorecards and
+  their averages, and the depth that `.compliance.yml` criticality asks
+  for. `make lint` runs it on `docs/IMPLEMENTATION-PLAN.md`.
+- Plan depth follows criticality (decision D8): an incubator writes
+  sections 1, 2, 6, 10 and 11 in full, a standard plan every section, and
+  a core plan also links the ADR for every decision made. The template and
+  `AGENTS.md` section 13 (rules 9 and 10) say so.
+- `make bench` (`scripts/bench.py`): time and memory budgets for
+  `standards-sync --check`, which the git hooks run on every commit, and
+  for the plan linter. Measured at 36 ms and 32 ms, 18.4 MiB each, on
+  2026-12-16; the budgets are 150 ms and 48 MiB. CI runs it on every operating system
+  and Python version in the test matrix.
+- `docs/IMPLEMENTATION-PLAN.md`: this repository's own plan (AGENTS.md
+  13.1), which `make lint` checks. `code-portfolio-compliance` and
+  `pipelines` are members of it (`docs/PLANS.md`).
+- The manual also deploys to Cloudflare Workers static assets on the
+  route `sebastienrousseau.com/standards/*` (`docs-workers.yml`,
+  `make docs-workers`, owner decision D15), so its address does not
+  change. GitHub Pages stays the fallback for one release
+  (`WEBSITE-STANDARD.md` section 1). The deploy runs from `main` once
+  the owner adds the Cloudflare secrets.
+
+### Changed
+
+- The copies hold the latest release, not the clone's working tree
+  (ADR 0007, owner decision D1). When the source is a git clone with a
+  `v*` tag, `--check` and `--push` read the standard files from the
+  newest one, so the `post-commit` and `post-merge` hooks now push only
+  released text. Without git or a tag, the working tree is read as
+  before. Whether a target holds a published version is still decided
+  from the whole history (ADR 0003).
+- `--check` reports a target file that is a symbolic link as
+  `[LINKED] <file> -> <link target> (not a released copy)` and counts it
+  as drift, so it exits 1 where it used to report `[OK]`: a link into
+  the clone showed whatever branch was checked out.
+- `--push` replaces a target file that is a symbolic link, the link
+  itself and not the file it points to, with a regular file holding the
+  released text, and says so. It used to leave a link into the source
+  alone and write through a link to anywhere else.
+- `standards-sync` is now the package `standards_sync` (`src/`), split
+  from `scripts/sync.py` with no change in behaviour, since that file had
+  reached the 500-line ceiling (ADR 0006). Every public name is still
+  importable from `standards_sync`. `make install`, the release's
+  `standards-sync` asset and the distribution packages install one
+  executable file, a zipapp of the package built with the standard
+  library (`make zipapp`), byte-identical across builds of one commit.
+
+### Fixed
+
+- `.github/releases/v0.0.22.md`: the second highlight said `--push`
+  stopped spreading old copies; it never did. It kept stale copies, and
+  now updates them.
+
 ## [0.0.22] - 2026-12-16
 
 ### Fixed
@@ -535,6 +607,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
 [0.0.21]: https://github.com/sebastienrousseau/standards/compare/v0.0.20...v0.0.21
 [0.0.20]: https://github.com/sebastienrousseau/standards/compare/v0.0.19...v0.0.20

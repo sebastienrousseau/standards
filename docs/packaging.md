@@ -14,8 +14,9 @@ For anyone packaging `standards-sync`.
   wheel and sdist. With `SOURCE_DATE_EPOCH` set, two builds are
   byte-identical; CI builds twice and compares (`make reproducible`).
 - **Install**: `make DESTDIR=<stage> PREFIX=/usr install` installs the
-  command, its manpage and bash, zsh and fish completions under FHS
-  paths. The manpage and completions are generated from the argument
+  command, one executable zipapp built from the package with the standard
+  library (`make zipapp`), and its manpage and bash, zsh and fish
+  completions, under FHS paths. The manpage and completions are generated from the argument
   parser at build time; none is committed.
 - **Tests**: `python3 -m pytest tests` needs only `pytest` and `git`, and
   no network.
@@ -60,5 +61,6 @@ from the release page; nixpkgs is the next submission.
 There is no container image: the command edits files in the user's home
 directory and their workspace, so a container would need the home
 directory mounted to do anything, and would add nothing a package does
-not. There is no frozen binary either: the command is a single Python
-file that runs on the system `python3`.
+not. There is no frozen binary either: the command is a zipapp, one
+file built from the `standards_sync` package with the standard library,
+that runs on the system `python3` (ADR 0006).

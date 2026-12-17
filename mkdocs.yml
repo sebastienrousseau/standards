@@ -63,9 +63,11 @@ nav:
       - adr/0004-python-3.9-floor.md
       - adr/0005-zensical-for-the-manual.md
       - adr/0006-a-package-when-sync-grows.md
+      - adr/0007-released-copies-not-links.md
+  - Plan: IMPLEMENTATION-PLAN.md
 
 plugins:
   - mkdocstrings:
       handlers:
         python:
-          paths: [scripts]
+          paths: [src]

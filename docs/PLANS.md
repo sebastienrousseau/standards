@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 192 repositories covered.
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan.
 
 ## Plans
 
@@ -47,7 +47,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | rousseau-agent - Plan | [`rousseau-agent`](https://github.com/sebastienrousseau/rousseau-agent) | 1: `rousseau-agent.github.io` | [artifact](https://claude.ai/artifact/QDFuv1wJzpwnTiwjwxJ7tX) |
 | satellion.github.io - Plan | [`satellion.github.io`](https://github.com/sebastienrousseau/satellion.github.io) | 0: none | [artifact](https://claude.ai/artifact/HunYU3RnSPqK86MkhadqTn) |
 | sebastienrousseau.github.io - Plan | [`sebastienrousseau.github.io`](https://github.com/sebastienrousseau/sebastienrousseau.github.io) | 0: none | [artifact](https://claude.ai/artifact/YFrCa2ME1v7A5boyrs5ais) |
-| standards - Plan | [`standards`](https://github.com/sebastienrousseau/standards) | 0: none | [artifact](https://claude.ai/artifact/5XCe5jQrQnkWcoa2duCRA1) |
+| standards - Plan | [`standards`](https://github.com/sebastienrousseau/standards) | 2: `code-portfolio-compliance`, `pipelines` | [artifact](https://claude.ai/artifact/5XCe5jQrQnkWcoa2duCRA1) |
 | static-site-generator - Plan | [`static-site-generator`](https://github.com/sebastienrousseau/static-site-generator) | 2: `ssg-themes.github.io`, `static-site-generator.github.io` | [artifact](https://claude.ai/artifact/XsMrhSeH9Y7MiRPhw6knmg) |
 | tunnelward - Plan | [`tunnelward`](https://github.com/sebastienrousseau/tunnelward) | 1: `tunnelward.github.io` | [artifact](https://claude.ai/artifact/WWVaqCWXWztSwSCxqQk5Zw) |
 | vrd - Plan | [`vrd`](https://github.com/sebastienrousseau/vrd) | 1: `vrdlib.github.io` | [artifact](https://claude.ai/artifact/SMqe4bVygfHbr4pza5AVUp) |
@@ -110,7 +110,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`cloudcdn.pro`](https://github.com/sebastienrousseau/cloudcdn.pro) | cloudcdn.pro - Plan |
 | [`cmn`](https://github.com/sebastienrousseau/cmn) | No plan |
 | [`code-editor`](https://github.com/sebastienrousseau/code-editor) | No plan |
-| [`code-portfolio-compliance`](https://github.com/sebastienrousseau/code-portfolio-compliance) | No plan |
+| [`code-portfolio-compliance`](https://github.com/sebastienrousseau/code-portfolio-compliance) | standards - Plan |
 | [`codex`](https://github.com/sebastienrousseau/codex) | No plan |
 | [`commitlint-config`](https://github.com/sebastienrousseau/commitlint-config) | config - Plan |
 | [`commons`](https://github.com/sebastienrousseau/commons) | No plan |
@@ -254,7 +254,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`password-generator.github.io`](https://github.com/sebastienrousseau/password-generator.github.io) | No plan |
 | [`petitcarnets`](https://github.com/sebastienrousseau/petitcarnets) | petitcarnets - Plan |
 | [`php-config`](https://github.com/sebastienrousseau/php-config) | config - Plan |
-| [`pipelines`](https://github.com/sebastienrousseau/pipelines) | No plan |
+| [`pipelines`](https://github.com/sebastienrousseau/pipelines) | standards - Plan |
 | [`playwright-config`](https://github.com/sebastienrousseau/playwright-config) | config - Plan |
 | [`pm2md`](https://github.com/sebastienrousseau/pm2md) | No plan |
 | [`prettier-config`](https://github.com/sebastienrousseau/prettier-config) | config - Plan |

@@ -3,7 +3,8 @@
 
 # 0006: standards-sync becomes a package when it next grows
 
-**Status**: Accepted, 2026-11-25. Amends [0002](0002-one-canonical-source.md).
+**Status**: Accepted, 2026-11-25; carried out in 0.0.23. Amends
+[0002](0002-one-canonical-source.md).
 
 ## Context
 

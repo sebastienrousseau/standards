@@ -3,23 +3,26 @@
 
 # Migrating
 
-## From copies in ~/Code to links
+## From links in ~/Code to released copies
 
-Older dotfiles installed plain copies of the standards in `~/Code`, and
-an edit there could be overwritten by the next push. With a clone at
-`~/Code/Public/Python/standards`, `chezmoi apply` from the current dotfiles
-replaces each copy with a link into the clone. A copy edited in place is kept and named
-instead; adopt it first:
+From 0.0.23, `~/Code` holds copies of the latest release, not links into
+the clone ([ADR 0007](adr/0007-released-copies-not-links.md)). A
+`--check` on a linked `~/Code` reports each link as `[LINKED]` and exits
+1; a push replaces each link with the released file:
 
 ```bash
-standards-sync --pull     # copy the edited file into the clone
-chezmoi apply             # then link it
-standards-sync --check    # every target [OK] or linked
+standards-sync --check    # each link reported as [LINKED]
+standards-sync --push     # replace the links with released copies
+standards-sync --check    # every target [OK]
 ```
+
+An unreleased edit made through a link lives in the clone's working tree,
+which the push leaves alone; commit it there. To keep trying unreleased
+text, push it with `standards-sync --push --ref WORKTREE`.
 
 ## From the vendored script to an installed command
 
-The dotfiles install `scripts/sync.py` as `~/.local/bin/standards-sync`.
+Older dotfiles installed `scripts/sync.py` as `~/.local/bin/standards-sync`.
 To install it from this repository instead, with its manpage and
 completions:
 

@@ -37,19 +37,19 @@ python3Packages.buildPythonApplication rec {
   ];
 
   postInstall = ''
-    argparse-manpage --pyfile scripts/sync.py --function build_parser \
+    PYTHONPATH=src argparse-manpage --module standards_sync.cli --function build_parser \
       --prog standards-sync --project-name standards --version ${version} \
       --author "Sebastien Rousseau" --manual-title "standards-sync manual" \
       --description "keep the code standards in sync" \
       --url ${meta.homepage} --output standards-sync.1
     installManPage standards-sync.1
     for shell in bash zsh; do
-      PYTHONPATH=scripts shtab --shell=$shell --prog standards-sync sync.build_parser > standards-sync.$shell
+      PYTHONPATH=src shtab --shell=$shell --prog standards-sync standards_sync.cli.build_parser > standards-sync.$shell
     done
     installShellCompletion --cmd standards-sync --bash standards-sync.bash --zsh standards-sync.zsh
     # Only newer shtab releases write fish completions; nixpkgs 26.05's cannot.
     if shtab --help | grep -q fish; then
-      PYTHONPATH=scripts shtab --shell=fish --prog standards-sync sync.build_parser > standards-sync.fish
+      PYTHONPATH=src shtab --shell=fish --prog standards-sync standards_sync.cli.build_parser > standards-sync.fish
       installShellCompletion --cmd standards-sync --fish standards-sync.fish
     fi
   '';

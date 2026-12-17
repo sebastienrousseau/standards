@@ -22,7 +22,7 @@ from radon.metrics import h_visit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "complexity-baseline.json"
-SOURCES = ("scripts", "tests", "fuzz")
+SOURCES = ("src", "scripts", "tests", "fuzz")
 CEILINGS = {"cyclomatic": 10, "cognitive": 15, "halstead": 30.0, "lines": 60}
 FILE_LINES = 500
 

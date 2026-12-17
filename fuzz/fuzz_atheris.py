@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Coverage-guided fuzzing of sync.py with Atheris (libFuzzer).
+"""Coverage-guided fuzzing of standards_sync with Atheris (libFuzzer).
 
 The Hypothesis properties in test_fuzz_sync.py run everywhere; this target
 runs where Atheris ships wheels (Linux x86-64, CPython 3.12 to 3.14), in
@@ -22,10 +22,11 @@ from pathlib import Path
 
 import atheris
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 with atheris.instrument_imports():
-    import sync
+    import standards_sync as sync
+    from standards_sync.discovery import _env_targets
 
 SCRATCH = Path(tempfile.mkdtemp(prefix="standards-fuzz-"))
 
@@ -33,7 +34,7 @@ SCRATCH = Path(tempfile.mkdtemp(prefix="standards-fuzz-"))
 def test_one_input(data: bytes) -> None:
     """One fuzz case: parse targets, hash a file, compare two files."""
     fdp = atheris.FuzzedDataProvider(data)
-    for label, path in sync._env_targets(fdp.ConsumeUnicodeNoSurrogates(256)):
+    for label, path in _env_targets(fdp.ConsumeUnicodeNoSurrogates(256)):
         if not label or not str(path).strip():
             raise AssertionError(f"blank target from STANDARDS_TARGETS: {label!r} {path!r}")
     src, dst = SCRATCH / "src", SCRATCH / "dst"
