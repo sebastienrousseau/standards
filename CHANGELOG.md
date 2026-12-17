@@ -28,6 +28,8 @@ All notable changes to Standards are recorded here, in the form of
 - The manual uses system fonts (`theme.font: false`) instead of loading
   them from Google Fonts, which sent every reader's address to Google and
   which the site's Content-Security-Policy (pipelines 0.0.8) blocks.
+- The manual's deploy pins pipelines v0.0.8 (`bc5f32f`), which gives it
+  a Content-Security-Policy, with `inline-styles: true` for the search.
 
 ## [0.0.23] - 2026-12-17
 
