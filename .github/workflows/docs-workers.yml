@@ -26,7 +26,7 @@ concurrency:
 jobs:
   manual:
     if: github.ref == 'refs/heads/main'
-    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@4b2473aa78394f157881db0230205d49d7fbc3a7 # v0.0.7 (pre-release head; repin to the tag at release)
+    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@45443f2297d42ff09ed0b1be4ecad4e17eb947e2 # v0.0.7
     # The union of docs.yml's jobs; the Pages deploy itself is skipped
     # with host: cloudflare.
     permissions:

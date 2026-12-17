@@ -84,7 +84,7 @@ Rulesets now protect `main` in all three repositories.
 | --- | --- | --- | --- |
 | P0.5 Ruleset for standards | Done | ruleset 29748609, 2026-12-16 | Nothing |
 | P0.6 Audit false negatives | Partial | PR #15 (`457b9cf` skips every virtualenv): the v0.0.23 tree audits L3, 21 of 21 | Merge PR #15 |
-| P0.7 pipelines hygiene and README | Partial | PR #44 merged (`b8d5bd6`); PR #45 green | Merge #45, release v0.0.7 |
+| P0.7 pipelines hygiene and README | Done | v0.0.7 released 2026-12-17 at `45443f2` (PR #44, #45, #46) | Nothing |
 | P0.8 Pin every pipelines caller | Partial | 6 merged (audiotext #8, dtt #172, pain #19, password-generator-pro #56, pulse #7, talkwave #17) | 9 `docs.yml` callers wait on pipelines v0.0.7 (F46) |
 | P0.9 Protect, scan and re-tier code-portfolio-compliance | Partial | ruleset 29751223; PR #15, self-audit 15 of 24 | `pkg/` packages on PR #15 (D16); the manual's first deploy (P1.12) |
 | P0.12 Publish to the tap and the AUR | Next | tap and AUR at 0.0.16 | Run with the v0.0.23 release script |
@@ -426,6 +426,7 @@ repository's docs job.
 | F42 | High | Security and Supply Chain | 15 callers use `pipelines@main` in 26 workflow references; 21 repositories fail the new C7.L2 | `gh search code`; audit, 2026-12-16 | Verified | P0.8 |
 | F44 | Medium | Documentation | pipelines `docs.yml` `type: static` uploads a checked-out folder only, so a site built in CI cannot be deployed without committing generated output | `docs.yml` at `b73a5af` and on `main` | Verified | P1.12 |
 | F46 | Medium | Security and Supply Chain | 9 callers (cmn, frontmatter-gen, html-generator, http-handle, langweave, mdx-gen, qrc, staticweaver, vrd) pass `host: cloudflare` to `docs.yml`, which v0.0.6 does not declare, so they cannot pin until v0.0.7; `codex` guides still recommend `@main` (12 lines) | each file diffed at `b73a5af` and `main`, 2026-12-16 | Verified | P0.8 |
+| F47 | Low | Releases and Pre-built Binaries | pipelines' release-assets.yml writes a Checksums section with only the assets in `SHA256SUMS`, leaving out `SHA256SUMS` and its Sigstore bundle; v0.0.7's notes were corrected by hand | `gh release view v0.0.7`, 2026-12-17 | Verified | P0.14 |
 | F45 | Low | Verification and Reliability | The audit counts programs in virtualenv folders other than `.venv` (such as `.venv-docs`) as shipped | workspace run of PR #15, 2026-12-16 | Verified | P0.6 |
 | F43 | Low | Community and Governance | Stale Dependabot branches with no pull request in code-portfolio-compliance and pipelines | `gh api .../branches` | Verified | P0.13 |
 
@@ -444,12 +445,13 @@ phase is shippable on its own.
 | P0.4 Carry the files to every target (WP-S3) | Modified | Blocked | Dotfiles copy instead of link, pin 0.0.23 | `standards-sync --check` exits 0 on both hosts. Blocked by the dotfiles release |
 | P0.5 Branch hygiene and a ruleset (WP-S12) | Kept | Done | Ruleset 29748609 | `gh api .../rulesets`. 2026-12-16 |
 | P0.6 Audit false negatives (WP-S8) | Modified | Partial | Container-only n/a; SLSA attestations, interpreted programs, CLI containers (PR #15); virtualenv folders | PR #15 merged; the standards tree audits L3 |
-| P0.7 pipelines hygiene and README (WP-S11) | Kept | Partial | Template README, CoC, docs, ruleset | PR #44 merged, v0.0.7 released |
+| P0.7 pipelines hygiene and README (WP-S11) | Kept | Done | Template README, CoC, docs, ruleset | v0.0.7 released 2026-12-17 |
 | P0.8 Pin every pipelines caller (WP-S10) | Modified | Partial | SHA pins in pipelines and 15 callers, the 9 `docs.yml` callers at v0.0.7; codex guides; audit check | `gh search code` finds no non-SHA reference on a default branch |
 | P0.9 Protect, scan, re-tier code-portfolio-compliance (WP-S9) | Kept | Partial | Ruleset, Scorecard, `tier: L2` | Self-audit passes L2 |
 | P0.10 Correct the v0.0.22 notes | Added | Done | Release page edited, file fixed | `gh release view v0.0.22`. 2026-12-16 |
 | P0.11 Find the clone in `Public/Python` | Added | Done | Discovery path fixed | v0.0.22, PR #38 |
 | P0.12 Publish to the tap and the AUR | Added | Next | Release script updates both | `brew info` and the AUR show 0.0.23 |
+| P0.14 Every asset in the pipelines checksums | Added | Next | release-assets.yml sums every attached file into the notes | The next pipelines release lists all its assets |
 | P0.13 Delete stale Dependabot branches | Added | Done | Three branches deleted, head SHAs recorded | `gh api .../branches` lists none. 2026-12-16 |
 
 ### P1: Core Architecture and Performance (standards 0.0.23, code-portfolio-compliance 0.0.6)
@@ -572,6 +574,23 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 - **Rollback:** publish the previous recipe.
 - **Effort:** S · **Depends on:** the v0.0.23 release · **Owner:** Sebastien Rousseau
 
+#### P0.14. Every asset in the pipelines checksums
+
+- **Problem:** F47.
+- **Change:** release-assets.yml writes the Checksums section from a
+  `sha256sum` of every file it attaches, including `SHA256SUMS` and
+  `SHA256SUMS.sigstore.json`.
+- **Files:** `pipelines/.github/workflows/release-assets.yml`,
+  `tests/validate.sh`.
+- **Interface:** none.
+- **Test first:** a check that the notes cover every attached file fails
+  on today's workflow.
+- **Done when:** the next pipelines release lists all its assets.
+- **Gate:** `Validate Workflows`.
+- **Breaking:** none.
+- **Rollback:** revert.
+- **Effort:** S · **Depends on:** none · **Owner:** Sebastien Rousseau
+
 #### P1.1. Released copies, not links (WP-S4)
 
 - **Problem:** F1, F2.
@@ -645,7 +664,7 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 - **Gate:** each docs job.
 - **Breaking:** none while GitHub Pages stays the fallback.
 - **Rollback:** GitHub Pages.
-- **Effort:** M · **Depends on:** D13, D15, pipelines PR #45, the owner's token · **Owner:** Sebastien Rousseau
+- **Effort:** M · **Depends on:** D13, D15, pipelines v0.0.7, the owner's token · **Owner:** Sebastien Rousseau
 
 #### P2.2. Enforce 1.6 on pull requests (WP-S15)
 
@@ -667,7 +686,8 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
 | --- | --- | --- | --- | --- | --- |
 | standards 0.0.23 | P0, P1, P2 | P1.1, P1.3, P1.8, P1.9, P1.10, P1.11, P2.3, P0.12 | `--check` exits 1 on a link | Architecture, Performance, Verification | next |
 | code-portfolio-compliance 0.0.6 | P0, P1 | P0.6, P0.9, P1.2, P1.12 | Schema 3 (additive) | Verification, Security | next |
-| pipelines 0.0.7 | P0 | P0.7, P0.8 | No | Security, Product | next |
+| pipelines 0.0.7 | P0 | P0.7, P0.8 | No | Security, Product | 2026-12-17 |
+| pipelines 0.0.8 | P0 | P0.14 | No | Releases | next |
 | Each caller's next release | P0 | P0.8 | No | Security | 2026-12 |
 | dotfiles next release | P0, P1 | P0.4, P1.8 | No | Architecture | 2026-12 |
 | Each repository's next release | P1 | P1.4 | No | Architecture | rolling |
@@ -763,7 +783,7 @@ uv and the repositories' own gates.
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
-| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D16 made; F31 to F46; P0.10 to P0.13, P1.9 to P1.12 added |
+| 5 | 2026-12-16 | Re-scored from fresh evidence; first repository copy (`docs/IMPLEMENTATION-PLAN.md`); D1, D3, D4, D5, D8 to D16 made; F31 to F47; P0.10 to P0.14, P1.9 to P1.12 added |
 | 4 | 2026-12-09 | Reformatted to the v0.0.19 template, not re-verified |
 | 3 | 2026-12-06 | v0.0.17 built; F27 to F30; WP-S18 to WP-S21 |
 | 2 | 2026-12-03 | Framework review: F22 to F26, D8, M6 |
