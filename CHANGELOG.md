@@ -9,7 +9,7 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
-## [0.0.23] - 2026-12-16
+## [0.0.23] - 2026-12-17
 
 ### Added
 
