@@ -268,8 +268,11 @@ AGENTS.md 10.2 table has its hook and entry file. **Gate:** `validate`
 #### Performance and Resources: 9 to 10
 
 **Strong.** `make bench` runs `standards-sync --check` and the plan
-linter ten times on a fixture and fails above 150 ms median or 48 MiB
-peak; measured 36 ms and 32 ms, 18.4 MiB, on 2026-12-16. CI runs it on
+linter on a fixture, two untimed warm-up runs then ten timed, and fails
+when the fastest run passes 150 ms or any run 48 MiB; measured 36 ms and
+32 ms, 18.4 MiB, on 2026-12-16. The median of ten failed on macOS runners
+at 151 and 167 ms while the same commit measured 64 ms; the fastest run
+after a warm-up replaced it on 2026-12-18 with the budget unchanged. CI runs it on
 Linux and macOS for every Python version in the test matrix, under
 `validate`.
 

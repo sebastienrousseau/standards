@@ -168,18 +168,22 @@ governance, not a product with alternatives, and no comparison is claimed.
 ## Benchmarks
 
 `make bench` (`scripts/bench.py`) runs `standards-sync --check`, which
-the git hooks run on every commit, and the plan linter ten times each on a
-fixture of the eight standard files and two targets, and fails when the
-median time or the peak memory of a run passes its budget. CI runs it on
-Linux and macOS for every Python version in the test matrix.
+the git hooks run on every commit, and the plan linter on a fixture of the
+eight standard files and two targets: two untimed warm-up runs, then ten
+timed runs each. It fails when the fastest timed run or the peak memory of
+any run passes its budget; noise on a shared runner only adds time, so the
+fastest run is the steadiest measure. CI runs it on Linux and macOS for
+every Python version in the test matrix.
 
 | Command | Median, measured | Peak memory, measured | Budget |
 | :--- | :--- | :--- | :--- |
 | `standards-sync --check` | 36 ms | 18.4 MiB | 150 ms, 48 MiB |
 | `scripts/check_plan.py` | 32 ms | 18.4 MiB | 150 ms, 48 MiB |
 
-Measured on 2026-12-16 on a Linux x86-64 laptop with Python 3.13; most of
-the time is interpreter start-up.
+Measured on 2026-12-16 on a Linux x86-64 laptop with Python 3.13, as the
+median of ten runs; most of the time is interpreter start-up. On 2026-12-18
+on an Apple silicon Mac the fastest of ten runs after the warm-up was 54 to
+60 ms and 27 to 34 ms, at 26.0 and 22.9 MiB.
 
 ---
 
