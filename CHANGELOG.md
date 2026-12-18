@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.24] - 2026-12-18
+
 ### Added
 
 - `WEBSITE-STANDARD.md` section 4: every new article carries at least one
@@ -651,6 +653,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
 [0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
 [0.0.21]: https://github.com/sebastienrousseau/standards/compare/v0.0.20...v0.0.21
