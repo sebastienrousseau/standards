@@ -4,11 +4,9 @@
 # Builds the manual and deploys it to Cloudflare Workers static assets on
 # the route sebastienrousseau.com/standards/*, so every link to the
 # manual keeps working (owner decision D15, WEBSITE-STANDARD.md section
-# 1). docs.yml keeps deploying GitHub Pages as the fallback until the
-# Worker has served the manual for one full release. Runs only on main:
-# it needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets,
-# which the owner creates. A workflow of its own, since both deploys
-# upload an artifact named github-pages.
+# 1). The Worker is the manual's only host; GitHub holds the source and
+# Pages is off. Runs only on main: it needs the CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID secrets, which the owner creates.
 
 name: Docs on Workers
 

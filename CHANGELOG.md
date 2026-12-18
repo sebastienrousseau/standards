@@ -33,6 +33,12 @@ All notable changes to Standards are recorded here, in the form of
   source, and GitHub Pages is no longer kept as a fallback origin
   (`WEBSITE-STANDARD.md` section 1 and runbook, `AGENTS.md` section 14).
 
+### Removed
+
+- `docs.yml`, the GitHub Pages deploy of the manual. The manual has been
+  served by its Worker on `sebastienrousseau.com/standards/` since
+  0.0.23, and GitHub Pages is switched off for this repository.
+
 ### Fixed
 
 - The release notes list the SHA-256 of every asset the release attaches.

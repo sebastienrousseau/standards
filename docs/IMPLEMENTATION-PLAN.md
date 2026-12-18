@@ -655,15 +655,16 @@ uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95
   them with it (`host: cloudflare`); the standards manual deploys to the
   route `sebastienrousseau.com/standards/*` (D15) through
   `docs-workers.yml` and `make docs-workers`, with `setup-uv` (pipelines
-  PR #45); GitHub Pages stays the fallback for one release.
+  PR #45); GitHub Pages served as the fallback for v0.0.23, and v0.0.24
+  removes `docs.yml` and switches Pages off.
 - **Files:** `Makefile`, `.github/workflows/docs.yml` in both.
 - **Interface:** the manuals' URLs.
 - **Test first:** the self-audit fails C2.L2 and C6.L2.
 - **Done when:** both manuals pass the website standard's section 7 on
   the live domain.
 - **Gate:** each docs job.
-- **Breaking:** none while GitHub Pages stays the fallback.
-- **Rollback:** GitHub Pages.
+- **Breaking:** none; the manual's URL is unchanged.
+- **Rollback:** restore `docs.yml` and switch Pages back on.
 - **Effort:** M · **Depends on:** D13, D15, pipelines v0.0.7, the owner's token · **Owner:** Sebastien Rousseau
 
 #### P2.2. Enforce 1.6 on pull requests (WP-S15)
