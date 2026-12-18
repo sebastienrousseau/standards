@@ -16,6 +16,22 @@ All notable changes to Standards are recorded here, in the form of
   with translated labels in every locale, readable in light and dark mode
   under the site's CSP. Each site's build fails a new article without one.
   The runbook checklist gains the matching item.
+- `WEBSITE-STANDARD.md` section 2 takes in what the old Cloudflare zone
+  checklist for GitHub Pages had and the standard did not: redirect-only
+  hostnames, mail-domain SPF and DMARC, DMARC Management, registrar lock,
+  Encrypted Client Hello and post-quantum key agreement, the Rust crate
+  docs redirect, no legacy Page Rules, three more security headers and
+  the Managed Transforms, concrete cache, WAF and rate-limit values,
+  URL Normalization, and a Speed group (zstd, Speed Brain, Early Hints,
+  HTTP/3; Rocket Loader and Cloudflare Fonts off). Section 7 gains crate
+  docs, WAF, compression and asset-cache checks, and the runbook the
+  matching items.
+
+### Changed
+
+- Websites are served from Cloudflare Workers only: GitHub holds the
+  source, and GitHub Pages is no longer kept as a fallback origin
+  (`WEBSITE-STANDARD.md` section 1 and runbook, `AGENTS.md` section 14).
 
 ### Fixed
 
