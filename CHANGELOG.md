@@ -15,6 +15,8 @@ All notable changes to Standards are recorded here, in the form of
   warm-up runs, then judges the fastest of ten timed runs against the
   unchanged 150 ms budget, in place of the median. The median failed on
   macOS runners at 151 and 167 ms while the same commit measured 64 ms.
+- `docs/PLANS.md` no longer links `AudioWaveLib` and `GameEngineLib`, which
+  left GitHub on 2026-12-19; their 404s failed the link check on `main`.
 
 ## [0.0.24] - 2026-12-18
 

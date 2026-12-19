@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan.
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed).
 
 ## Plans
 
@@ -77,7 +77,6 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`askiso`](https://github.com/sebastienrousseau/askiso) | askiso - Plan |
 | [`audioanalyser.github.io`](https://github.com/sebastienrousseau/audioanalyser.github.io) | No plan |
 | [`audiotext`](https://github.com/sebastienrousseau/audiotext) | No plan |
-| [`AudioWaveLib`](https://github.com/sebastienrousseau/AudioWaveLib) | No plan |
 | [`bankingonai.github.io`](https://github.com/sebastienrousseau/bankingonai.github.io) | No plan |
 | [`bankingonquantum.github.io`](https://github.com/sebastienrousseau/bankingonquantum.github.io) | No plan |
 | [`bankstatementparser`](https://github.com/sebastienrousseau/bankstatementparser) | bankstatementparser - Plan |
@@ -146,7 +145,6 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`faster-exchange-core`](https://github.com/sebastienrousseau/faster-exchange-core) | No plan |
 | [`frontmatter-gen`](https://github.com/sebastienrousseau/frontmatter-gen) | No plan |
 | [`frontmatter-gen.github.io`](https://github.com/sebastienrousseau/frontmatter-gen.github.io) | No plan |
-| [`GameEngineLib`](https://github.com/sebastienrousseau/GameEngineLib) | No plan |
 | [`go-config`](https://github.com/sebastienrousseau/go-config) | config - Plan |
 | [`godev`](https://github.com/sebastienrousseau/godev) | langdev - Plan |
 | [`homebrew-tap`](https://github.com/sebastienrousseau/homebrew-tap) | No plan |
