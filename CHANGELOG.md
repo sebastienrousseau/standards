@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.25] - 2026-12-19
+
 ### Fixed
 
 - `scripts/bench.py` no longer fails on runner noise: it makes two untimed
@@ -662,6 +664,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.25]: https://github.com/sebastienrousseau/standards/compare/v0.0.24...v0.0.25
 [0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
 [0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
 [0.0.22]: https://github.com/sebastienrousseau/standards/compare/v0.0.21...v0.0.22
