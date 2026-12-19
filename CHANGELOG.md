@@ -9,6 +9,13 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Fixed
+
+- `scripts/bench.py` no longer fails on runner noise: it makes two untimed
+  warm-up runs, then judges the fastest of ten timed runs against the
+  unchanged 150 ms budget, in place of the median. The median failed on
+  macOS runners at 151 and 167 ms while the same commit measured 64 ms.
+
 ## [0.0.24] - 2026-12-18
 
 ### Added
