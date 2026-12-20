@@ -182,7 +182,7 @@ P0.9.
 
 | Pillar | Answer |
 | --- | --- |
-| What | Internal governance for a one-person portfolio of 274 local and 260 public repositories: one set of rules, a measurement, shared CI. No paid tier exists. |
+| What | Internal governance for a one-person portfolio of private and public repositories (`docs/PLANS.md` counts the public ones, dated): one set of rules, a measurement, shared CI. No paid tier exists. |
 | Why us | The rules encode lessons from the portfolio and from AI-agent sessions (AGENTS.md sections 0 to 15); the audit is tuned to them. |
 | Why now | AI agents do much of the portfolio's work and act on whatever `~/Code/AGENTS.md` says; an unreleased or wrong rule costs at once (F1). |
 | Why this investment | One fix here lands in every repository and agent session; nothing beyond the rollout is built until D7 is answered. |
