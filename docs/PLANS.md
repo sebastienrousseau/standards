@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed).
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered).
 
 ## Plans
 
@@ -18,9 +18,10 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | --- | --- | --- | --- |
 | acmt001 - Plan | [`acmt001`](https://github.com/sebastienrousseau/acmt001) | 2: `acmt001-lsp`, `acmt001-mcp` | [artifact](https://claude.ai/artifact/H2Pj3DsL24vzPuRVLS6jZa) |
 | agtmls - Plan | [`agtmls`](https://github.com/sebastienrousseau/agtmls) | 7: `agtmls-action`, `agtmls-core`, `agtmls-lsp`, `agtmls-mcp`, `agtmls-scorecard`, `agtmls-spec`, `agtmls-wasm` | [artifact](https://claude.ai/artifact/EEzgsTMPEjbAc8UUBF19po) |
-| askiso - Plan | [`askiso`](https://github.com/sebastienrousseau/askiso) | 0: none | [artifact](https://claude.ai/artifact/ReKCWBwGp281S16AbpHXfS) |
+| askiso - Plan | [`askiso`](https://github.com/sebastienrousseau/askiso) | 1: `askiso.github.io` | [artifact](https://claude.ai/artifact/ReKCWBwGp281S16AbpHXfS) |
 | bankstatementparser - Plan | [`bankstatementparser`](https://github.com/sebastienrousseau/bankstatementparser) | 14: `bankstatementparser-loader-bacs`, `bankstatementparser-loader-bai2`, `bankstatementparser-loader-camt054`, `bankstatementparser-loader-cfonb`, `bankstatementparser-loader-mt942`, `bankstatementparser-loader-sepa`, `bankstatementparser-lsp`, `bankstatementparser-mcp`, `bankstatementparser-transport-ebics`, `bankstatementparser-writer-ofx`, `bankstatementparser-writer-qif`, `bankstatementparser-writer-swift`, `bankstatementparser-writer-xlsx`, `bankstatementparser.github.io` | [artifact](https://claude.ai/artifact/KLb8eynTtfV87Kj99BgZsb) |
-| camt053 - Plan | [`camt053`](https://github.com/sebastienrousseau/camt053) | 5: `camt053-loader-mt940`, `camt053-loader-mt942`, `camt053-lsp`, `camt053-mcp`, `camt053-writer-xlsx` | [artifact](https://claude.ai/artifact/F6MyDMoj1HTYG9bd4bSh8m) |
+| beonux - Plan | [`beonux`](https://github.com/sebastienrousseau/beonux) | 0: none | [artifact](https://claude.ai/artifact/QtGXp9oGEUwFxFfvtLep5J) |
+| camt053 - Plan | [`camt053`](https://github.com/sebastienrousseau/camt053) | 6: `camt053-loader-mt940`, `camt053-loader-mt942`, `camt053-lsp`, `camt053-mcp`, `camt053-writer-xlsx`, `camt053.github.io` | [artifact](https://claude.ai/artifact/F6MyDMoj1HTYG9bd4bSh8m) |
 | cloudcdn.pro - Plan | [`cloudcdn.pro`](https://github.com/sebastienrousseau/cloudcdn.pro) | 0: none | [artifact](https://claude.ai/artifact/VhRW2VhTKoofpbNqEdYvs4) |
 | config - Plan | [`config`](https://github.com/sebastienrousseau/config) | 39: `biome-config`, `browserslist-config`, `c-config`, `c8-config`, `commitlint-config`, `config-kit`, `cpp-config`, `csharp-config`, `dart-config`, `docker-config`, `eslint-config`, `go-config`, `java-config`, `jsdoc-config`, `knip-config`, `kotlin-config`, `lefthook-config`, `lua-config`, `markdownlint-config`, `mocha-config`, `oxlint-config`, `php-config`, `playwright-config`, `prettier-config`, `python-config`, `r-config`, `remark-config`, `ruby-config`, `rust-config`, `semantic-release-config`, `shell-config`, `size-limit-config`, `sql-config`, `stylelint-config`, `swift-config`, `tailwindcss-config`, `tsconfig-config`, `vitest-config`, `zig-config` | [artifact](https://claude.ai/artifact/QJfbxq6WxmBWcmjedEfhQY) |
 | corralctl - Plan | [`corralctl`](https://github.com/sebastienrousseau/corralctl) | 1: `corrallib.github.io` | [artifact](https://claude.ai/artifact/38wMEUWYQyetNTCTnqBz96) |
@@ -35,6 +36,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | kyberlib - Plan | [`kyberlib`](https://github.com/sebastienrousseau/kyberlib) | 5: `kyberlib-c`, `kyberlib-cli`, `kyberlib-sdk-python`, `kyberlib-sdk-typescript`, `kyberlib.github.io` | [artifact](https://claude.ai/artifact/DzENKsroJyEzJuDADu2NaD) |
 | langdev - Plan | [`langdev`](https://github.com/sebastienrousseau/langdev) | 9: `godev`, `javadev`, `jsdev`, `kotlindev`, `llamadev`, `pythondev`, `rustdev`, `swiftdev`, `tsdev` | [artifact](https://claude.ai/artifact/B8azoeH62tvvvGPtbfQkAQ) |
 | libmake - Plan | [`libmake`](https://github.com/sebastienrousseau/libmake) | 0: none | [artifact](https://claude.ai/artifact/RbTyyVcTXB8Z46poDdVNHm) |
+| makiniri - Plan | [`makiniri`](https://github.com/sebastienrousseau/makiniri) | 1: `makiniri.github.io` | [artifact](https://claude.ai/artifact/BB3XWosFzYSDPPFJrjgAn4) |
 | nalufx - Plan | [`nalufx`](https://github.com/sebastienrousseau/nalufx) | 0: none | [artifact](https://claude.ai/artifact/2mNMFPyu9aKWzVs7D9dphN) |
 | noyalib - Plan | [`noyalib`](https://github.com/sebastienrousseau/noyalib) | 6: `noya-cli`, `noyalib-lsp`, `noyalib-mcp`, `noyalib-serde-yaml`, `noyalib-wasm`, `noyalib.github.io` | [artifact](https://claude.ai/artifact/MkL8yKPgdZo3P1LxfZSeFP) |
 | nucleusflow - Plan | [`nucleusflow`](https://github.com/sebastienrousseau/nucleusflow) | 1: `nucleusflow.github.io` | [artifact](https://claude.ai/artifact/1USaLeJE8ehxgTQYfjZuBH) |
@@ -75,6 +77,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`amandakaye.github.io`](https://github.com/sebastienrousseau/amandakaye.github.io) | No plan |
 | [`ap2-iso20022`](https://github.com/sebastienrousseau/ap2-iso20022) | No plan |
 | [`askiso`](https://github.com/sebastienrousseau/askiso) | askiso - Plan |
+| [`askiso.github.io`](https://github.com/sebastienrousseau/askiso.github.io) | askiso - Plan |
 | [`audioanalyser.github.io`](https://github.com/sebastienrousseau/audioanalyser.github.io) | No plan |
 | [`audiotext`](https://github.com/sebastienrousseau/audiotext) | No plan |
 | [`bankingonai.github.io`](https://github.com/sebastienrousseau/bankingonai.github.io) | No plan |
@@ -94,6 +97,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`bankstatementparser-writer-swift`](https://github.com/sebastienrousseau/bankstatementparser-writer-swift) | bankstatementparser - Plan |
 | [`bankstatementparser-writer-xlsx`](https://github.com/sebastienrousseau/bankstatementparser-writer-xlsx) | bankstatementparser - Plan |
 | [`bankstatementparser.github.io`](https://github.com/sebastienrousseau/bankstatementparser.github.io) | bankstatementparser - Plan |
+| [`beonux`](https://github.com/sebastienrousseau/beonux) | beonux - Plan |
 | [`beonux-builder`](https://github.com/sebastienrousseau/beonux-builder) | No plan |
 | [`biome-config`](https://github.com/sebastienrousseau/biome-config) | config - Plan |
 | [`browserslist-config`](https://github.com/sebastienrousseau/browserslist-config) | config - Plan |
@@ -106,6 +110,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`camt053-lsp`](https://github.com/sebastienrousseau/camt053-lsp) | camt053 - Plan |
 | [`camt053-mcp`](https://github.com/sebastienrousseau/camt053-mcp) | camt053 - Plan |
 | [`camt053-writer-xlsx`](https://github.com/sebastienrousseau/camt053-writer-xlsx) | camt053 - Plan |
+| [`camt053.github.io`](https://github.com/sebastienrousseau/camt053.github.io) | camt053 - Plan |
 | [`cloudcdn.pro`](https://github.com/sebastienrousseau/cloudcdn.pro) | cloudcdn.pro - Plan |
 | [`cmn`](https://github.com/sebastienrousseau/cmn) | No plan |
 | [`code-editor`](https://github.com/sebastienrousseau/code-editor) | No plan |
@@ -153,6 +158,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`html-generator`](https://github.com/sebastienrousseau/html-generator) | No plan |
 | [`http-handle`](https://github.com/sebastienrousseau/http-handle) | No plan |
 | [`iceunit`](https://github.com/sebastienrousseau/iceunit) | No plan |
+| [`iceunit.github.io`](https://github.com/sebastienrousseau/iceunit.github.io) | No plan |
 | [`inclusio`](https://github.com/sebastienrousseau/inclusio) | No plan |
 | [`iso20022-bank-profile-mcp`](https://github.com/sebastienrousseau/iso20022-bank-profile-mcp) | iso20022-mcp - Plan |
 | [`iso20022-evidence-pack-mcp`](https://github.com/sebastienrousseau/iso20022-evidence-pack-mcp) | iso20022-mcp - Plan |
@@ -189,6 +195,9 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`llamadev`](https://github.com/sebastienrousseau/llamadev) | langdev - Plan |
 | [`lua-config`](https://github.com/sebastienrousseau/lua-config) | config - Plan |
 | [`maccfg`](https://github.com/sebastienrousseau/maccfg) | No plan |
+| [`maccfg.github.io`](https://github.com/sebastienrousseau/maccfg.github.io) | No plan |
+| [`makiniri`](https://github.com/sebastienrousseau/makiniri) | makiniri - Plan |
+| [`makiniri.github.io`](https://github.com/sebastienrousseau/makiniri.github.io) | makiniri - Plan |
 | [`markdownlint-config`](https://github.com/sebastienrousseau/markdownlint-config) | config - Plan |
 | [`mcp-serve`](https://github.com/sebastienrousseau/mcp-serve) | No plan |
 | [`mdx-gen`](https://github.com/sebastienrousseau/mdx-gen) | No plan |
@@ -281,6 +290,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`semantic-release-config`](https://github.com/sebastienrousseau/semantic-release-config) | config - Plan |
 | [`shell-config`](https://github.com/sebastienrousseau/shell-config) | config - Plan |
 | [`sine-wave-generator`](https://github.com/sebastienrousseau/sine-wave-generator) | No plan |
+| [`sine-wave-generator.github.io`](https://github.com/sebastienrousseau/sine-wave-generator.github.io) | No plan |
 | [`sitemap-gen`](https://github.com/sebastienrousseau/sitemap-gen) | No plan |
 | [`size-limit-config`](https://github.com/sebastienrousseau/size-limit-config) | config - Plan |
 | [`skeletonic-stylus`](https://github.com/sebastienrousseau/skeletonic-stylus) | No plan |
@@ -297,6 +307,9 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`structured-address-fix-mcp`](https://github.com/sebastienrousseau/structured-address-fix-mcp) | No plan |
 | [`stylelint-config`](https://github.com/sebastienrousseau/stylelint-config) | config - Plan |
 | [`swift-config`](https://github.com/sebastienrousseau/swift-config) | config - Plan |
+| [`SwiftCore`](https://github.com/sebastienrousseau/SwiftCore) | No plan |
+| [`SwiftCoreGames`](https://github.com/sebastienrousseau/SwiftCoreGames) | No plan |
+| [`SwiftCoreWave`](https://github.com/sebastienrousseau/SwiftCoreWave) | No plan |
 | [`swiftdev`](https://github.com/sebastienrousseau/swiftdev) | langdev - Plan |
 | [`tailwindcss-config`](https://github.com/sebastienrousseau/tailwindcss-config) | config - Plan |
 | [`talkwave`](https://github.com/sebastienrousseau/talkwave) | No plan |
@@ -304,7 +317,10 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`tsdev`](https://github.com/sebastienrousseau/tsdev) | langdev - Plan |
 | [`tunnelward`](https://github.com/sebastienrousseau/tunnelward) | tunnelward - Plan |
 | [`tunnelward.github.io`](https://github.com/sebastienrousseau/tunnelward.github.io) | tunnelward - Plan |
+| [`TwoofyApp`](https://github.com/sebastienrousseau/TwoofyApp) | No plan |
+| [`TwoofyDesign`](https://github.com/sebastienrousseau/TwoofyDesign) | No plan |
 | [`uon`](https://github.com/sebastienrousseau/uon) | No plan |
+| [`uon.github.io`](https://github.com/sebastienrousseau/uon.github.io) | No plan |
 | [`vitest-config`](https://github.com/sebastienrousseau/vitest-config) | config - Plan |
 | [`vrd`](https://github.com/sebastienrousseau/vrd) | vrd - Plan |
 | [`vrdlib.github.io`](https://github.com/sebastienrousseau/vrdlib.github.io) | vrd - Plan |
