@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.26] - 2026-12-24
+
 ### Changed
 
 - `AGENTS.md` section 2: full mutation campaigns are left to CI wherever
@@ -678,6 +680,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.26]: https://github.com/sebastienrousseau/standards/compare/v0.0.25...v0.0.26
 [0.0.25]: https://github.com/sebastienrousseau/standards/compare/v0.0.24...v0.0.25
 [0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
 [0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
