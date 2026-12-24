@@ -9,6 +9,15 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Changed
+
+- `AGENTS.md` section 2: full mutation campaigns are left to CI wherever
+  CI runs them. Locally, an agent tests one package at a time with at most
+  two workers. It used to tell agents to run `make mutation` locally.
+- `REPO-STANDARD.md` section 6: mutation testing defaults to two workers
+  locally and four in CI, never hard-coded; `MUTATION_WORKERS` overrides
+  both.
+
 ## [0.0.25] - 2026-12-19
 
 ### Fixed
