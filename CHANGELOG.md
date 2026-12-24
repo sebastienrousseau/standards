@@ -9,6 +9,22 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.26] - 2026-12-24
+
+### Changed
+
+- `AGENTS.md` section 2: full mutation campaigns are left to CI wherever
+  CI runs them. Locally, an agent tests one package at a time with at most
+  two workers. It used to tell agents to run `make mutation` locally.
+- `REPO-STANDARD.md` section 6: mutation testing defaults to two workers
+  locally and four in CI, never hard-coded; `MUTATION_WORKERS` overrides
+  both.
+
+### Fixed
+
+- `docs/PLANS.md` links the beonux plan's lead repository at its new home,
+  `beonux/beonux-src`; the old link's 404 failed the link check.
+
 ## [0.0.25] - 2026-12-19
 
 ### Fixed
@@ -664,6 +680,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.26]: https://github.com/sebastienrousseau/standards/compare/v0.0.25...v0.0.26
 [0.0.25]: https://github.com/sebastienrousseau/standards/compare/v0.0.24...v0.0.25
 [0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
 [0.0.23]: https://github.com/sebastienrousseau/standards/compare/v0.0.22...v0.0.23
