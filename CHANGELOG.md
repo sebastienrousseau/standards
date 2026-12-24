@@ -18,6 +18,11 @@ All notable changes to Standards are recorded here, in the form of
   locally and four in CI, never hard-coded; `MUTATION_WORKERS` overrides
   both.
 
+### Fixed
+
+- `docs/PLANS.md` links the beonux plan's lead repository at its new home,
+  `beonux/beonux-src`; the old link's 404 failed the link check.
+
 ## [0.0.25] - 2026-12-19
 
 ### Fixed

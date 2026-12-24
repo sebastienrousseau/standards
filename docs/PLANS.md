@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered).
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered). Updated on 2026-12-24: `beonux` moved to the [`beonux`](https://github.com/beonux) organisation, where `beonux-src` leads its plan; the counts are unchanged.
 
 ## Plans
 
@@ -20,7 +20,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | agtmls - Plan | [`agtmls`](https://github.com/sebastienrousseau/agtmls) | 7: `agtmls-action`, `agtmls-core`, `agtmls-lsp`, `agtmls-mcp`, `agtmls-scorecard`, `agtmls-spec`, `agtmls-wasm` | [artifact](https://claude.ai/artifact/EEzgsTMPEjbAc8UUBF19po) |
 | askiso - Plan | [`askiso`](https://github.com/sebastienrousseau/askiso) | 1: `askiso.github.io` | [artifact](https://claude.ai/artifact/ReKCWBwGp281S16AbpHXfS) |
 | bankstatementparser - Plan | [`bankstatementparser`](https://github.com/sebastienrousseau/bankstatementparser) | 14: `bankstatementparser-loader-bacs`, `bankstatementparser-loader-bai2`, `bankstatementparser-loader-camt054`, `bankstatementparser-loader-cfonb`, `bankstatementparser-loader-mt942`, `bankstatementparser-loader-sepa`, `bankstatementparser-lsp`, `bankstatementparser-mcp`, `bankstatementparser-transport-ebics`, `bankstatementparser-writer-ofx`, `bankstatementparser-writer-qif`, `bankstatementparser-writer-swift`, `bankstatementparser-writer-xlsx`, `bankstatementparser.github.io` | [artifact](https://claude.ai/artifact/KLb8eynTtfV87Kj99BgZsb) |
-| beonux - Plan | [`beonux`](https://github.com/sebastienrousseau/beonux) | 0: none | [artifact](https://claude.ai/artifact/QtGXp9oGEUwFxFfvtLep5J) |
+| beonux - Plan | [`beonux-src`](https://github.com/beonux/beonux-src) | 0: none | [artifact](https://claude.ai/artifact/QtGXp9oGEUwFxFfvtLep5J) |
 | camt053 - Plan | [`camt053`](https://github.com/sebastienrousseau/camt053) | 6: `camt053-loader-mt940`, `camt053-loader-mt942`, `camt053-lsp`, `camt053-mcp`, `camt053-writer-xlsx`, `camt053.github.io` | [artifact](https://claude.ai/artifact/F6MyDMoj1HTYG9bd4bSh8m) |
 | cloudcdn.pro - Plan | [`cloudcdn.pro`](https://github.com/sebastienrousseau/cloudcdn.pro) | 0: none | [artifact](https://claude.ai/artifact/VhRW2VhTKoofpbNqEdYvs4) |
 | config - Plan | [`config`](https://github.com/sebastienrousseau/config) | 39: `biome-config`, `browserslist-config`, `c-config`, `c8-config`, `commitlint-config`, `config-kit`, `cpp-config`, `csharp-config`, `dart-config`, `docker-config`, `eslint-config`, `go-config`, `java-config`, `jsdoc-config`, `knip-config`, `kotlin-config`, `lefthook-config`, `lua-config`, `markdownlint-config`, `mocha-config`, `oxlint-config`, `php-config`, `playwright-config`, `prettier-config`, `python-config`, `r-config`, `remark-config`, `ruby-config`, `rust-config`, `semantic-release-config`, `shell-config`, `size-limit-config`, `sql-config`, `stylelint-config`, `swift-config`, `tailwindcss-config`, `tsconfig-config`, `vitest-config`, `zig-config` | [artifact](https://claude.ai/artifact/QJfbxq6WxmBWcmjedEfhQY) |
@@ -97,8 +97,8 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`bankstatementparser-writer-swift`](https://github.com/sebastienrousseau/bankstatementparser-writer-swift) | bankstatementparser - Plan |
 | [`bankstatementparser-writer-xlsx`](https://github.com/sebastienrousseau/bankstatementparser-writer-xlsx) | bankstatementparser - Plan |
 | [`bankstatementparser.github.io`](https://github.com/sebastienrousseau/bankstatementparser.github.io) | bankstatementparser - Plan |
-| [`beonux`](https://github.com/sebastienrousseau/beonux) | beonux - Plan |
 | [`beonux-builder`](https://github.com/sebastienrousseau/beonux-builder) | No plan |
+| [`beonux-src`](https://github.com/beonux/beonux-src) | beonux - Plan |
 | [`biome-config`](https://github.com/sebastienrousseau/biome-config) | config - Plan |
 | [`browserslist-config`](https://github.com/sebastienrousseau/browserslist-config) | config - Plan |
 | [`c-config`](https://github.com/sebastienrousseau/c-config) | config - Plan |
