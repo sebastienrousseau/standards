@@ -19,6 +19,7 @@ identical.
 | [Implementation plan template](IMPLEMENTATION-PLAN-TEMPLATE.md) | The title, sections, two scorecards, labels and tone of every `<repo> - Plan`; rendered by [the HTML template](https://github.com/sebastienrousseau/standards/blob/main/docs/templates/implementation-plan.html), indexed in [PLANS.md](PLANS.md). |
 | [MCP server standard](MCP-SERVER-STANDARD.md) | Which repositories count as MCP servers, their glama.json and badge, the Glama listing, tool quality and the checks behind grade A. |
 | [Website standard](WEBSITE-STANDARD.md) | Hosting, the Cloudflare zone, build, SEO, search consoles and checks for every website, with the per-site runbook. |
+| [Diagram standard](DIAGRAM-STANDARD.md) | MermaidJS diagram types, golden-ratio balance, vector icon tiles, WCAG 2.2 AAA light/dark contrast, figure legends and acronym glossaries. |
 
 ## Where the copies live
 

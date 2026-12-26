@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/standards/v1/images/demo-0.0.19.gif" alt="standards-sync pushing the eight standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
+  <img src="https://cloudcdn.pro/standards/v1/images/demo-0.0.19.gif" alt="standards-sync pushing the nine standards to a target, keeping a file edited there instead of overwriting it, and showing the drift with --check" width="100%" />
 </p>
 
 ---
@@ -36,7 +36,7 @@
 
 **The standards ecosystem**
 
-- [The standards ecosystem](#the-standards-ecosystem): the eight standards, standards-sync, the dotfiles, the compliance audit
+- [The standards ecosystem](#the-standards-ecosystem): the nine standards, standards-sync, the dotfiles, the compliance audit
 
 **Library reference**
 
@@ -114,7 +114,7 @@ reports a link as `[LINKED]` and `--push` replaces it
 make PREFIX="$HOME/.local" install
 export PATH="$HOME/.local/bin:$PATH"
 export STANDARDS_REPO="$PWD" STANDARDS_TARGETS="$PWD/build/quickstart"
-standards-sync --push     # copy the eight standards to the scratch directory
+standards-sync --push     # copy the nine standards to the scratch directory
 standards-sync --check    # every file [OK]
 ```
 
@@ -140,6 +140,7 @@ and measured across the portfolio by the compliance audit.
 | [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md) | The title, sections, two scorecards, labels and tone of every `<repo> - Plan` | Planning a repository's path to 10/10 |
 | [`MCP-SERVER-STANDARD.md`](MCP-SERVER-STANDARD.md) | What counts as an MCP server, its glama.json, badge, Glama listing, tools and checks | Adding or auditing an MCP server |
 | [`WEBSITE-STANDARD.md`](WEBSITE-STANDARD.md) | Hosting, Cloudflare zone, build, SEO and checks for every website, and the per-site runbook | Launching or auditing a website |
+| [`DIAGRAM-STANDARD.md`](DIAGRAM-STANDARD.md) | MermaidJS diagram types, golden-ratio balance, vector icon tiles, WCAG 2.2 AAA light/dark contrast, figure legends and acronym glossaries | Authoring or reviewing any diagram |
 | `standards-sync` | Keeps every copy identical without losing an edit | `~/Code` and dotfiles upkeep |
 | [dotfiles](https://github.com/sebastienrousseau/dotfiles) | Installs the command, links `~/Code` here | A new machine |
 
@@ -149,7 +150,7 @@ and measured across the portfolio by the compliance audit.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Standards | Eight canonical files, released together | Stable |
+| Standards | Nine canonical files, released together | Stable |
 | Sync | Drift check with diffs | Stable |
 | Sync | Push that keeps edits made in place | Stable |
 | Sync | Pull that adopts a `~/Code` edit | Stable |
@@ -169,7 +170,7 @@ governance, not a product with alternatives, and no comparison is claimed.
 
 `make bench` (`scripts/bench.py`) runs `standards-sync --check`, which
 the git hooks run on every commit, and the plan linter on a fixture of the
-eight standard files and two targets: two untimed warm-up runs, then ten
+nine standard files and two targets: two untimed warm-up runs, then ten
 timed runs each. It fails when the fastest timed run or the peak memory of
 any run passes its budget; noise on a shared runner only adds time, so the
 fastest run is the steadiest measure. CI runs it on Linux and macOS for
@@ -240,7 +241,7 @@ standards-sync --install-hooks  # push the latest release after every commit and
 
 - The default targets are one workspace's layout (`~/Code`, chezmoi
   dotfiles). Elsewhere, set `STANDARDS_TARGETS`.
-- It syncs exactly eight files. It is not a general file synchroniser.
+- It syncs exactly nine files. It is not a general file synchroniser.
 - The rules are opinionated (`0.0.x` versioning, one release pull
   request, signed-off commits). Adopt them knowingly.
 - Windows is not tested.
@@ -265,7 +266,7 @@ check, pip-audit and a reproducible-build comparison. See
 
 ## Security
 
-`standards-sync` writes only the eight standard files, into the targets it
+`standards-sync` writes only the nine standard files, into the targets it
 lists, and git hooks into this checkout. Commits and tags are signed
 (`KEYS.asc`), every Action is pinned by SHA, dependencies are locked and
 audited on every push, and releases carry checksums, an SBOM and build

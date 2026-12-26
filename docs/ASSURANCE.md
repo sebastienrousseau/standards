@@ -9,10 +9,10 @@ the weaknesses that matter here.
 
 ## What the project produces
 
-1. **The standards**: eight Markdown files that people and AI agents follow
+1. **The standards**: nine Markdown files that people and AI agents follow
    when they change any repository in the portfolio.
 2. **standards-sync**: one Python package (`src/standards_sync`, standard
-   library only, installed as a single executable zipapp) that copies those eight files between this repository, `~/Code`
+   library only, installed as a single executable zipapp) that copies those nine files between this repository, `~/Code`
    and the dotfiles copies, and checks them for drift.
 
 ## Security requirements
@@ -23,7 +23,7 @@ the weaknesses that matter here.
   injection across every repository.
 - **R2. No lost work.** `standards-sync` never silently overwrites a file
   someone edited in place.
-- **R3. Contained writes.** `standards-sync` writes only the eight standard
+- **R3. Contained writes.** `standards-sync` writes only the nine standard
   files, into the target directories it lists, and the git hooks of this
   checkout.
 - **R4. Authentic releases.** A user can verify that a release came from

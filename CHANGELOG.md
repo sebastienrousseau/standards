@@ -9,6 +9,20 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.27] - 2026-12-26
+
+### Added
+
+- `DIAGRAM-STANDARD.md` (synced as the ninth canonical standard file by
+  `standards-sync` and linked from `AGENTS.md` section 16, `GEMINI.md`,
+  and `WEBSITE-STANDARD.md` section 4): mandatory MermaidJS diagram
+  standard for all `sebastienrousseau` and `beonux` repositories requiring
+  data-matched Mermaid diagram types, golden-ratio balance, crisp vector
+  icon tiles via safe DOM APIs, tinted parent containers with zero dashed
+  borders, strict WCAG 2.2 AAA contrast in both light and dark modes, and
+  semantic figure captions with color/connector legends and academic
+  acronym and unit glossaries.
+
 ## [0.0.26] - 2026-12-24
 
 ### Changed

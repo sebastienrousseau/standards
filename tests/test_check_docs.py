@@ -84,7 +84,7 @@ def test_standard_count(repo: Path) -> None:
     errors = check_docs.count_errors()
     assert len(errors) == 1
     assert "SECURITY.md:" in errors[0]
-    assert "'six standard files'; there are eight standard files" in errors[0]
+    assert "'six standard files'; there are nine standard files" in errors[0]
 
 
 def test_agent_rules(repo: Path) -> None:

@@ -50,6 +50,7 @@ nav:
       - Implementation plan template: IMPLEMENTATION-PLAN-TEMPLATE.md
       - Website standard: WEBSITE-STANDARD.md
       - MCP server standard: MCP-SERVER-STANDARD.md
+      - Diagram standard: DIAGRAM-STANDARD.md
   - standards-sync:
       - Architecture: ARCHITECTURE.md
       - Policies and stability: POLICIES.md

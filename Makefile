@@ -34,7 +34,7 @@ lint: ## Lint and format checks, complexity, spelling, Markdown, REUSE, workflow
 	$(RUN) reuse lint --quiet
 	$(NPX) $(MDLINT)
 	actionlint
-	@! grep -n "—" README.md CHANGELOG.md AGENTS.md GEMINI.md IMPLEMENTATION-PLAN-TEMPLATE.md MCP-SERVER-STANDARD.md PR-TEMPLATE.md README-TEMPLATE.md REPO-STANDARD.md WEBSITE-STANDARD.md || { echo "em dash found"; exit 1; }
+	@! grep -n "—" README.md CHANGELOG.md AGENTS.md DIAGRAM-STANDARD.md GEMINI.md IMPLEMENTATION-PLAN-TEMPLATE.md MCP-SERVER-STANDARD.md PR-TEMPLATE.md README-TEMPLATE.md REPO-STANDARD.md WEBSITE-STANDARD.md || { echo "em dash found"; exit 1; }
 
 fmt: ## Format the Python sources
 	$(RUN) ruff check --fix .
