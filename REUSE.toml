@@ -8,6 +8,7 @@ version = 1
 [[annotations]]
 path = [
   "AGENTS.md",
+  "DIAGRAM-STANDARD.md",
   "GEMINI.md",
   "IMPLEMENTATION-PLAN-TEMPLATE.md",
   "MCP-SERVER-STANDARD.md",
@@ -24,6 +25,7 @@ path = [
   ".github/logo.svg",
   "fuzz/corpus/**",
   "docs/AGENTS.md",
+  "docs/DIAGRAM-STANDARD.md",
   "docs/GEMINI.md",
   "docs/MCP-SERVER-STANDARD.md",
   "docs/REPO-STANDARD.md",

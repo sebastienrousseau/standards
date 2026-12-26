@@ -10,6 +10,7 @@ from pathlib import Path
 
 STANDARD_FILES = (
     "AGENTS.md",
+    "DIAGRAM-STANDARD.md",
     "GEMINI.md",
     "IMPLEMENTATION-PLAN-TEMPLATE.md",
     "MCP-SERVER-STANDARD.md",

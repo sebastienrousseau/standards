@@ -1,0 +1,1 @@
+../DIAGRAM-STANDARD.md

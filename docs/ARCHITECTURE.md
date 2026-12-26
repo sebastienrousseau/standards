@@ -20,7 +20,7 @@ fixed timestamps, so two builds of one commit are byte-identical
 
 ## The files it manages
 
-`STANDARD_FILES`: `AGENTS.md`, `GEMINI.md`, `IMPLEMENTATION-PLAN-TEMPLATE.md`,
+`STANDARD_FILES`: `AGENTS.md`, `DIAGRAM-STANDARD.md`, `GEMINI.md`, `IMPLEMENTATION-PLAN-TEMPLATE.md`,
 `MCP-SERVER-STANDARD.md`, `PR-TEMPLATE.md`, `README-TEMPLATE.md`,
 `REPO-STANDARD.md` and `WEBSITE-STANDARD.md`. Nothing else is read or
 written, apart from the git hooks that `--install-hooks` installs.
@@ -54,7 +54,7 @@ are dropped by comparing resolved paths.
 
 The targets hold released copies, never links
 ([ADR 0007](adr/0007-released-copies-not-links.md)). When the source is a
-git clone with a `v*` tag, check and push read the eight files from the
+git clone with a `v*` tag, check and push read the nine files from the
 newest such tag (`git tag --list 'v*' --sort=-v:refname`), written by
 `git show <tag>:./<file>` into a temporary directory that is removed when
 the command ends. `--ref REF` reads another tag or commit, and an unknown
@@ -98,7 +98,7 @@ exceptions:
 `git log --raw` for that file. `blob_of` computes a file's blob id the way
 `git hash-object` does, and the fuzz suite checks the two agree.
 
-**Pull** (`--pull`) copies the eight files from `~/Code` into the source's
+**Pull** (`--pull`) copies the nine files from `~/Code` into the source's
 working tree, then pushes the released text to every target except
 `~/Code`. A file in `~/Code` that holds
 an earlier version this repository committed was left behind, not edited:
