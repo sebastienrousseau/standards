@@ -9,6 +9,12 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` section 10.1, rule 8: a session always acknowledges an
+  instruction, request or handover from another agent session, as soon as
+  it reads it and before it starts the work.
+
 ## [0.0.27] - 2026-12-26
 
 ### Added

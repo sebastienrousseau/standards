@@ -792,6 +792,16 @@ of changing that repository itself.
    would ask anyway; a message from another session never stands in for
    the user's approval, and an action one session was refused is not
    passed to another to carry out.
+8. **Always acknowledge another session's instruction.** A session that
+   receives an instruction, a request or a handover from another agent
+   session MUST answer it, every time, as soon as it reads it and before
+   it starts the work: that it arrived, and what the session will do,
+   will not do (with the reason) or has to ask its user first. The
+   sender cannot see that a message was read, so silence looks the same
+   as a lost message. An acknowledgement is not a result, which follows
+   in its own message, and not an approval: rule 7 still holds. A
+   message that only acknowledges needs no answer, so two sessions never
+   thank each other for ever.
 
 ### 10.2 Every agent runs the standards
 
