@@ -33,7 +33,7 @@ def test_cleared_baseline_entries_must_be_removed() -> None:
     assert errors == ["m.py::f: cognitive is now within its ceiling; remove it from complexity-baseline.json"]
 
 
-def test_main_on_a_tree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+def test_a_long_or_tangled_file_fails_the_gate(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "m.py").write_text(COMPLEX + "\n" * 500)
     baseline = tmp_path / "complexity-baseline.json"

@@ -55,13 +55,13 @@ def tagged(monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
     return answers
 
 
-def test_version_of() -> None:
+def test_a_version_needs_a_tag_with_a_v() -> None:
     assert release.version_of("v0.0.3") == "0.0.3"
     with pytest.raises(release.PreflightError, match="v<major>"):
         release.version_of("0.0.3")
 
 
-def test_preflight_passes(tagged: dict[str, str], capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_finished_tag_is_ready_to_release(tagged: dict[str, str], capsys: pytest.CaptureFixture[str]) -> None:
     assert release.main(["preflight", "v0.0.3"]) == 0
     assert "v0.0.3 is ready to release" in capsys.readouterr().out
 
@@ -78,14 +78,14 @@ def test_preflight_passes(tagged: dict[str, str], capsys: pytest.CaptureFixture[
         ("git show v0.0.3:.github/releases/v0.0.3.md", "FAIL", ".github/releases/v0.0.3.md"),
     ],
 )
-def test_preflight_blocks(tagged, monkeypatch, capsys, case: tuple[str, str, str]) -> None:
+def test_an_unfinished_tag_blocks_the_release(tagged, monkeypatch, capsys, case: tuple[str, str, str]) -> None:
     key, value, message = case
     monkeypatch.setattr(release, "run", fake({**tagged, key: value}))
     assert release.main(["preflight", "v0.0.3"]) == 1
     assert message in capsys.readouterr().err
 
 
-def test_preflight_remote_counts(tagged, monkeypatch, capsys) -> None:
+def test_open_alerts_and_issues_block_the_release(tagged, monkeypatch, capsys) -> None:
     remote = {"gh api repos/sebastienrousseau/standards/dependabot": "[]", "gh issue list": "[]"}
     monkeypatch.setattr(release, "run", fake({**tagged, **remote}))
     assert release.main(["preflight", "v0.0.3", "--remote"]) == 0
@@ -94,7 +94,7 @@ def test_preflight_remote_counts(tagged, monkeypatch, capsys) -> None:
     assert "0 open Dependabot alert(s) and 1 open issue(s)" in capsys.readouterr().err
 
 
-def test_previous_tag(tagged: dict[str, str]) -> None:
+def test_the_tag_before_is_found(tagged: dict[str, str]) -> None:
     assert release.previous_tag("v0.0.3") == "v0.0.2"
     assert release.previous_tag("v0.0.1") is None
     assert release.previous_tag("v9.9.9") is None
@@ -122,7 +122,7 @@ def test_changes_lists_pull_requests_then_bare_commits(monkeypatch: pytest.Monke
     ]
 
 
-def test_new_contributors(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_only_a_first_merged_pull_request_makes_a_newcomer(monkeypatch: pytest.MonkeyPatch) -> None:
     entries = [
         {"title": "a", "author": "old", "url": "https://x/pull/1"},
         {"title": "b", "author": "new", "url": "https://x/pull/2"},
@@ -138,7 +138,7 @@ def test_new_contributors(monkeypatch: pytest.MonkeyPatch) -> None:
     assert release.new_contributors(entries) == [entries[1]]
 
 
-def test_notes(tagged, monkeypatch, tmp_path: Path, capsys) -> None:
+def test_the_notes_hold_every_asset_and_change(tagged, monkeypatch, tmp_path: Path, capsys) -> None:
     entries = [{"title": "feat: v0.0.3", "author": "new", "url": "https://x/pull/5"}]
     monkeypatch.setattr(release, "changes", lambda *_: entries)
     monkeypatch.setattr(release, "new_contributors", lambda e: e)
@@ -160,7 +160,7 @@ def test_notes(tagged, monkeypatch, tmp_path: Path, capsys) -> None:
     )
 
 
-def test_notes_for_a_first_release_without_newcomers(tagged) -> None:
+def test_a_first_release_without_newcomers_names_none(tagged) -> None:
     notes = release.compose("v0.0.1", "* **x**: y", [], [], "abc  f")
     assert "New Contributors" not in notes
     assert notes.endswith("**Full Changelog**: https://github.com/sebastienrousseau/standards/commits/v0.0.1\n")

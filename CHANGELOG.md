@@ -9,6 +9,21 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` section 18, "Names: Functions and Tests", after what Apple
+  publishes for Swift and applied to every language: the form of a function
+  name says whether it returns, answers, changes or makes something, and a
+  test name is a statement that is true or false, unique in the repository.
+- `scripts/check_names.py` checks what a program can check of it, in
+  Python, Rust, Swift, Go, QML, JavaScript, TypeScript and shell. It needs
+  the standard library only, so any repository can copy it.
+
+### Changed
+
+- The tests of this repository have names in that form. `get_target_dirs`
+  is called `target_dirs`; the old name stays for now and is deprecated.
+
 ## [0.0.30] - 2026-12-29
 
 ### Fixed

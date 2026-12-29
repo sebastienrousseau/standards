@@ -15,7 +15,7 @@ from __future__ import annotations
 from .agents import AGENT_FILES, agent_file_states
 from .check import check_sync, check_target_file, compute_hash
 from .cli import EPILOG, build_parser, main
-from .discovery import STANDARD_FILES, find_canonical_source, get_target_dirs
+from .discovery import STANDARD_FILES, find_canonical_source, get_target_dirs, target_dirs
 from .hooks import install_hooks
 from .release import WORKTREE, newest_tag, released_files, resolve_ref
 from .transfer import (
@@ -56,4 +56,5 @@ __all__ = [
     "released_files",
     "resolve_ref",
     "safe_to_overwrite",
+    "target_dirs",
 ]

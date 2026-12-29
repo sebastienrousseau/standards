@@ -11,7 +11,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .discovery import STANDARD_FILES, counted_targets, get_target_dirs
+from .discovery import STANDARD_FILES, counted_targets, target_dirs
 
 
 def published_blobs(src_dir: Path, fname: str) -> set[str]:
@@ -209,5 +209,5 @@ def pull_sync(src_dir: Path | None, force: bool = False, files: Path | None = No
     print(f"Pulling standards from workspace root ({code_dir}) into repo...\n")
     stale = [_pull_one(src_dir, code_dir, fname, force) for fname in STANDARD_FILES].count("stale")
     print("\nPull complete. Running push to update dotfiles mirrors...")
-    pushed = push_sync(src_dir, [t for t in get_target_dirs(src_dir) if t[0] != "Workspace Root"], files=files)
+    pushed = push_sync(src_dir, [t for t in target_dirs(src_dir) if t[0] != "Workspace Root"], files=files)
     return 1 if stale else pushed

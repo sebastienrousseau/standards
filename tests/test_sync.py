@@ -18,14 +18,14 @@ from standards_sync import check, cli, discovery, transfer
 # --- drift checks -------------------------------------------------------------
 
 
-def test_compute_hash(tmp_path: Path) -> None:
+def test_a_missing_file_has_no_hash(tmp_path: Path) -> None:
     f = tmp_path / "f"
     assert sync.compute_hash(f) == ""
     f.write_bytes(b"abc")
     assert sync.compute_hash(f) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
 
-def test_check_target_file_states(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_target_drifts_when_it_is_missing_or_different(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     src, dst = tmp_path / "src", tmp_path / "dst"
     assert sync.check_target_file(src, dst, "F", "T", quiet=False) is False
     src.write_text("one\n")
@@ -49,7 +49,7 @@ def test_check_target_file_prints_a_diff(tmp_path: Path, capsys: pytest.CaptureF
     assert "+two" in out
 
 
-def test_check_target_file_quiet(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_quiet_check_prints_no_diff(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     src, dst = tmp_path / "src", tmp_path / "dst"
     src.write_text("one\n")
     dst.write_text("two\n")
@@ -57,12 +57,14 @@ def test_check_target_file_quiet(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert capsys.readouterr().out == ""
 
 
-def test_check_sync_without_source(capsys: pytest.CaptureFixture[str]) -> None:
+def test_check_without_a_source_says_so_and_succeeds(capsys: pytest.CaptureFixture[str]) -> None:
     assert sync.check_sync(None, []) == 0
     assert "No standards source" in capsys.readouterr().out
 
 
-def test_check_sync_in_sync(source: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_check_says_that_equal_files_are_in_step(
+    source: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     target = tmp_path / "t"
     write_standards(target)
     assert sync.check_sync(source, [("T", target)]) == 0
@@ -109,7 +111,7 @@ def test_check_sync_quiet_in_sync_prints_nothing(source: Path, tmp_path: Path, c
 # --- push ---------------------------------------------------------------------
 
 
-def test_push_without_source(capsys: pytest.CaptureFixture[str]) -> None:
+def test_push_needs_a_source(capsys: pytest.CaptureFixture[str]) -> None:
     assert sync.push_sync(None, []) == 1
     assert "Cannot push" in capsys.readouterr().out
 
@@ -204,12 +206,12 @@ def test_blob_of_matches_git(source: Path) -> None:
 # --- pull ---------------------------------------------------------------------
 
 
-def test_pull_without_source(capsys: pytest.CaptureFixture[str]) -> None:
+def test_pull_needs_a_source(capsys: pytest.CaptureFixture[str]) -> None:
     assert sync.pull_sync(None) == 1
     assert "Cannot pull" in capsys.readouterr().out
 
 
-def test_pull_without_workspace(home: Path, source: Path, capsys) -> None:
+def test_pull_needs_a_workspace(home: Path, source: Path, capsys) -> None:
     assert sync.pull_sync(source) == 1
     assert "Workspace root not found" in capsys.readouterr().out
 
@@ -276,7 +278,7 @@ def test_pull_reports_a_failed_copy(home: Path, source: Path, monkeypatch, capsy
 # --- hooks and command line ---------------------------------------------------
 
 
-def test_install_hooks(source: Path) -> None:
+def test_both_hooks_are_installed_and_can_run(source: Path) -> None:
     assert sync.install_hooks(source) == 0
     for name in ("post-commit", "post-merge"):
         hook = source / ".git" / "hooks" / name
@@ -340,7 +342,7 @@ def test_install_hooks_reports_a_failed_write(source: Path, capsys) -> None:
         ([], "push_sync"),
     ],
 )
-def test_main_dispatch(argv: list[str], called: str, source: Path, home: Path, monkeypatch) -> None:
+def test_each_option_runs_its_own_command(argv: list[str], called: str, source: Path, home: Path, monkeypatch) -> None:
     monkeypatch.setenv("STANDARDS_REPO", str(source))
     seen: list[str] = []
     monkeypatch.setattr(cli, called, lambda *a, **k: seen.append(called) or 7)
@@ -370,7 +372,9 @@ def test_contradictory_options_warn(case, source: Path, home: Path, monkeypatch,
     assert "will be an error" in err
 
 
-def test_main_check_end_to_end(source: Path, home: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+def test_a_whole_check_runs_from_the_command_line(
+    source: Path, home: Path, tmp_path: Path, monkeypatch, capsys
+) -> None:
     target = tmp_path / "t"
     write_standards(target)
     monkeypatch.setenv("STANDARDS_REPO", str(source))
@@ -392,13 +396,13 @@ def test_unreadable_candidates_are_skipped(home: Path, monkeypatch: pytest.Monke
     assert sync.find_canonical_source() is None
 
 
-def test_unresolvable_and_unreadable_targets(home: Path, tmp_path: Path, monkeypatch) -> None:
+def test_targets_that_cannot_be_read_are_left_out(home: Path, tmp_path: Path, monkeypatch) -> None:
     def loop(_self: Path, *_args: object, **_kwargs: object) -> Path:
         raise RuntimeError("symlink loop")
 
     monkeypatch.setattr(Path, "resolve", loop)
     monkeypatch.setattr(Path, "exists", _raise)
-    assert sync.get_target_dirs(tmp_path) == []
+    assert sync.target_dirs(tmp_path) == []
 
 
 def test_unreadable_files_are_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -427,7 +431,7 @@ def test_same_file_check_tolerates_errors(tmp_path: Path, monkeypatch: pytest.Mo
 # --- the command-line contract (docs/POLICIES.md, stability) ------------------
 
 
-def test_cli_options_are_stable() -> None:
+def test_the_command_line_options_stay_the_same() -> None:
     options = {o for a in sync.build_parser()._actions for o in a.option_strings}
     assert options == {
         "-h",

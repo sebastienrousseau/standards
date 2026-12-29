@@ -17,7 +17,7 @@ from standards_sync import discovery
 # --- discovery ----------------------------------------------------------------
 
 
-def test_source_from_environment(home: Path, source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_environment_names_the_source(home: Path, source: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("STANDARDS_REPO", str(source))
     assert sync.find_canonical_source() == source
 
@@ -31,7 +31,7 @@ def test_an_explicit_source_that_is_missing_is_not_replaced(home: Path, tmp_path
         assert f"STANDARDS_REPO={tmp_path / 'missing'} does not hold the standards" in capsys.readouterr().err
 
 
-def test_source_from_home_candidates(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_the_source_is_found_in_the_home_folder(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     detached = tmp_path / "detached" / "bin" / "standards-sync"
     detached.parent.mkdir(parents=True)
     monkeypatch.setattr(discovery, "__file__", str(detached))
@@ -57,7 +57,7 @@ def test_the_clone_wins_over_copies_in_code(home: Path, monkeypatch: pytest.Monk
     assert sync.find_canonical_source() == clone
 
 
-def test_source_from_dotfiles_checkout(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_the_dotfiles_checkout_is_a_source(home: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     dotfiles = tmp_path / "dotfiles"
     write_standards(dotfiles / "defaults" / "Code")
     script = dotfiles / "bin" / "standards-sync"
@@ -66,15 +66,19 @@ def test_source_from_dotfiles_checkout(home: Path, monkeypatch: pytest.MonkeyPat
     assert sync.find_canonical_source() == dotfiles / "defaults" / "Code"
 
 
-def test_targets_from_environment(home: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_old_name_still_finds_the_targets(home: Path, source: Path) -> None:
+    assert sync.get_target_dirs(source) == sync.target_dirs(source)
+
+
+def test_the_environment_names_the_targets(home: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     a, b = tmp_path / "a", tmp_path / "b"
     monkeypatch.setenv("STANDARDS_TARGETS", f"{a}{os.pathsep} {os.pathsep}{b}")
-    assert sync.get_target_dirs(tmp_path) == [("a", a), ("b", b)]
+    assert sync.target_dirs(tmp_path) == [("a", a), ("b", b)]
 
 
 def test_default_targets_are_existing_dirs_and_workspace(home: Path, source: Path) -> None:
     (home / ".dotfiles" / "defaults" / "Code").mkdir(parents=True)
-    assert sync.get_target_dirs(source) == [
+    assert sync.target_dirs(source) == [
         ("Workspace Root", home / "Code"),
         ("Chezmoi Dotfiles", home / ".dotfiles" / "defaults" / "Code"),
     ]
@@ -83,7 +87,7 @@ def test_default_targets_are_existing_dirs_and_workspace(home: Path, source: Pat
 def test_default_targets_skip_the_source_itself(home: Path) -> None:
     code = home / "Code"
     write_standards(code)
-    assert sync.get_target_dirs(code) == []
+    assert sync.target_dirs(code) == []
 
 
 @pytest.mark.parametrize("variable", ["MISE_DATA_DIR", "XDG_DATA_HOME", ""])
@@ -96,6 +100,6 @@ def test_no_dotfiles_copy_is_a_target_when_mise_installed_the_dotfiles(
     data = {"MISE_DATA_DIR": home / "m", "XDG_DATA_HOME": home / "x" / "mise", "": home / ".local/share/mise"}[variable]
     if variable:
         monkeypatch.setenv(variable, str(home / {"MISE_DATA_DIR": "m", "XDG_DATA_HOME": "x"}[variable]))
-    assert [label for label, _ in sync.get_target_dirs(source)] == ["Workspace Root", "Chezmoi Dotfiles"]
+    assert [label for label, _ in sync.target_dirs(source)] == ["Workspace Root", "Chezmoi Dotfiles"]
     (data / "installs" / "github-sebastienrousseau-dotfiles" / "0.2.581").mkdir(parents=True)
-    assert [label for label, _ in sync.get_target_dirs(source)] == ["Workspace Root"]
+    assert [label for label, _ in sync.target_dirs(source)] == ["Workspace Root"]

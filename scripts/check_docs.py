@@ -52,6 +52,9 @@ RULES = (
     ("## 17.", "17 lets nothing fail in silence", ("Nothing fails in silence",)),
     ("## 17.", "17 repairs the process with the fault", ("why did no check",)),
     ("## 17.", "17 holds a release with a known fault", ("The bar holds the date",)),
+    ("## 18.", "18 has the form of a function say what it does", ("The form says what it does",)),
+    ("## 18.", "18 makes a test name a statement", ("a statement that is true or false", "Unique in the repository")),
+    ("## 18.", "18 keeps the names that others gave or call", ("What somebody else has named", "marked as deprecated")),
 )
 COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 

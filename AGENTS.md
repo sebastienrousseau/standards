@@ -15,8 +15,8 @@ for every task:
    more specific, it wins), then its `README.md` and contribution guide.
 2. **Hygiene** (§0): clear what the health check finds.
 3. **Do the task** within the invariants (§1), adding no dependency (§11)
-   and holding the code to the four principles (§12) and the result to the
-   quality bar (§17), on the right branch (§3).
+   and holding the code to the four principles (§12), its names to §18 and
+   the result to the quality bar (§17), on the right branch (§3).
 4. **Verify** (§2): the repository's single gate, then report what ran, what
    it showed, and what could not be checked.
 5. **Hand over** (§4): commit with attribution, open the pull request, and
@@ -1177,3 +1177,73 @@ rule without evidence has not been met.
 Before a release, one person uses the product as a stranger would, from its
 README, for as long as a first day takes, on a fresh machine and on an
 upgraded one. What made them stop, guess or look twice is a fault.
+
+---
+
+## 18. Names: Functions and Tests
+
+A name is written once and read for years. This section follows what Apple
+publishes in the [API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)
+and for tests in [Swift Testing](https://developer.apple.com/documentation/testing/definingtests)
+and [XCTest](https://developer.apple.com/documentation/xctest/defining-test-cases-and-test-methods),
+and applies it to every language. Where Apple says nothing (18.2, rules 2,
+3 and 5), the rule is ours. The words come from here; the case and the
+idioms come from the language: `snake_case` in Python, Rust and shell,
+`camelCase` in Swift, JavaScript and QML, `MixedCaps` in Go.
+
+### 18.1 Functions
+
+1. **Clear where it is used.** Read the call, not the definition. Clear
+   beats short.
+2. **The form says what it does.**
+
+   | The function | Its name | Example |
+   | :--- | :--- | :--- |
+   | Returns something and changes nothing | Names the result | `distance_to`, `successor` |
+   | Answers yes or no | States something about its subject | `is_empty`, `fits`, `has_key` |
+   | Changes something | Gives an order | `sort`, `remove_file` |
+   | Returns a changed copy | Says it is done | `sorted`, `without_spaces` |
+   | Makes something new | Begins with `make`, or with the idiom of the language | `make_iterator`, Rust `new` and `from_` |
+
+3. **Every word that is needed, and no other.** Leave out the type, the
+   module and `get`: `name`, not `get_name_string`. Never name a function
+   only `handle`, `process` or `helper`.
+4. **Whole words.** An abbreviation is allowed when it is a term that a
+   search explains, such as `id`, `url`, `min` or `sin`. `cfg`, `btn` and
+   `calc` are not.
+5. **One meaning, one name.** Functions that mean the same share a name in
+   the whole repository, and functions that differ do not. A function name
+   may therefore occur more than once.
+
+### 18.2 Tests
+
+1. **A test name is a statement that is true or false**: who, does what,
+   and when. If the test fails, its name alone says what is broken:
+   `a_refused_call_never_passes`, not `test_call` or `call_works`.
+2. **Three words or more**, without the prefix. Not "should", "correctly"
+   or "properly": say what happens.
+3. **Unique in the repository**, so that a name in a log, a plan or a pull
+   request points to one test.
+4. **A prefix only where the runner needs it**: `test_` for Python and QML,
+   `Test` for Go, `test` for XCTest. Rust and Swift Testing need none. A
+   runner that takes text gets the statement as a sentence.
+5. **No issue numbers.** The issue stands in a comment in the test.
+
+### 18.3 What keeps its name
+
+- What somebody else has named: an overridden or required method, an
+  exported symbol, a D-Bus or command-line name, a file that belongs to an
+  upstream project.
+- What somebody else calls: a public function of a released library gets
+  the new name, and the old one stays, marked as deprecated, for at least
+  one release.
+- A rename is its own commit and changes nothing else (§12.3). The number
+  of tests is the same before and after, and the commit says it.
+
+### 18.4 The check
+
+`python3 scripts/check_names.py [--upstream DIR]... [ROOT]` checks what a
+program can: case, words to avoid, short words, statements that are too
+short, and test names that occur twice. Copy it into the repository and run
+it in its gate. It cannot judge grammar, or whether a name is true: that is
+part of every review.
