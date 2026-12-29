@@ -147,7 +147,7 @@ def check_sync(
         return 0
     _say(
         quiet,
-        f"Checking synchronization for {len(STANDARD_FILES)} standard files across {len(targets)} targets...\n",
+        f"Checking synchronization for {len(STANDARD_FILES)} standard files across {len(targets)} target{"s" * (len(targets) != 1)}...\n",
     )
     drift_count = sum(_check_target(src_dir, label, target_dir, quiet) for label, target_dir in targets)
     if agents_home is not None:

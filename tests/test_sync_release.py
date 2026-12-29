@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -67,6 +68,7 @@ def test_check_compares_with_the_newest_tag(source: Path, home: Path, tmp_path: 
     out = capsys.readouterr().out
     assert "[OK]      AGENTS.md" in out
     assert "at v0.0.1" in out
+    assert "across 1 target..." in out
     assert _run(monkeypatch, source, target, "--check", "--ref", "WORKTREE") == 1
     assert "[DRIFTED] AGENTS.md" in capsys.readouterr().out
 
@@ -95,6 +97,20 @@ def test_push_writes_the_released_text(source: Path, home: Path, tmp_path: Path,
     git_commit(source, "v2")  # published, not released
     assert _run(monkeypatch, source, target, "--push") == 0
     assert (target / "AGENTS.md").read_text() == "AGENTS.md v1\n"
+
+
+def test_a_release_the_checkout_never_merged_is_published(source: Path, home: Path, tmp_path: Path, monkeypatch) -> None:
+    """A nightly job fetches the tags and leaves the branch behind: the next release must still arrive."""
+    target = tmp_path / "t"
+    for version in ("v0.0.2", "v0.0.3"):
+        subprocess.run(["git", "-C", str(source), "checkout", "-q", "-b", version[1:]], check=True)
+        write_standards(source, body=version)
+        git_commit(source, version)
+        git_tag(source, version)
+        subprocess.run(["git", "-C", str(source), "checkout", "-q", "-"], check=True)
+        subprocess.run(["git", "-C", str(source), "branch", "-qD", version[1:]], check=True)
+        assert _run(monkeypatch, source, target, "--push") == 0
+        assert (target / "AGENTS.md").read_text() == f"AGENTS.md {version}\n"
 
 
 def test_a_file_missing_from_the_release_is_skipped(source: Path, home: Path, tmp_path: Path, monkeypatch) -> None:
