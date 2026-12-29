@@ -106,3 +106,14 @@ def test_session_and_agent_rules(repo: Path) -> None:
         "AGENTS.md: 10.1 names each session after its repository",
         "AGENTS.md: 10.2 keeps the agent parity table",
     ]
+
+
+def test_question_rules(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    agents.write_text(text.replace("The form is the only way", "A form is one way").replace("No answer is not", "x"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 10.3 has every question asked with a form",
+        "AGENTS.md: 10.3 takes no answer for no approval",
+    ]

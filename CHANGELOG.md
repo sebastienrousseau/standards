@@ -9,11 +9,19 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.28] - 2026-12-29
+
 ### Added
 
 - `AGENTS.md` section 10.1, rule 8: a session always acknowledges an
   instruction, request or handover from another agent session, as soon as
   it reads it and before it starts the work.
+- `AGENTS.md` section 10.3: an agent asks the human only with a form they
+  can answer by tapping, never in the text of a reply. One decision per
+  question, ready answers with the recommended one first, and room for
+  feedback. No answer is not a yes. `GEMINI.md` and the implementation
+  plan template point to it, and `check_docs.py` fails if 10.3 loses a
+  rule.
 
 ## [0.0.27] - 2026-12-26
 
@@ -700,6 +708,8 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28
+[0.0.27]: https://github.com/sebastienrousseau/standards/compare/v0.0.26...v0.0.27
 [0.0.26]: https://github.com/sebastienrousseau/standards/compare/v0.0.25...v0.0.26
 [0.0.25]: https://github.com/sebastienrousseau/standards/compare/v0.0.24...v0.0.25
 [0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
