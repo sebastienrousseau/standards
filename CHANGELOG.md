@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.29] - 2026-12-29
+
 ### Added
 
 - `AGENTS.md` section 17, "Quality: Attention to Every Detail": start from
@@ -727,6 +729,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.29]: https://github.com/sebastienrousseau/standards/compare/v0.0.28...v0.0.29
 [0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28
 [0.0.27]: https://github.com/sebastienrousseau/standards/compare/v0.0.26...v0.0.27
 [0.0.26]: https://github.com/sebastienrousseau/standards/compare/v0.0.25...v0.0.26
