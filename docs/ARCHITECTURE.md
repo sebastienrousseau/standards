@@ -42,7 +42,7 @@ using another source the user did not name. Otherwise
 
 ## Finding the targets
 
-`get_target_dirs` uses `$STANDARDS_TARGETS` when it is set (directories
+`target_dirs` uses `$STANDARDS_TARGETS` when it is set (directories
 separated by `:`). Otherwise the targets are `~/Code`,
 `~/.dotfiles/defaults/Code`, `~/Code/Public/Shell/dotfiles/defaults/Code`
 and `~/.local/share/chezmoi/defaults/Code`, keeping only those that exist

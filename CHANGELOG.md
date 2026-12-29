@@ -9,6 +9,23 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.31] - 2026-12-29
+
+### Added
+
+- `AGENTS.md` section 18, "Names: Functions and Tests", after what Apple
+  publishes for Swift and applied to every language: the form of a function
+  name says whether it returns, answers, changes or makes something, and a
+  test name is a statement that is true or false, unique in the repository.
+- `scripts/check_names.py` checks what a program can check of it, in
+  Python, Rust, Swift, Go, QML, JavaScript, TypeScript and shell. It needs
+  the standard library only, so any repository can copy it.
+
+### Changed
+
+- The tests of this repository have names in that form. `get_target_dirs`
+  is called `target_dirs`; the old name stays for now and is deprecated.
+
 ## [0.0.30] - 2026-12-29
 
 ### Fixed
@@ -738,6 +755,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.31]: https://github.com/sebastienrousseau/standards/compare/v0.0.30...v0.0.31
 [0.0.30]: https://github.com/sebastienrousseau/standards/compare/v0.0.29...v0.0.30
 [0.0.29]: https://github.com/sebastienrousseau/standards/compare/v0.0.28...v0.0.29
 [0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28

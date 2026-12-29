@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from .check import check_sync
-from .discovery import find_canonical_source, get_target_dirs
+from .discovery import find_canonical_source, target_dirs
 from .hooks import install_hooks
 from .release import WORKTREE, is_revision, released_files, resolve_ref
 from .transfer import pull_sync, push_sync
@@ -73,7 +73,7 @@ def _source_error(args: argparse.Namespace, src_dir: Path | None) -> str | None:
 
 def _run(args: argparse.Namespace, src_dir: Path | None, files: Path | None) -> int:
     """Run the command named on the command line, reading the standards from `files`."""
-    targets = get_target_dirs(src_dir) if src_dir else []
+    targets = target_dirs(src_dir) if src_dir else []
 
     if args.install_hooks:
         return install_hooks(src_dir)

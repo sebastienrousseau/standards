@@ -39,13 +39,13 @@ def _tag(root: Path, tag: str) -> None:
     subprocess.run([*GIT, "-C", str(root), "update-ref", f"refs/tags/{tag}", "HEAD"], check=True)
 
 
-def test_no_release_with_the_api(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_without_a_release_there_is_nothing_to_compare(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert check_api.baseline_tag() is None
     assert check_api.main() == 0
     assert "nothing to compare" in capsys.readouterr().out
 
 
-def test_unchanged_and_broken_api(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_only_a_changed_api_is_reported(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (repo / "scripts" / "sync.py").write_text("def keep(a):\n    return a\n\n\ndef gone():\n    return 1\n")
     _tag(repo, "v0.0.2")
     assert check_api.baseline_tag() == "v0.0.2"

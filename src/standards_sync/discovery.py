@@ -95,7 +95,7 @@ def _mise_has_the_dotfiles() -> bool:
     return (installs / "github-sebastienrousseau-dotfiles").is_dir()
 
 
-def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
+def target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
     """Return configured sync target directories with descriptive labels."""
     if "STANDARDS_TARGETS" in os.environ:
         return _env_targets(os.environ["STANDARDS_TARGETS"])
@@ -119,6 +119,12 @@ def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
         seen.add(p_resolved)
         targets.append((label, p))
     return targets
+
+
+# Deprecated: call target_dirs. The old name stays for those who still use it.
+def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
+    """Return what `target_dirs` returns."""
+    return target_dirs(src_dir)
 
 
 def counted_targets(targets: list[tuple[str, Path]]) -> str:

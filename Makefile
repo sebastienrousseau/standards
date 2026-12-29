@@ -30,6 +30,7 @@ lint: ## Lint and format checks, complexity, spelling, Markdown, REUSE, workflow
 	$(RUN) python scripts/check_docs.py
 	$(RUN) python scripts/check_plan.py docs/IMPLEMENTATION-PLAN.md
 	$(RUN) python scripts/check_lock.py
+	$(RUN) python scripts/check_names.py
 	$(RUN) codespell
 	$(RUN) reuse lint --quiet
 	$(NPX) $(MDLINT)

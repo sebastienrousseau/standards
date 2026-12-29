@@ -41,7 +41,7 @@ def test_the_repository_is_consistent() -> None:
     assert check_docs.main([]) == 0
 
 
-def test_readme_heading_order_and_tokens(repo: Path) -> None:
+def test_the_readme_keeps_the_heading_order_and_no_token(repo: Path) -> None:
     readme = repo / "README.md"
     readme.write_text(readme.read_text().replace("## Install", "## Installing") + "\n{{LOGO_URL}}\n")
     errors = check_docs.readme_errors()
@@ -49,27 +49,27 @@ def test_readme_heading_order_and_tokens(repo: Path) -> None:
     assert errors[1] == "README.md: unresolved template token {{LOGO_URL}}"
 
 
-def test_pr_template_copy(repo: Path) -> None:
+def test_the_pr_template_is_an_exact_copy(repo: Path) -> None:
     (repo / ".github" / "pull_request_template.md").write_text("stale\n")
     assert check_docs.template_errors() == [
         ".github/pull_request_template.md differs from PR-TEMPLATE.md; run make templates"
     ]
 
 
-def test_version_carriers(repo: Path) -> None:
+def test_the_version_carriers_must_agree(repo: Path) -> None:
     citation = repo / "CITATION.cff"
     citation.write_text(citation.read_text().replace("version: ", "version: 9"))
     assert "version carriers disagree" in check_docs.version_errors()[0]
 
 
-def test_gh_title_field(repo: Path) -> None:
+def test_a_gh_title_field_is_reported(repo: Path) -> None:
     (repo / "docs" / "x.md").write_text(
         "ok `gh release view v1 --json name,body`\nbad `gh release view v1 --json title,body`\n"
     )
     assert check_docs.gh_field_errors() == ["docs/x.md:2: gh has no `title` field; use `name`"]
 
 
-def test_site_author_link(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_every_page_needs_the_author_link(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert check_docs.site_errors(tmp_path) == [f"{tmp_path}: no pages built"]
     (tmp_path / "a.html").write_text(check_docs.AUTHOR_LINK)
     (tmp_path / "b.html").write_text("no link")
@@ -77,7 +77,7 @@ def test_site_author_link(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
     assert capsys.readouterr().out == "b.html: no author link\n"
 
 
-def test_standard_count(repo: Path) -> None:
+def test_a_wrong_count_of_standards_is_reported(repo: Path) -> None:
     assert check_docs.count_errors() == []
     security = repo / "SECURITY.md"
     security.write_text(security.read_text() + "\nIt copies the six standard files.\n")
@@ -87,7 +87,7 @@ def test_standard_count(repo: Path) -> None:
     assert "'six standard files'; there are nine standard files" in errors[0]
 
 
-def test_agent_rules(repo: Path) -> None:
+def test_a_lost_rule_is_reported_by_name(repo: Path) -> None:
     assert check_docs.rule_errors() == []
     agents = repo / "AGENTS.md"
     agents.write_text(agents.read_text().replace("commented out", "removed").replace("the human's reason", "a reason"))
@@ -97,7 +97,7 @@ def test_agent_rules(repo: Path) -> None:
     assert '10.9 says what a recorded lesson carries; missing ["the human\'s reason"]' in errors[1]
 
 
-def test_session_and_agent_rules(repo: Path) -> None:
+def test_lost_session_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()
     agents.write_text(text.replace("tmux new-session -A -s", "tmux new").replace("| Agent | Reads |", "| Tool |"))
@@ -108,7 +108,7 @@ def test_session_and_agent_rules(repo: Path) -> None:
     ]
 
 
-def test_question_rules(repo: Path) -> None:
+def test_lost_question_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()
     agents.write_text(text.replace("The form is the only way", "A form is one way").replace("No answer is not", "x"))
@@ -119,7 +119,7 @@ def test_question_rules(repo: Path) -> None:
     ]
 
 
-def test_quality_rules(repo: Path) -> None:
+def test_lost_quality_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()
     agents.write_text(text.replace("| Upgraded |", "| Old |").replace("The bar holds the date", "The date holds"))

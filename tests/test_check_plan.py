@@ -142,7 +142,7 @@ def test_scores_and_averages_are_checked() -> None:
     assert check_plan.check(unscored, TODAY) == ["no category is scored"]
 
 
-def test_a_plan_without_its_field_table() -> None:
+def test_a_plan_needs_its_field_table() -> None:
     text = plan_text().replace("| Field | Value |", "| Key | Value |")
     assert check_plan.check(text, TODAY)[:2] == [
         "the Baseline field does not name `owner/repo`",
@@ -189,7 +189,7 @@ def test_criticality_is_read_from_compliance_yml(tmp_path: Path) -> None:
     assert check_plan.criticality(path) == "standard"
 
 
-def test_the_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_the_command_line_fails_a_missing_or_wrong_plan(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     plan = tmp_path / "plan.md"
     assert check_plan.main([str(plan)]) == 1
     plan.write_text(plan_text(), encoding="utf-8")
