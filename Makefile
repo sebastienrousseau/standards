@@ -72,8 +72,13 @@ REMAP := --remap 'https://raw.githubusercontent.com/sebastienrousseau/standards/
          --remap 'https://github.com/sebastienrousseau/standards/blob/main/(.*) file://$(CURDIR)/$$1' \
          --remap 'https://sebastienrousseau.com/standards/(.*) file://$(CURDIR)/$(BUILD)/site/$$1'
 
+# lychee does not ask again when a site answers 502, as the AUR did for a moment
+# on 2026-12-29. A link that is broken a minute later as well still fails.
+LYCHEE = lychee $(REMAP) '*.md' 'docs/**/*.md' '$(BUILD)/site/**/*.html'
+LINK_WAIT = 60
+
 linkcheck: docs ## Check every link in the docs and the built manual (network; config in lychee.toml)
-	lychee $(REMAP) '*.md' 'docs/**/*.md' '$(BUILD)/site/**/*.html'
+	$(LYCHEE) || { echo "linkcheck: asking again in $(LINK_WAIT) s"; sleep $(LINK_WAIT); $(LYCHEE); }
 
 api: ## Fail on a breaking change to standards_sync's public API since the last release
 	$(RUN) python scripts/check_api.py
