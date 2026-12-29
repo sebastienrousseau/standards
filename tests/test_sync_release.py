@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from conftest import git_commit, git_tag, write_standards
+from conftest import GIT, git_commit, git_tag, write_standards
 
 import standards_sync as sync
 
@@ -99,16 +99,18 @@ def test_push_writes_the_released_text(source: Path, home: Path, tmp_path: Path,
     assert (target / "AGENTS.md").read_text() == "AGENTS.md v1\n"
 
 
-def test_a_release_the_checkout_never_merged_is_published(source: Path, home: Path, tmp_path: Path, monkeypatch) -> None:
+def test_a_release_the_checkout_never_merged_is_published(
+    source: Path, home: Path, tmp_path: Path, monkeypatch
+) -> None:
     """A nightly job fetches the tags and leaves the branch behind: the next release must still arrive."""
     target = tmp_path / "t"
     for version in ("v0.0.2", "v0.0.3"):
-        subprocess.run(["git", "-C", str(source), "checkout", "-q", "-b", version[1:]], check=True)
+        subprocess.run([*GIT, "-C", str(source), "checkout", "-q", "-b", version[1:]], check=True)
         write_standards(source, body=version)
         git_commit(source, version)
         git_tag(source, version)
-        subprocess.run(["git", "-C", str(source), "checkout", "-q", "-"], check=True)
-        subprocess.run(["git", "-C", str(source), "branch", "-qD", version[1:]], check=True)
+        subprocess.run([*GIT, "-C", str(source), "checkout", "-q", "-"], check=True)
+        subprocess.run([*GIT, "-C", str(source), "branch", "-qD", version[1:]], check=True)
         assert _run(monkeypatch, source, target, "--push") == 0
         assert (target / "AGENTS.md").read_text() == f"AGENTS.md {version}\n"
 

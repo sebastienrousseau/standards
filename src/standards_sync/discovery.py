@@ -119,3 +119,8 @@ def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
         seen.add(p_resolved)
         targets.append((label, p))
     return targets
+
+
+def counted_targets(targets: list[tuple[str, Path]]) -> str:
+    """How many targets there are, in words: "1 target", "2 targets"."""
+    return "1 target" if len(targets) == 1 else f"{len(targets)} targets"

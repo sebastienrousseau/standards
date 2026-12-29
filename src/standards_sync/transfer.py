@@ -11,7 +11,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .discovery import STANDARD_FILES, get_target_dirs
+from .discovery import STANDARD_FILES, counted_targets, get_target_dirs
 
 
 def published_blobs(src_dir: Path, fname: str) -> set[str]:
@@ -153,7 +153,7 @@ def push_sync(
     if src_dir is None:
         print("Cannot push: no standards source directory located.")
         return 1
-    print(f"Synchronizing {len(STANDARD_FILES)} standard files to {len(targets)} target{"s" * (len(targets) != 1)}...\n")
+    print(f"Synchronizing {len(STANDARD_FILES)} standard files to {counted_targets(targets)}...\n")
     outcomes = [o for label, target_dir in targets for o in _push_target(src_dir, label, target_dir, force, files)]
     kept, errors = outcomes.count("kept"), outcomes.count("error")
     if kept:
