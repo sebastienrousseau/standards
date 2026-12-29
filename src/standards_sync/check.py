@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 from .agents import agent_file_states
-from .discovery import STANDARD_FILES
+from .discovery import STANDARD_FILES, counted_targets
 
 
 def compute_hash(path: Path) -> str:
@@ -147,7 +147,7 @@ def check_sync(
         return 0
     _say(
         quiet,
-        f"Checking synchronization for {len(STANDARD_FILES)} standard files across {len(targets)} targets...\n",
+        f"Checking synchronization for {len(STANDARD_FILES)} standard files across {counted_targets(targets)}...\n",
     )
     drift_count = sum(_check_target(src_dir, label, target_dir, quiet) for label, target_dir in targets)
     if agents_home is not None:

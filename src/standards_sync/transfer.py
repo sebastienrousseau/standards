@@ -11,17 +11,21 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .discovery import STANDARD_FILES, get_target_dirs
+from .discovery import STANDARD_FILES, counted_targets, get_target_dirs
 
 
 def published_blobs(src_dir: Path, fname: str) -> set[str]:
-    """Every version of `fname` this repository has committed, as git blob ids."""
+    """Every version of `fname` this repository has committed, as git blob ids.
+
+    In the branch checked out and in every tag: a machine that only fetches
+    the tags has releases that its branch does not hold.
+    """
     git = shutil.which("git")
     if git is None:
         return set()
     # The argv is fixed apart from paths this script chose; no shell is involved.
     log = subprocess.run(  # noqa: S603
-        [git, "-C", str(src_dir), "log", "--raw", "--no-abbrev", "--format=", "--", fname],
+        [git, "-C", str(src_dir), "log", "--raw", "--no-abbrev", "--format=", "HEAD", "--tags", "--", fname],
         capture_output=True,
         text=True,
         check=False,
@@ -149,7 +153,7 @@ def push_sync(
     if src_dir is None:
         print("Cannot push: no standards source directory located.")
         return 1
-    print(f"Synchronizing {len(STANDARD_FILES)} standard files to {len(targets)} targets...\n")
+    print(f"Synchronizing {len(STANDARD_FILES)} standard files to {counted_targets(targets)}...\n")
     outcomes = [o for label, target_dir in targets for o in _push_target(src_dir, label, target_dir, force, files)]
     kept, errors = outcomes.count("kept"), outcomes.count("error")
     if kept:
