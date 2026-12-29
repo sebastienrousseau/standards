@@ -9,6 +9,15 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.30] - 2026-12-29
+
+### Fixed
+
+- `standards-sync --push` updates a file that holds an earlier release, also
+  when the checkout has only fetched the tags. It called such a file "edited
+  here" and kept it, so a machine that updates at night stayed on the
+  release it had.
+
 ## [0.0.29] - 2026-12-29
 
 ### Added
@@ -729,6 +738,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.30]: https://github.com/sebastienrousseau/standards/compare/v0.0.29...v0.0.30
 [0.0.29]: https://github.com/sebastienrousseau/standards/compare/v0.0.28...v0.0.29
 [0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28
 [0.0.27]: https://github.com/sebastienrousseau/standards/compare/v0.0.26...v0.0.27
