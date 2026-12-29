@@ -43,6 +43,9 @@ RULES = (
     ("## 10.", "10.2 has hooks enforce the policy", ("dot cli hook install",)),
     ("## 10.", "10.2 holds every agent to one gate", ("Assisted-by: <agent>:<model>",)),
     ("## 10.", "10.2 keeps the agent parity table", ("| Agent | Reads |",)),
+    ("## 10.", "10.3 has every question asked with a form", ("The form is the only way to ask", "AskUserQuestion")),
+    ("## 10.", "10.3 puts the recommended answer first", ('"(Recommended)"',)),
+    ("## 10.", "10.3 takes no answer for no approval", ("No answer is not a yes",)),
 )
 COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 

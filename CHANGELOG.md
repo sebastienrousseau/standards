@@ -14,6 +14,12 @@ All notable changes to Standards are recorded here, in the form of
 - `AGENTS.md` section 10.1, rule 8: a session always acknowledges an
   instruction, request or handover from another agent session, as soon as
   it reads it and before it starts the work.
+- `AGENTS.md` section 10.3: an agent asks the human only with a form they
+  can answer by tapping, never in the text of a reply. One decision per
+  question, ready answers with the recommended one first, and room for
+  feedback. No answer is not a yes. `GEMINI.md` and the implementation
+  plan template point to it, and `check_docs.py` fails if 10.3 loses a
+  rule.
 
 ## [0.0.27] - 2026-12-26
 
