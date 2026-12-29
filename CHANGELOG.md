@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.31] - 2026-12-29
+
 ### Added
 
 - `AGENTS.md` section 18, "Names: Functions and Tests", after what Apple
@@ -753,6 +755,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.31]: https://github.com/sebastienrousseau/standards/compare/v0.0.30...v0.0.31
 [0.0.30]: https://github.com/sebastienrousseau/standards/compare/v0.0.29...v0.0.30
 [0.0.29]: https://github.com/sebastienrousseau/standards/compare/v0.0.28...v0.0.29
 [0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28
