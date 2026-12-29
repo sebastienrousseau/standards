@@ -47,7 +47,9 @@ separated by `:`). Otherwise the targets are `~/Code`,
 `~/.dotfiles/defaults/Code`, `~/Code/Public/Shell/dotfiles/defaults/Code`
 and `~/.local/share/chezmoi/defaults/Code`, keeping only those that exist
 (`~/Code` is kept whenever the home directory exists, so a push can create
-it). The source itself, and a second path to a directory already listed,
+it). Where mise installed the dotfiles, only `~/Code` is a target: the
+machine applies that release, and a clone beside it is not in use. The
+source itself, and a second path to a directory already listed,
 are dropped by comparing resolved paths.
 
 ## The released text
@@ -113,7 +115,8 @@ in-place write would be.
 ## Git hooks
 
 `--install-hooks` writes `post-commit` and `post-merge` hooks into the
-source checkout that run `standards-sync --push`. Since the push reads
+source checkout that run `standards-sync --push` for `~/Code` alone, so
+that a pull here leaves no changed files in a clone of the dotfiles. Since the push reads
 the newest release, a commit or a merge reaches the copies with the first
 push after it is tagged, not before.
 

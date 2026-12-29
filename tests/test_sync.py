@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -279,8 +280,29 @@ def test_install_hooks(source: Path) -> None:
     assert sync.install_hooks(source) == 0
     for name in ("post-commit", "post-merge"):
         hook = source / ".git" / "hooks" / name
-        assert hook.read_text().endswith("standards-sync --push\n")
+        assert hook.read_text().endswith('STANDARDS_TARGETS="$HOME/Code" standards-sync --push\n')
         assert os.access(hook, os.X_OK)
+
+
+def test_an_installed_hook_writes_to_code_alone(source: Path, home: Path, tmp_path: Path) -> None:
+    """A pull here must not leave changed files in a clone of another repository."""
+    assert sync.install_hooks(source) == 0
+    command = tmp_path / "bin" / "standards-sync"
+    command.parent.mkdir()
+    command.write_text('#!/bin/sh\necho "$* to $STANDARDS_TARGETS" >"$HOME/ran"\n')
+    command.chmod(0o755)
+    hook = source / ".git" / "hooks" / "post-merge"
+    subprocess.run([str(hook)], check=True, env={"HOME": str(home), "PATH": f"{command.parent}:/usr/bin:/bin"})
+    assert (home / "ran").read_text() == f"--push to {home}/Code\n"
+
+
+def test_install_hooks_replaces_the_hook_of_an_older_version(source: Path) -> None:
+    old = "#!/bin/sh\n# Auto-sync standards to workspace root and dotfiles\nstandards-sync --push\n"
+    hook = source / ".git" / "hooks" / "post-merge"
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    hook.write_text(old)
+    assert sync.install_hooks(source) == 0
+    assert "STANDARDS_TARGETS" in hook.read_text()
 
 
 def test_install_hooks_keeps_a_hook_it_did_not_write(source: Path, capsys) -> None:

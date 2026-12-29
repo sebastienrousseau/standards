@@ -46,6 +46,12 @@ RULES = (
     ("## 10.", "10.3 has every question asked with a form", ("The form is the only way to ask", "AskUserQuestion")),
     ("## 10.", "10.3 puts the recommended answer first", ('"(Recommended)"',)),
     ("## 10.", "10.3 takes no answer for no approval", ("No answer is not a yes",)),
+    ("## 17.", "17 starts from the person", ("Start from the person, then work back",)),
+    ("## 17.", "17 names every state to test", ("Upgraded", "Interrupted", "Offline", "Unattended", "Refused")),
+    ("## 17.", "17 has a person look at the result", ("Look at it", "light and dark")),
+    ("## 17.", "17 lets nothing fail in silence", ("Nothing fails in silence",)),
+    ("## 17.", "17 repairs the process with the fault", ("why did no check",)),
+    ("## 17.", "17 holds a release with a known fault", ("The bar holds the date",)),
 )
 COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 
