@@ -1233,7 +1233,10 @@ idioms come from the language: `snake_case` in Python, Rust and shell,
 
 - What somebody else has named: an overridden or required method, an
   exported symbol, a D-Bus or command-line name, a file that belongs to an
-  upstream project.
+  upstream project. Where the check cannot see it, a comment directly above
+  says who: `Name asked for by GTK`.
+- What a program has written: change the name in the source it is
+  generated from.
 - What somebody else calls: a public function of a released library gets
   the new name, and the old one stays, marked as deprecated, for at least
   one release.
