@@ -9,6 +9,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` section 17, "Quality: Attention to Every Detail": start from
+  the person, test every state they can be in (fresh, upgraded, again,
+  interrupted, offline, unattended, refused), look at the result, let
+  nothing fail in silence, and repair the process with each fault. A
+  release with a known fault waits. The Definition of Done, `GEMINI.md`,
+  the implementation plan template and the pull request template point to
+  it or ask for its evidence, and `check_docs.py` fails if it loses a rule.
+
 ## [0.0.28] - 2026-12-29
 
 ### Added

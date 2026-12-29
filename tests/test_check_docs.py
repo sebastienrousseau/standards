@@ -117,3 +117,14 @@ def test_question_rules(repo: Path) -> None:
         "AGENTS.md: 10.3 has every question asked with a form",
         "AGENTS.md: 10.3 takes no answer for no approval",
     ]
+
+
+def test_quality_rules(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    agents.write_text(text.replace("| Upgraded |", "| Old |").replace("The bar holds the date", "The date holds"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 17 names every state to test",
+        "AGENTS.md: 17 holds a release with a known fault",
+    ]

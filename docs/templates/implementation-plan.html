@@ -251,11 +251,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <h3>Item Detail</h3>
 <!-- One .wp block per item that is not Done or Cut. -->
 <div class="wp"><h4>P{{n}}.{{n}}. {{Title}}</h4><ul>
+<li><strong>For the person:</strong> {{what they do and see once this is done}}</li>
 <li><strong>Problem:</strong> {{finding IDs and file:line}}</li>
 <li><strong>Change:</strong> {{what will be built}}</li>
 <li><strong>Files:</strong> <code>{{path}}</code></li>
 <li><strong>Interface:</strong> {{API, flags, config keys}}</li>
 <li><strong>Test first:</strong> {{test that fails on today's code}}</li>
+<li><strong>States tested:</strong> {{fresh, upgraded, again, interrupted, offline, unattended, refused}}</li>
 <li><strong>Done when:</strong> {{check}}</li>
 <li><strong>Gate:</strong> {{CI job}}</li>
 <li><strong>Breaking:</strong> {{none or what}}</li>

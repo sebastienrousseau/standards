@@ -15,8 +15,8 @@ for every task:
    more specific, it wins), then its `README.md` and contribution guide.
 2. **Hygiene** (§0): clear what the health check finds.
 3. **Do the task** within the invariants (§1), adding no dependency (§11)
-   and holding the code to the four principles (§12), on the right branch
-   (§3).
+   and holding the code to the four principles (§12) and the result to the
+   quality bar (§17), on the right branch (§3).
 4. **Verify** (§2): the repository's single gate, then report what ran, what
    it showed, and what could not be checked.
 5. **Hand over** (§4): commit with attribution, open the pull request, and
@@ -224,6 +224,9 @@ starting the requested work.
 - **Hold it to the four principles** (§12) before calling it done: the
   data model stated, nothing speculative, every changed line with a
   reason, every claim with its proof.
+- **Hold it to the quality bar** (§17): every state the user can be in is
+  tested or named as not tested, everything a person sees was looked at,
+  and each fault fixed also has the check that would have caught it.
 - **Observe and Report**:
   - State explicitly what command was run and what the result was. Never assume a test passed without running it.
   - State what could not be done: a test that could not run, a platform not
@@ -1101,3 +1104,76 @@ differ, the standard wins.
 5. **Verified in both modes.** Visually verify rendered diagrams in
    headless Chromium in both light and dark modes before declaring the
    change complete.
+
+---
+
+## 17. Quality: Attention to Every Detail
+
+People judge a product by using it, not by what is said about it. This
+section sets the bar for everything a repository ships, and holds for each
+change, whoever or whatever writes it. Every rule names its evidence: a
+rule without evidence has not been met.
+
+1. **Start from the person, then work back.** Before the first line of
+   code, write down what the person does, what they see and what they no
+   longer have to think about, on each supported platform. It takes three
+   sentences, in the words of the release note. If those sentences are not
+   worth reading, the change is not worth building. *Evidence: they open
+   the plan item or the pull request.*
+2. **Finish fewer things.** A smaller product in which everything works
+   beats a larger one with rough edges. Say no to an addition that cannot
+   be finished to this standard, and remove what nobody can use. *Evidence:
+   nothing ships as "partial" without saying so where the user meets it.*
+3. **Write the acceptance criteria first.** They cover every state the
+   person can be in, not only the clean one:
+
+   | State | Question |
+   | :--- | :--- |
+   | Fresh | Does it work on a machine that never had it? |
+   | Upgraded | Does it work over each supported older version, with that version's files, settings and caches still there? |
+   | Again | Is a second run safe, and quiet? |
+   | Interrupted | After Ctrl-C, a crash or a full disk, does the next run recover? |
+   | Offline | Without a network, or with a slow one, does it say so and stop? |
+   | Unattended | At night, with a bare environment, a locked screen and nobody to answer, does it still work? |
+   | Refused | Without a permission, a password or a tool, does it say which one and what to do? |
+
+   *Evidence: a test for each state that applies, on each supported
+   platform. A state that is not tested is listed as not tested.*
+4. **Look at it.** A change to anything a person sees is run and looked
+   at before review, not inferred from the code: in every supported
+   terminal, shell or browser, narrow and wide, light and dark, without
+   colour, and with the keyboard alone. Columns line up, words are spelled
+   right, and an error says what happened and what to do next. *Evidence:
+   the captured output or a picture, in the pull request.*
+5. **Finish the parts nobody sees.** Error paths, logs, tests, scripts, CI
+   configuration, comments and commit messages are held to the same bar as
+   the first screen. *Evidence: review covers them, and no check leaves
+   them out.*
+6. **Nothing fails in silence.** Work that runs without a person watching
+   writes a log, reports its failure to that person, and is seen by the
+   product's own health command. *Evidence: a test in which the job fails
+   and the report arrives.*
+7. **Every fault is two faults**: the fault, and the process that let it
+   through. Fix the cause and never only the symptom, look for the same
+   mistake everywhere else, and add the check that would have caught this
+   kind of fault. *Evidence: the pull request answers "why did no check
+   catch this?" and names the new check.*
+8. **Build quality in.** Whoever makes a change tests, documents and
+   measures it in that same change. A final review confirms quality; it
+   does not add it. When a step of the process keeps producing faults,
+   change the step: measure it, then remove, combine or strengthen it. "We
+   have always done it that way" is not a reason.
+9. **One name for each thing.** Every plan item, release and open fault has
+   one directly responsible person. Any contributor, human or agent, may
+   stop a release by showing a fault that can be reproduced.
+10. **The bar holds the date.** A release with a known fault waits until it
+    is fixed. "Good enough" is not a state. Where the human decides to ship
+    all the same, the release notes name the fault.
+11. **Claim only what is shown.** "100%" always says of what, and how it was
+    counted. A number, a proof or a benchmark stands beside what it does
+    not cover. A score goes up when its evidence is public, not when the
+    work feels done. Words such as "world-class" are never a substitute.
+
+Before a release, one person uses the product as a stranger would, from its
+README, for as long as a first day takes, on a fresh machine and on an
+upgraded one. What made them stop, guess or look twice is a fault.
