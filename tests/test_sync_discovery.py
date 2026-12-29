@@ -84,3 +84,18 @@ def test_default_targets_skip_the_source_itself(home: Path) -> None:
     code = home / "Code"
     write_standards(code)
     assert sync.get_target_dirs(code) == []
+
+
+@pytest.mark.parametrize("variable", ["MISE_DATA_DIR", "XDG_DATA_HOME", ""])
+def test_no_dotfiles_copy_is_a_target_when_mise_installed_the_dotfiles(
+    source: Path, home: Path, monkeypatch: pytest.MonkeyPatch, variable: str
+) -> None:
+    """Such a machine applies the installed release: a clone beside it is not in use."""
+    (home / "Code").mkdir()
+    (home / ".dotfiles" / "defaults" / "Code").mkdir(parents=True)
+    data = {"MISE_DATA_DIR": home / "m", "XDG_DATA_HOME": home / "x" / "mise", "": home / ".local/share/mise"}[variable]
+    if variable:
+        monkeypatch.setenv(variable, str(home / {"MISE_DATA_DIR": "m", "XDG_DATA_HOME": "x"}[variable]))
+    assert [label for label, _ in sync.get_target_dirs(source)] == ["Workspace Root", "Chezmoi Dotfiles"]
+    (data / "installs" / "github-sebastienrousseau-dotfiles" / "0.2.581").mkdir(parents=True)
+    assert [label for label, _ in sync.get_target_dirs(source)] == ["Workspace Root"]

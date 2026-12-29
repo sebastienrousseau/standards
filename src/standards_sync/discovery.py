@@ -87,6 +87,14 @@ def _is_target(path: Path) -> bool:
         return False
 
 
+def _mise_has_the_dotfiles() -> bool:
+    """Whether mise installed the dotfiles, so that no clone of them is in use."""
+    data = os.environ.get("MISE_DATA_DIR")
+    share = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
+    installs = (Path(data) if data else share / "mise") / "installs"
+    return (installs / "github-sebastienrousseau-dotfiles").is_dir()
+
+
 def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
     """Return configured sync target directories with descriptive labels."""
     if "STANDARDS_TARGETS" in os.environ:
@@ -94,12 +102,13 @@ def get_target_dirs(src_dir: Path) -> list[tuple[str, Path]]:
 
     home = Path.home()
     code_dir = home / "Code"
-    all_targets: list[tuple[str, Path]] = [
-        ("Workspace Root", code_dir),
-        ("Chezmoi Dotfiles", home / ".dotfiles" / "defaults" / "Code"),
-        ("Dotfiles Workspace", code_dir / "Public" / "Shell" / "dotfiles" / "defaults" / "Code"),
-        ("Chezmoi Local Share", home / ".local" / "share" / "chezmoi" / "defaults" / "Code"),
-    ]
+    all_targets: list[tuple[str, Path]] = [("Workspace Root", code_dir)]
+    if not _mise_has_the_dotfiles():
+        all_targets += [
+            ("Chezmoi Dotfiles", home / ".dotfiles" / "defaults" / "Code"),
+            ("Dotfiles Workspace", code_dir / "Public" / "Shell" / "dotfiles" / "defaults" / "Code"),
+            ("Chezmoi Local Share", home / ".local" / "share" / "chezmoi" / "defaults" / "Code"),
+        ]
 
     targets: list[tuple[str, Path]] = []
     seen: set[Path] = {_resolved(src_dir)}

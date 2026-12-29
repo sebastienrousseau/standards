@@ -19,6 +19,15 @@ All notable changes to Standards are recorded here, in the form of
   the implementation plan template and the pull request template point to
   it or ask for its evidence, and `check_docs.py` fails if it loses a rule.
 
+### Fixed
+
+- Where mise installed the dotfiles, a clone of them is no longer a target:
+  `--check` reported drift in a folder that nothing uses, in every new
+  shell, and `--push` changed files in it.
+- The git hooks of `--install-hooks` write to `~/Code` alone. A pull of the
+  standards left changed files in the dotfiles clones, which stopped their
+  next sync. Run `standards-sync --install-hooks` once to replace old hooks.
+
 ## [0.0.28] - 2026-12-29
 
 ### Added

@@ -40,6 +40,9 @@ def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("HOME", str(fake_home))
     monkeypatch.delenv("STANDARDS_REPO", raising=False)
     monkeypatch.delenv("STANDARDS_TARGETS", raising=False)
+    # Or the mise of the machine that runs the tests is found.
+    monkeypatch.delenv("MISE_DATA_DIR", raising=False)
+    monkeypatch.delenv("XDG_DATA_HOME", raising=False)
     return fake_home
 
 

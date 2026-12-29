@@ -218,7 +218,8 @@ on an Apple silicon Mac the fastest of ten runs after the warm-up was 54 to
 | `STANDARDS_TARGETS` | Target directories, separated by `:`, replacing the defaults |
 
 Without them, the source is found from the script's location or under
-`~/Code`, and the targets are `~/Code` and the dotfiles copies that exist.
+`~/Code`, and the targets are `~/Code` and the dotfiles copies that exist
+(`~/Code` alone where mise installed the dotfiles).
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) lists the exact order.
 
 ---
