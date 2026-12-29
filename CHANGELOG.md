@@ -9,6 +9,8 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.28] - 2026-12-29
+
 ### Added
 
 - `AGENTS.md` section 10.1, rule 8: a session always acknowledges an
@@ -706,6 +708,8 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.28]: https://github.com/sebastienrousseau/standards/compare/v0.0.27...v0.0.28
+[0.0.27]: https://github.com/sebastienrousseau/standards/compare/v0.0.26...v0.0.27
 [0.0.26]: https://github.com/sebastienrousseau/standards/compare/v0.0.25...v0.0.26
 [0.0.25]: https://github.com/sebastienrousseau/standards/compare/v0.0.24...v0.0.25
 [0.0.24]: https://github.com/sebastienrousseau/standards/compare/v0.0.23...v0.0.24
