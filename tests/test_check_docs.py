@@ -109,6 +109,18 @@ def test_a_lost_minimum_rust_version_is_reported(repo: Path) -> None:
     ]
 
 
+def test_a_lost_line_of_the_crate_roots_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    text = text.replace("#![forbid(unsafe_code)]", "#![deny(unsafe_code)]")
+    agents.write_text(text.replace("#![warn(missing_docs)]", "#![allow(missing_docs)]"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 6.3 forbids unsafe Rust code in every crate root",
+        "AGENTS.md: 6.3 asks for documentation in every crate root",
+    ]
+
+
 def test_lost_session_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()

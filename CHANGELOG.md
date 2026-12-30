@@ -9,6 +9,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.36] - 2026-12-30
+
+### Added
+
+- `AGENTS.md` section 6.3, "Every crate root forbids unsafe code and asks for
+  documentation": `#![forbid(unsafe_code)]` and `#![warn(missing_docs)]` stand
+  in every Rust crate root, those of tests, benches, examples and fuzz targets
+  included. `REPO-STANDARD.md` points to it, and `check_docs.py` fails if the
+  section loses either line.
+
 ## [0.0.35] - 2026-12-30
 
 ### Added
