@@ -15,11 +15,16 @@ All notable changes to Standards are recorded here, in the form of
 
 - `AGENTS.md` section 10.4, "No more work at once than the machine can
   bear": an agent looks at the open sessions, free memory and load before a
-  local model, a full test run, a build or a subagent. On a machine with
-  8 GB or less it runs one heavy job at a time, and no subagents unless the
-  human asks. It pauses its own job when the machine is short, and never
+  local model, a full test run, a build or a subagent. How many run at once
+  follows from the processor, the memory and the graphics chip of the
+  computer, and from what is free on it now. An agent pauses its own job when the machine is short, and never
   stops the work of another session. `GEMINI.md` points to it, and
   `check_docs.py` fails if the section loses a rule.
+
+### Changed
+
+- `docs/PLANS.md` counts `xmlschema` under the oxml plan, which already
+  lists it as a member.
 
 ## [0.0.32] - 2026-12-30
 

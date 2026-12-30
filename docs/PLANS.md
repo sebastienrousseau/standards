@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered). Updated on 2026-12-24: `beonux` moved to the [`beonux`](https://github.com/beonux) organisation, where `beonux-src` leads its plan; the counts are unchanged.
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered). Updated on 2026-12-24: `beonux` moved to the [`beonux`](https://github.com/beonux) organisation, where `beonux-src` leads its plan; the counts are unchanged. Updated on 2026-12-30: `xmlschema` joined the oxml plan (272 listed, 38 plans, 200 covered).
 
 ## Plans
 
@@ -40,7 +40,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | nalufx - Plan | [`nalufx`](https://github.com/sebastienrousseau/nalufx) | 0: none | [artifact](https://claude.ai/artifact/2mNMFPyu9aKWzVs7D9dphN) |
 | noyalib - Plan | [`noyalib`](https://github.com/sebastienrousseau/noyalib) | 6: `noya-cli`, `noyalib-lsp`, `noyalib-mcp`, `noyalib-serde-yaml`, `noyalib-wasm`, `noyalib.github.io` | [artifact](https://claude.ai/artifact/MkL8yKPgdZo3P1LxfZSeFP) |
 | nucleusflow - Plan | [`nucleusflow`](https://github.com/sebastienrousseau/nucleusflow) | 1: `nucleusflow.github.io` | [artifact](https://claude.ai/artifact/1USaLeJE8ehxgTQYfjZuBH) |
-| oxml - Plan | [`oxml`](https://github.com/sebastienrousseau/oxml) | 6: `oxml-cli`, `oxml-json`, `oxml-lsp`, `oxml-mcp`, `oxml-wasm`, `oxmllib.github.io` | [artifact](https://claude.ai/artifact/L52qsxSRpgJjSHykbCRhmY) |
+| oxml - Plan | [`oxml`](https://github.com/sebastienrousseau/oxml) | 7: `oxml-cli`, `oxml-json`, `oxml-lsp`, `oxml-mcp`, `oxml-wasm`, `oxmllib.github.io`, `xmlschema` | [artifact](https://claude.ai/artifact/L52qsxSRpgJjSHykbCRhmY) |
 | pacs008 - Plan | [`pacs008`](https://github.com/sebastienrousseau/pacs008) | 3: `pacs008-loader-mt103`, `pacs008-mcp`, `pacs008.github.io` | [artifact](https://claude.ai/artifact/YMoDxSryKrWmPzy1Z2wn9i) |
 | pain001 - Plan | [`pain001`](https://github.com/sebastienrousseau/pain001) | 13: `pain001-fast`, `pain001-loader-mt101`, `pain001-loader-xlsx`, `pain001-lsp`, `pain001-mcp`, `pain001-mockbank`, `pain001-plugin-template`, `pain001-sdk-cpp`, `pain001-sdk-dotnet`, `pain001-sdk-go`, `pain001-sdk-java`, `pain001-sdk-rust`, `pain001.github.io` | [artifact](https://claude.ai/artifact/DGfkAAC22pEyju44kskoo7) |
 | passmcp - Plan | [`passmcp`](https://github.com/sebastienrousseau/passmcp) | 13: `passmcp-action`, `passmcp-census`, `passmcp-graph`, `passmcp-lsp`, `passmcp-registry`, `passmcp-reporting`, `passmcp-sdk-cpp`, `passmcp-sdk-go`, `passmcp-sdk-java`, `passmcp-sdk-python`, `passmcp-sdk-rust`, `passmcp-sdk-typescript`, `passmcp-server` | [artifact](https://claude.ai/artifact/LtWVYon4mMX4kTbmQDFxJy) |
@@ -328,6 +328,6 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`wiserone`](https://github.com/sebastienrousseau/wiserone) | wiserone - Plan |
 | [`wiserone.github.io`](https://github.com/sebastienrousseau/wiserone.github.io) | wiserone - Plan |
 | [`WiserOneApp`](https://github.com/sebastienrousseau/WiserOneApp) | wiserone - Plan |
-| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | No plan |
+| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | oxml - Plan |
 | [`zig-config`](https://github.com/sebastienrousseau/zig-config) | config - Plan |
 | [`zwift`](https://github.com/sebastienrousseau/zwift) | No plan |
