@@ -9,6 +9,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.35] - 2026-12-30
+
+### Added
+
+- `AGENTS.md` section 6.2, "The minimum Rust version is Debian Stable's":
+  `rust-version` in every Rust repository is that of the `rustc` in Debian
+  Stable, 1.85 today, and one CI job builds and tests with exactly that
+  compiler. It moves when Debian releases a new Stable. `REPO-STANDARD.md`
+  points to it, and `check_docs.py` fails if the section loses the rule.
+
 ## [0.0.34] - 2026-12-30
 
 ### Added

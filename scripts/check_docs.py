@@ -36,6 +36,8 @@ STANDARD_COUNT = re.compile(
 RULES = (
     ("## 1.", "1.6 names the ways a check is weakened", ("skipped or deleted", "lowered", "commented out")),
     ("## 2.", "2 requires proof before blaming existing code", ("the commit that introduced it",)),
+    ("## 6.", "6.2 takes the minimum Rust version from Debian Stable", ("`rustc` of the current Debian Stable",)),
+    ("## 6.", "6.2 has CI prove the minimum Rust version", ("cargo test --locked", "CI proves it")),
     ("## 9.", "9 requires the introducing commit", ("the commit that introduced it",)),
     ("## 10.", "10.9 says what a recorded lesson carries", ("the human's reason", "two repositories or sessions")),
     ("## 10.", "10.1 names each session after its repository", ("tmux new-session -A -s", "/rename")),
