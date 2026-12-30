@@ -9,6 +9,18 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.33] - 2026-12-30
+
+### Added
+
+- `AGENTS.md` section 10.4, "No more work at once than the machine can
+  bear": an agent looks at the open sessions, free memory and load before a
+  local model, a full test run, a build or a subagent. On a machine with
+  8 GB or less it runs one heavy job at a time, and no subagents unless the
+  human asks. It pauses its own job when the machine is short, and never
+  stops the work of another session. `GEMINI.md` points to it, and
+  `check_docs.py` fails if the section loses a rule.
+
 ## [0.0.32] - 2026-12-30
 
 ### Added
@@ -776,6 +788,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.33]: https://github.com/sebastienrousseau/standards/compare/v0.0.32...v0.0.33
 [0.0.32]: https://github.com/sebastienrousseau/standards/compare/v0.0.31...v0.0.32
 [0.0.31]: https://github.com/sebastienrousseau/standards/compare/v0.0.30...v0.0.31
 [0.0.30]: https://github.com/sebastienrousseau/standards/compare/v0.0.29...v0.0.30
