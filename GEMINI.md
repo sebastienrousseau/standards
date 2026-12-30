@@ -43,3 +43,11 @@ unattended, refused), look at the result in every supported terminal or
 browser, and let nothing fail in silence. For each fault, fix the cause and
 add the check that would have caught it. A release with a known fault waits
 ([`AGENTS.md`](AGENTS.md) §17).
+
+## Design
+
+Begin with what the person wants to get done. The software decides whatever
+it can find out; a question remains only for consent, a secret, taste or a
+loss that cannot be undone. A screen that needs a manual is redesigned.
+Review each one in three answers: what is in the way, what to cut, and the
+detail that makes it ([`AGENTS.md`](AGENTS.md) §19).

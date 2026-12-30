@@ -9,6 +9,27 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.32] - 2026-12-30
+
+### Added
+
+- `AGENTS.md` section 19, "Products People Love", after the design
+  philosophy that Steve Jobs brought to Apple: experience before
+  technology, design is how it works, say no, the software decides, own
+  the whole journey, and no wait that could be removed. Every new screen,
+  flow, command and public text is reviewed in three answers: what is in
+  the way, what to cut, and the detail that makes it. Simple never means
+  that consent, danger or cost is kept from the person. `GEMINI.md` points
+  to it, and `check_docs.py` fails if the section loses a rule.
+
+### Fixed
+
+- `scripts/check_names.py` read QML wrongly in two ways. A test with the
+  prefix `test_` that QML asks for was told to use the case of the language,
+  and so was a handler such as `on_ReadyChanged`, whose name QML makes from
+  its signal. The prefix is now left out of the case, and a handler keeps
+  its name.
+
 ## [0.0.31] - 2026-12-29
 
 ### Added
@@ -755,6 +776,7 @@ All notable changes to Standards are recorded here, in the form of
 - Canonical README Standard (`README-TEMPLATE.md`).
 - Repository Gold Standard (`REPO-STANDARD.md`).
 
+[0.0.32]: https://github.com/sebastienrousseau/standards/compare/v0.0.31...v0.0.32
 [0.0.31]: https://github.com/sebastienrousseau/standards/compare/v0.0.30...v0.0.31
 [0.0.30]: https://github.com/sebastienrousseau/standards/compare/v0.0.29...v0.0.30
 [0.0.29]: https://github.com/sebastienrousseau/standards/compare/v0.0.28...v0.0.29

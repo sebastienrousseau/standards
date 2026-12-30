@@ -55,6 +55,18 @@ RULES = (
     ("## 18.", "18 has the form of a function say what it does", ("The form says what it does",)),
     ("## 18.", "18 makes a test name a statement", ("a statement that is true or false", "Unique in the repository")),
     ("## 18.", "18 keeps the names that others gave or call", ("What somebody else has named", "marked as deprecated")),
+    ("## 19.", "19 has the software decide", ("The software decides",)),
+    ("## 19.", "19 wants a design that needs no manual", ("Design is how it works", "Say no")),
+    (
+        "## 19.",
+        "19 reviews in three answers",
+        ("What is in the way", "What to cut", "The detail that makes it"),
+    ),
+    (
+        "## 19.",
+        "19 keeps nothing from the person",
+        ("Simple never means that something", "lifts no other rule"),
+    ),
 )
 COUNTED_DOCS = ("README.md", "SECURITY.md", "ROADMAP.md", "docs/ARCHITECTURE.md", "docs/ASSURANCE.md")
 
