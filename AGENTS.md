@@ -873,6 +873,44 @@ tool.
    one first. It asks another session's human only through that session
    (10.1).
 
+### 10.4 No more work at once than the machine can bear
+
+Several sessions share one machine, and none of them sees what the others
+start. Before a heavy job (a local model, a full test run, a build or a
+subagent), an agent sizes its work to the computer it is on and to what is
+free on it now. It never assumes that size, or takes it from another
+computer.
+
+1. **Look before starting.** The agent checks the open sessions, the load
+   (`uptime`), and what the computer has and has free:
+
+   | System | Processor and memory | Graphics chip |
+   | :--- | :--- | :--- |
+   | Linux | `nproc`, `free -h` | `nvidia-smi`; for AMD, `mem_info_vram_*` and `gpu_busy_percent` in `/sys/class/drm/card*/device/` |
+   | macOS | `sysctl -n hw.ncpu hw.memsize`, `memory_pressure \| tail -1` | On Apple silicon it has no memory of its own: it takes from the main memory |
+
+2. **The limit follows from the computer.** The smallest of these holds:
+
+   | Part | Limit |
+   | :--- | :--- |
+   | Processor | The jobs of all sessions together use at most the number of cores. A test run or a build gets only the cores that the load leaves free. |
+   | Memory | One heavy job for each 8 GB that is free, with at least a fifth of all memory left over. |
+   | Graphics chip | One local model at a time, and only when it fits in the free video memory. Where memory is shared, it counts as main memory. |
+
+   Without a graphics chip, or with a busy one, the agent takes a smaller
+   model or waits, and never spills into swap. The numbers are a start:
+   what the agent measures while a job runs goes before them.
+3. **On a quiet machine one heavy job is always allowed**, also with less
+   than 8 GB free, and rule 4 still holds. A computer with 8 GB in all runs
+   one at a time, and no subagents unless the human asks for them.
+4. **Pause when the machine is short.** When free memory falls under about
+   20%, or the load goes well over the number of processor cores, the agent
+   pauses its own job, says so, and resumes it when the machine is quiet.
+5. **Never stop the work of another session** to make room. The agent tells
+   the human what is running instead.
+6. **Slow is not skipped.** The limit changes when a check runs, never
+   whether it runs (§2). One that had to wait is named in the report.
+
 ---
 
 ## 11. Dependencies: Build It Ourselves
