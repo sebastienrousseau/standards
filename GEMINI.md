@@ -27,7 +27,7 @@ Every question, approval, choice or request for feedback MUST be a form the user
 
 ## Parallel Work
 
-Several sessions share one machine. Before a local model, a full test run, a build or a subagent, check the open sessions, free memory and load. On a machine with 8 GB or less run one heavy job at a time, and no subagents unless the user asks. Pause your own job when the machine is short, and never stop another session's work ([`AGENTS.md`](AGENTS.md) §10.4).
+Several sessions share one machine. Before a local model, a full test run, a build or a subagent, size the work to the computer and to what is free on it now: no more than the free processor cores, one heavy job for each 8 GB of free memory with a fifth of all memory left over, and one local model at a time, only if it fits. With 8 GB in all, that is one heavy job at a time and no subagents unless the user asks. Pause your own job when the machine is short, and never stop another session's work ([`AGENTS.md`](AGENTS.md) §10.4).
 
 ## Dependencies and Code Quality
 

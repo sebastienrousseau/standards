@@ -47,7 +47,7 @@ RULES = (
     ("## 10.", "10.3 puts the recommended answer first", ('"(Recommended)"',)),
     ("## 10.", "10.3 takes no answer for no approval", ("No answer is not a yes",)),
     ("## 10.", "10.4 has an agent look before a heavy job", ("Look before starting", "memory_pressure")),
-    ("## 10.", "10.4 limits a small machine to one heavy job", ("One heavy job at a time",)),
+    ("## 10.", "10.4 takes the limit from the computer", ("The limit follows from the computer", "Graphics chip")),
     ("## 10.", "10.4 leaves the work of other sessions alone", ("Never stop the work of another session",)),
     ("## 17.", "17 starts from the person", ("Start from the person, then work back",)),
     ("## 17.", "17 names every state to test", ("Upgraded", "Interrupted", "Offline", "Unattended", "Refused")),
