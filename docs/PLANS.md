@@ -10,7 +10,7 @@ product family and lives in the lead repository as
 of the same title, visible to the owner only. Rules: `AGENTS.md` section 13
 and [`IMPLEMENTATION-PLAN-TEMPLATE.md`](IMPLEMENTATION-PLAN-TEMPLATE.md).
 
-Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered). Updated on 2026-12-24: `beonux` moved to the [`beonux`](https://github.com/beonux) organisation, where `beonux-src` leads its plan; the counts are unchanged. Updated on 2026-12-30: `xmlschema` joined the oxml plan (272 listed, 38 plans, 200 covered).
+Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (archived and forked repositories left out): 260 repositories, 36 plans, 194 repositories covered. Updated on 2026-12-16: `code-portfolio-compliance` and `pipelines` joined the standards plan. Updated on 2026-12-19: `AudioWaveLib` and `GameEngineLib` left GitHub, and their rows were dropped (258 listed). Updated on 2026-12-20: the 14 repositories made public since then were added; `beonux` and `makiniri` lead new plans, `askiso.github.io`, `camt053.github.io` and `makiniri.github.io` joined their products' plans, and the other nine have none (272 listed, 38 plans, 199 covered). Updated on 2026-12-24: `beonux` moved to the [`beonux`](https://github.com/beonux) organisation, where `beonux-src` leads its plan; the counts are unchanged. Updated on 2026-12-30: `xmlschema` joined the oxml plan (272 listed, 38 plans, 200 covered), and `PumkinRaidApp` leads a new plan with its three Swift packages (272 listed, 39 plans, 204 covered).
 
 ## Plans
 
@@ -45,6 +45,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | pain001 - Plan | [`pain001`](https://github.com/sebastienrousseau/pain001) | 13: `pain001-fast`, `pain001-loader-mt101`, `pain001-loader-xlsx`, `pain001-lsp`, `pain001-mcp`, `pain001-mockbank`, `pain001-plugin-template`, `pain001-sdk-cpp`, `pain001-sdk-dotnet`, `pain001-sdk-go`, `pain001-sdk-java`, `pain001-sdk-rust`, `pain001.github.io` | [artifact](https://claude.ai/artifact/DGfkAAC22pEyju44kskoo7) |
 | passmcp - Plan | [`passmcp`](https://github.com/sebastienrousseau/passmcp) | 13: `passmcp-action`, `passmcp-census`, `passmcp-graph`, `passmcp-lsp`, `passmcp-registry`, `passmcp-reporting`, `passmcp-sdk-cpp`, `passmcp-sdk-go`, `passmcp-sdk-java`, `passmcp-sdk-python`, `passmcp-sdk-rust`, `passmcp-sdk-typescript`, `passmcp-server` | [artifact](https://claude.ai/artifact/LtWVYon4mMX4kTbmQDFxJy) |
 | petitcarnets - Plan | [`petitcarnets`](https://github.com/sebastienrousseau/petitcarnets) | 0: none | [artifact](https://claude.ai/artifact/UG4aB8Vkdqijm3HGoyUENx) |
+| PumkinRaidApp - Plan | [`PumkinRaidApp`](https://github.com/sebastienrousseau/PumkinRaidApp) | 3: `SwiftCore`, `SwiftCoreGames`, `SwiftCoreWave` | [artifact](https://claude.ai/artifact/5kTGqmpv6ALr3wrurC2VLd) |
 | rlg - Plan | [`rlg`](https://github.com/sebastienrousseau/rlg) | 1: `rustlogs.github.io` | [artifact](https://claude.ai/artifact/3aRpVsUaqQUZXUL1odYgXJ) |
 | rousseau-agent - Plan | [`rousseau-agent`](https://github.com/sebastienrousseau/rousseau-agent) | 1: `rousseau-agent.github.io` | [artifact](https://claude.ai/artifact/QDFuv1wJzpwnTiwjwxJ7tX) |
 | satellion.github.io - Plan | [`satellion.github.io`](https://github.com/sebastienrousseau/satellion.github.io) | 0: none | [artifact](https://claude.ai/artifact/HunYU3RnSPqK86MkhadqTn) |
@@ -266,7 +267,7 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`pm2md`](https://github.com/sebastienrousseau/pm2md) | No plan |
 | [`prettier-config`](https://github.com/sebastienrousseau/prettier-config) | config - Plan |
 | [`pulse`](https://github.com/sebastienrousseau/pulse) | No plan |
-| [`PumkinRaidApp`](https://github.com/sebastienrousseau/PumkinRaidApp) | No plan |
+| [`PumkinRaidApp`](https://github.com/sebastienrousseau/PumkinRaidApp) | PumkinRaidApp - Plan |
 | [`python-config`](https://github.com/sebastienrousseau/python-config) | config - Plan |
 | [`pythondev`](https://github.com/sebastienrousseau/pythondev) | langdev - Plan |
 | [`qrc`](https://github.com/sebastienrousseau/qrc) | No plan |
@@ -307,9 +308,9 @@ Listed on 2026-12-09 from `gh repo list sebastienrousseau --visibility public` (
 | [`structured-address-fix-mcp`](https://github.com/sebastienrousseau/structured-address-fix-mcp) | No plan |
 | [`stylelint-config`](https://github.com/sebastienrousseau/stylelint-config) | config - Plan |
 | [`swift-config`](https://github.com/sebastienrousseau/swift-config) | config - Plan |
-| [`SwiftCore`](https://github.com/sebastienrousseau/SwiftCore) | No plan |
-| [`SwiftCoreGames`](https://github.com/sebastienrousseau/SwiftCoreGames) | No plan |
-| [`SwiftCoreWave`](https://github.com/sebastienrousseau/SwiftCoreWave) | No plan |
+| [`SwiftCore`](https://github.com/sebastienrousseau/SwiftCore) | PumkinRaidApp - Plan |
+| [`SwiftCoreGames`](https://github.com/sebastienrousseau/SwiftCoreGames) | PumkinRaidApp - Plan |
+| [`SwiftCoreWave`](https://github.com/sebastienrousseau/SwiftCoreWave) | PumkinRaidApp - Plan |
 | [`swiftdev`](https://github.com/sebastienrousseau/swiftdev) | langdev - Plan |
 | [`tailwindcss-config`](https://github.com/sebastienrousseau/tailwindcss-config) | config - Plan |
 | [`talkwave`](https://github.com/sebastienrousseau/talkwave) | No plan |
