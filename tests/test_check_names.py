@@ -11,6 +11,8 @@ import check_names
 import pytest
 from conftest import GIT
 
+THREE_WORDS = "say in at least three words what is true when it passes"
+
 
 def faults(suffix: str, text: str) -> list[str]:
     """What the checker says about a file, without the place."""
@@ -46,14 +48,23 @@ def test_functions_and_tests_are_found_in_each_language(suffix, text, functions,
         (".py", "def getName(): ...", ["use the case of the language", 'leave out "get" and name the result']),
         (".rs", "fn make_btn() {}", ['write "btn" as a whole word']),
         (".rs", "fn handle() {}\nfn f() {}", ["say what it returns or does"] * 2),
-        (".py", "def test_call(): ...", ["say in at least three words what is true when it passes"]),
+        (".py", "def test_call(): ...", [THREE_WORDS]),
         (".mjs", "it('should be read', f)", ['leave out "should" and say what happens']),
         (".swift", "func to_text() {}\n@Test func it_is_so() {}", ["use the case of the language"] * 2),
+        (".qml", "function test_unplugKeepsAllOutputs() {}\nfunction test_open() {}", [THREE_WORDS]),
+        (".qml", "function test_it_is_so() {}\nfunction to_text() {}", ["use the case of the language"] * 2),
     ],
 )
 def test_each_fault_of_a_name_is_told(suffix, text, said) -> None:
     found = [line.split(": ", 1)[1] for line in faults(suffix, text)]
     assert found == said
+
+
+def test_a_handler_in_qml_has_the_name_of_its_signal() -> None:
+    # QML makes these names from a signal or a property: "_hasLoaded" gives "on_HasLoadedChanged".
+    given = "function on_HasLoadedChanged() {}\nfunction onNumLockStateChanged() {}\nfunction only_one() {}"
+    assert [name.text for name in check_names.names_in("f", ".qml", given)] == ["only_one"]
+    assert [name.text for name in check_names.names_in("f", ".mjs", "function onNumLock() {}")] == ["onNumLock"]
 
 
 def test_a_test_name_that_occurs_twice_names_the_first_place() -> None:
