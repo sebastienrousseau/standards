@@ -9,6 +9,13 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.34] - 2026-12-30
+
+### Added
+
+- `docs/PLANS.md` lists the PumkinRaidApp plan, which covers the game and
+  its three Swift packages.
+
 ## [0.0.33] - 2026-12-30
 
 ### Added
