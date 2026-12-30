@@ -25,6 +25,10 @@ All commands that the user needs to run MUST ALWAYS be provided as a self-contai
 
 Every question, approval, choice or request for feedback MUST be a form the user can tap on a phone, never prose, a numbered list or a table in chat: one decision per question, ready answers with the recommended one first, and room for the user's own words ([`AGENTS.md`](AGENTS.md) §10.3).
 
+## Parallel Work
+
+Several sessions share one machine. Before a local model, a full test run, a build or a subagent, check the open sessions, free memory and load. On a machine with 8 GB or less run one heavy job at a time, and no subagents unless the user asks. Pause your own job when the machine is short, and never stop another session's work ([`AGENTS.md`](AGENTS.md) §10.4).
+
 ## Dependencies and Code Quality
 
 Add no third-party dependency of any kind (runtime, build, test, CI

@@ -119,6 +119,17 @@ def test_lost_question_rules_are_reported(repo: Path) -> None:
     ]
 
 
+def test_lost_limits_on_parallel_work_are_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    agents.write_text(text.replace("One heavy job at a time", "Many jobs").replace("Never stop the work", "Stop it"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 10.4 limits a small machine to one heavy job",
+        "AGENTS.md: 10.4 leaves the work of other sessions alone",
+    ]
+
+
 def test_lost_quality_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()

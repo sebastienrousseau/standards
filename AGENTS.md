@@ -873,6 +873,29 @@ tool.
    one first. It asks another session's human only through that session
    (10.1).
 
+### 10.4 No more work at once than the machine can bear
+
+Several sessions share one machine, and none of them sees what the others
+start. An agent limits the agents and heavy jobs it runs by how many
+sessions are open and by what the computer can bear. A heavy job is a local
+model, a full test run, a build or a subagent.
+
+1. **Look before starting.** Before a heavy job, the agent checks which
+   sessions are open, how much memory is free and how high the load is:
+   `memory_pressure | tail -1` and `uptime` on macOS, `free -m` and `uptime`
+   on Linux, or the equivalent.
+2. **One heavy job at a time on a small machine**, which is one with 8 GB of
+   memory or less, and no subagents there unless the human asks for them. A
+   larger machine may bear more: the agent goes by what it measured and
+   never assumes it.
+3. **Pause when the machine is short.** When free memory falls under about
+   20%, or the load goes well over the number of processor cores, the agent
+   pauses its own job, says so, and resumes it when the machine is quiet.
+4. **Never stop the work of another session** to make room. The agent tells
+   the human what is running instead.
+5. **Slow is not skipped.** The limit changes when a check runs, never
+   whether it runs (§2). One that had to wait is named in the report.
+
 ---
 
 ## 11. Dependencies: Build It Ourselves
