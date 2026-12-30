@@ -97,6 +97,18 @@ def test_a_lost_rule_is_reported_by_name(repo: Path) -> None:
     assert '10.9 says what a recorded lesson carries; missing ["the human\'s reason"]' in errors[1]
 
 
+def test_a_lost_minimum_rust_version_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    text = text.replace("`rustc` of the current Debian Stable", "newest `rustc`")
+    agents.write_text(text.replace("CI proves it", "It should work"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 6.2 takes the minimum Rust version from Debian Stable",
+        "AGENTS.md: 6.2 has CI prove the minimum Rust version",
+    ]
+
+
 def test_lost_session_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()
