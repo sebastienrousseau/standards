@@ -45,6 +45,8 @@ RULES = (
     ("## 9.", "9 requires the introducing commit", ("the commit that introduced it",)),
     ("## 10.", "10.9 says what a recorded lesson carries", ("the human's reason", "two repositories or sessions")),
     ("## 10.", "10.1 names each session after its repository", ("tmux new-session -A -s", "/rename")),
+    ("## 10.", "10.1.1 names a session's tool, then its repository", ("`MASTER-pain001`", "At most 24 characters")),
+    ("## 10.", "10.1.1 has scripts give tmux the exact name", ('`-t "=NAME:"`',)),
     ("## 10.", "10.2 has every agent load AGENTS.md", ("@AGENTS.md", "instructionFiles")),
     ("## 10.", "10.2 has hooks enforce the policy", ("dot cli hook install",)),
     ("## 10.", "10.2 holds every agent to one gate", ("Assisted-by: <agent>:<model>",)),

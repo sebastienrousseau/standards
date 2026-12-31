@@ -9,6 +9,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.38] - 2026-12-31
+
+### Changed
+
+- `AGENTS.md` section 10.1: a session's name begins with the code of its AI
+  tool, or `MASTER` for the human's own, then the repository, and a role for a
+  second session: `CLA-pain001-review`. Section 10.1.1 has the grammar, the
+  limit of 24 characters, the codes and the roles, and asks scripts for exact
+  names. A session that runs under its old name keeps it until it ends.
+
 ## [0.0.37] - 2026-12-31
 
 ### Added
