@@ -82,9 +82,10 @@ this order (the template adds optional ones between them):
       contract: `make`, `make test`, `make install` / `make uninstall`
       honoring `PREFIX` (default `/usr/local`) and `DESTDIR`, installing
       to FHS paths (bin, `share/man/man1`, completions dirs)
-- [ ] Manpages **generated from the CLI definitions** at build time
-      (clap_mangen / help2man / argparse-manpage), never hand-written
-      `.1` files that drift from `--help`
+- [ ] A manual page for **every** program that is installed, **generated
+      from the CLI definitions** at build time (clap_mangen / help2man /
+      argparse-manpage). Where there is no definition, such as in a shell
+      script, a test compares the page with `--help` (`AGENTS.md` section 6.4)
 - [ ] Shell completions (bash/zsh/fish/powershell) generated, not
       committed
 - [ ] CI smoke: `make DESTDIR=/tmp/stage install` produces a correct
