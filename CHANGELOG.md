@@ -9,6 +9,15 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.39] - 2026-12-31
+
+### Added
+
+- `AGENTS.md` section 17.1, "Colour": text at 7:1 in light and in dark, borders
+  and signs at 3:1, one meaning for each colour, never colour alone, and one
+  source for all programs of a family. It follows Apple's guidelines and
+  WCAG 2.2 at level AAA. `check_docs.py` fails if the section loses a rule.
+
 ## [0.0.38] - 2026-12-31
 
 ### Changed

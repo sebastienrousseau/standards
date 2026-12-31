@@ -155,6 +155,18 @@ def test_a_lost_grammar_of_the_session_names_is_reported(repo: Path) -> None:
     ]
 
 
+def test_a_lost_rule_of_the_colours_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    text = text.replace("**Text is at 7:1 or more**", "Text")
+    agents.write_text(text.replace("**Colour is never alone.**", "Colour."))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 17.1 has text at 7:1 in light and in dark",
+        "AGENTS.md: 17.1 never leaves a colour alone",
+    ]
+
+
 def test_lost_question_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()

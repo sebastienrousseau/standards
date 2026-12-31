@@ -1395,6 +1395,36 @@ Before a release, one person uses the product as a stranger would, from its
 README, for as long as a first day takes, on a fresh machine and on an
 upgraded one. What made them stop, guess or look twice is a fault.
 
+### 17.1 Colour
+
+For every screen, program, page, theme and picture a repository makes. They
+follow Apple's
+[guidelines on colour](https://developer.apple.com/design/human-interface-guidelines/color)
+and WCAG 2.2 at level AAA. A product with a design system of its own keeps its
+own values, under the same rules.
+
+- **Text is at 7:1 or more** on every ground it can stand on, at every size,
+  in light and in dark. Borders and signs that carry a meaning are at 3:1 or
+  more; diagrams keep the stricter limits of section 16. Faint or see-through
+  text has no contrast anyone can promise: it is not used.
+- **Light and dark are two palettes**, each chosen for its own ground, never
+  one inverted. A program follows the setting of the system or the terminal.
+- **One colour has one meaning.** Choice, success, warning and failure look
+  clearly different from each other and from colours that only tell things
+  apart, such as those of projects. The same meaning has the same colour in
+  every program of a family.
+- **Colour is never alone.** A word or a sign says the same, so nothing is
+  lost with `NO_COLOR`, on paper, or to a person who sees colours differently.
+- **One source.** Colours have names of what they mean, and live in one file
+  from which every program takes them. No other file has a colour of its own.
+
+*Evidence: a check in CI that computes the contrast of each text on each of
+its grounds in both modes, the distance between colours of different meaning,
+and that every program has the values of the one source; and a picture of
+light and dark in the pull request.*
+
+- **When.** New code at once; an existing repository in its next release.
+
 ---
 
 ## 18. Names: Functions and Tests
