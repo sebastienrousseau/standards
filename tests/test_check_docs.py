@@ -121,6 +121,18 @@ def test_a_lost_line_of_the_crate_roots_is_reported(repo: Path) -> None:
     ]
 
 
+def test_a_lost_rule_of_the_manual_pages_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    text = text.replace("### 6.4 Every program has a manual page", "### 6.4 Some programs have one")
+    agents.write_text(text.replace("**Generated.**", "**Written.**"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 6.4 asks for a manual page for every program",
+        "AGENTS.md: 6.4 holds the page to the program",
+    ]
+
+
 def test_lost_session_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()

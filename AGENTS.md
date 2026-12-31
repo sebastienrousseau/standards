@@ -583,6 +583,35 @@ Every Rust crate root starts with these two lines, after its header and its
   it is and the human decides; it neither drops a line nor lowers `forbid`.
 - **When.** New code at once; an existing repository in its next release.
 
+### 6.4 Every program has a manual page
+
+Whoever installs a program can type `man` and its name, without a network, and
+reads what the program they have does. This holds for each program that a
+repository puts on somebody's `PATH`, in every language: commands, servers
+(MCP and language servers included), and apps with a window that take options.
+
+- **One page each.** Section 1 for what everybody runs, 8 for what only root
+  runs, 5 for a file format of our own. A program with many commands may have a
+  page for each, `tool-command.1`, and `tool.1` lists them.
+- **What stands in it.** NAME, SYNOPSIS, DESCRIPTION, OPTIONS with every option
+  and command, EXIT STATUS, FILES and ENVIRONMENT if it uses any, EXAMPLES that
+  run, REPORTING BUGS, SEE ALSO. It names the version it was made for.
+- **Generated.** The page comes from the definition of the command line, with
+  the tool of the table above, while the program is built. Nobody edits it.
+- **Where nothing can generate it.** A shell script, or a program that reads its
+  own arguments, has no such definition. Its page is a source file in `man/`,
+  and a test runs the program with `--help` and fails when an option or command
+  is in one of the two and not in the other.
+- **`--help` and `--version` work.** Both print to the standard output and end
+  with 0, also without a network, a screen or a configuration.
+- **It is installed.** `make install`, each package and each archive of a
+  release contain it, `make uninstall` takes it away. CI installs into an empty
+  folder and fails if a program has no page there, or if
+  `man --warnings -E UTF-8 -l -Tutf8 -Z` says anything about one.
+- **What needs none.** Programs that stay in the repository: tools for its own
+  build, tests, benchmarks and fuzz targets.
+- **When.** New programs at once; an existing repository in its next release.
+
 ---
 
 ## 7. Canonical README Standard

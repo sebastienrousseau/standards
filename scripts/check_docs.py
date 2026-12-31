@@ -40,6 +40,8 @@ RULES = (
     ("## 6.", "6.2 has CI prove the minimum Rust version", ("cargo test --locked", "CI proves it")),
     ("## 6.", "6.3 forbids unsafe Rust code in every crate root", ("#![forbid(unsafe_code)]", "**Every root.**")),
     ("## 6.", "6.3 asks for documentation in every crate root", ("#![warn(missing_docs)]",)),
+    ("## 6.", "6.4 asks for a manual page for every program", ("### 6.4 Every program has a manual page",)),
+    ("## 6.", "6.4 holds the page to the program", ("runs the program with `--help` and fails", "**Generated.**")),
     ("## 9.", "9 requires the introducing commit", ("the commit that introduced it",)),
     ("## 10.", "10.9 says what a recorded lesson carries", ("the human's reason", "two repositories or sessions")),
     ("## 10.", "10.1 names each session after its repository", ("tmux new-session -A -s", "/rename")),

@@ -9,6 +9,16 @@ All notable changes to Standards are recorded here, in the form of
 
 ## [Unreleased]
 
+## [0.0.37] - 2026-12-31
+
+### Added
+
+- `AGENTS.md` section 6.4, "Every program has a manual page": each program that
+  a repository installs, in every language, servers and apps included, comes
+  with a page. It is generated from the command line's definition; where there
+  is none, a test compares the page with `--help`. `REPO-STANDARD.md` points to
+  it, and `check_docs.py` fails if the section loses the rule.
+
 ## [0.0.36] - 2026-12-30
 
 ### Added
