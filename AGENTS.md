@@ -844,21 +844,22 @@ the supply-chain checks of the repository it would run in.
 ### 10.1 One named session per repository
 
 Every agent session, whichever the agent (Claude Code, Codex, Antigravity
-`agy`, Gemini CLI or any other), is named after the repository it works in
-and can be reached from the other sessions, so an agent that finds work for
-another repository can hand it to the session already working there instead
-of changing that repository itself.
+`agy`, Gemini CLI or any other), is named after its AI tool and the
+repository it works in, and can be reached from the other sessions, so an
+agent that finds work for another repository can hand it to the session
+already working there instead of changing that repository itself.
 
-1. **The name is the repository's directory name.** A session started in
-   `~/Code/Public/Python/pain001/` is `pain001`: the tmux session
-   and the agent session both carry it. Outside a repository, the name is
-   the working directory's.
+1. **The name is the AI tool, then the repository.** A Claude Code session
+   started in `~/Code/Public/Python/pain001/` is `CLA-pain001`: the tmux
+   session and the agent session both carry it. Outside a repository, the
+   working directory stands for it. The human's own session, without an AI
+   tool, is `MASTER-pain001`. §10.1.1 has the grammar.
 2. **tmux first.** Start or attach from the repository root with
    `tmux new-session -A -s <name>`, which attaches when the session
    exists instead of starting a second one.
 3. **Every agent runs inside that tmux session.** Claude Code, Codex,
-   `agy` and the rest are all started in the tmux session named after the
-   repository, never outside one, so each is reachable by that name.
+   `agy` and the rest are all started in the tmux session named after them
+   and the repository, never outside one, so each is reachable by that name.
 4. **Name the agent session too, at the start.** Where the agent can name
    its session or make it reachable remotely, it does both with the same
    name before the first task. Claude Code does both at launch with
@@ -867,10 +868,10 @@ of changing that repository itself.
    listed by name to the other sessions and on claude.ai. Codex has named
    sessions and an (experimental) `codex remote-control`. An agent with
    neither is addressed through its tmux session.
-5. **One session per repository.** A second agent for a repository it
-   already has is handed the work through the first. When a second session
-   is unavoidable (a separate worktree, say), it is named
-   `<name>-<purpose>`, so the plain name still reaches the main one.
+5. **One session per AI tool and repository.** A second session of the same
+   tool is named after its role, `CLA-pain001-review`, so the name without a
+   role still reaches the main one. Two agents never write in one working
+   tree: every agent but the first works in a git worktree of its own.
 6. **Hand work to the owning session.** Work found for another repository
    goes to the session named after it, with what was found, the evidence
    and what is asked. When no such session is listed, the agent records the
@@ -890,6 +891,99 @@ of changing that repository itself.
    in its own message, and not an approval: rule 7 still holds. A
    message that only acknowledges needs no answer, so two sessions never
    thank each other for ever.
+
+#### 10.1.1 The grammar of a session's name
+
+```bnf
+<session>    ::= <owner> "-" <repository> [ "-" <role> ] [ "-" <number> ]
+<owner>      ::= "MASTER" | a code of the table below
+<repository> ::= 1 to 10 of a-z 0-9 -
+<role>       ::= a role of the table below
+<number>     ::= "2" | "3" | ... | "9"      (the name before it is taken)
+```
+
+1. **At most 24 characters.** The whole name then shows in a window of a
+   quarter of the screen. After `MASTER`, a role has at most 6 characters.
+2. **The repository always comes second.** It is the directory's name in
+   small letters, with a dash for anything but a letter or a digit. One of
+   more than 10 characters keeps its beginning and up to five letters of
+   its last word: `beonux-terminal` is `beon-termi`.
+3. **A name holds only what does not change.** State, model, host and the
+   full path are options of the session (`@dot_repo`, `@dot_agent_bin`,
+   `@dot_role`). A script reads those and never cuts a name into parts.
+4. **Scripts give tmux the exact name**, `-t "=NAME:"`. Without the `=`,
+   tmux takes a session whose name only begins with it, and
+   `kill-session -t CLA-pain001` ends `CLA-pain001-review`.
+5. **Nothing ends a `MASTER` session by itself.** An automatic clean-up
+   touches sessions of AI tools only.
+6. **The words are fixed.** A new code or role is added here first, and no
+   two tools share a code.
+
+| Good | Bad | Why |
+| :--- | :--- | :--- |
+| `OAI-pain001-test` | `pain001-codex` | the tool's code comes first |
+| `CLA-pain001-review` | `CLA-pain001-rev` | `rev` is not a role |
+| `CLA-api-v2` | `CLA-api.v2` | to tmux, `.` begins a pane and `:` a window |
+| `MASTER-pain001` | `pain001` | nobody's session says nothing |
+
+| Code | Tool |
+| :--- | :--- |
+| `AGY` | Antigravity CLI |
+| `AID` | Aider |
+| `AMP` | Amp |
+| `AMZ` | Amazon Q / Kiro CLI |
+| `AUT` | Autohand Code |
+| `CLA` | Claude Code |
+| `CLN` | Cline CLI |
+| `CNT` | Continue CLI |
+| `COP` | Copilot CLI |
+| `CRU` | Crush |
+| `CUR` | Cursor Agent CLI |
+| `DEV` | Devin CLI |
+| `GEM` | Gemini CLI |
+| `GOO` | Goose |
+| `GRK` | Grok Build CLI |
+| `HER` | Hermes Agent |
+| `KIL` | Kilo CLI |
+| `KIM` | Kimi CLI |
+| `LCP` | llama.cpp |
+| `LMS` | LM Studio CLI |
+| `MASTER` | You: a session without an AI tool |
+| `MLX` | Apple MLX |
+| `OAI` | Codex CLI |
+| `OCW` | OpenClaw |
+| `OLM` | Ollama |
+| `OPC` | OpenCode |
+| `ORT` | Local API router or proxy |
+| `PPX` | Perplexity CLI |
+| `QWN` | Qwen Code |
+| `VLM` | vLLM |
+| `WND` | Windsurf CLI |
+
+| Role | What it does |
+| :--- | :--- |
+| `boss` | You as the one who approves plans, merges and exceptions |
+| `human` | A person's terminal inside the work |
+| `orch` | Coordinates: hands out tasks and follows the state of the agents |
+| `plan` | Turns requirements into specifications, tasks and milestones |
+| `arch` | Designs the architecture, interfaces and data models |
+| `ui` | Screens, layout, styling and accessibility |
+| `code` | Writes features and application code |
+| `edit` | Refactors, simplifies or cleans up existing code |
+| `test` | Writes and runs unit, integration and end-to-end tests |
+| `review` | Reads diffs, holds them to the standards and looks for edge cases |
+| `debug` | Isolates bugs, reads stack traces and applies fixes |
+| `perf` | Profiles time, memory and size |
+| `sec` | Security audits, threat models and dependency checks |
+| `data` | Database schemas, migrations, queries and pipelines |
+| `api` | REST, GraphQL, gRPC and MCP interfaces |
+| `ops` | CI/CD, containers, infrastructure and cloud |
+| `release` | Versions, changelogs, tags and roll-outs |
+| `monitor` | Watches logs, telemetry and alerts |
+| `docs` | READMEs, API specifications and inline documentation |
+| `eval` | Measures model output, prompts and agents |
+| `search` | Gathers outside context, documentation and a code index |
+| `shell` | A plain terminal for commands beside an agent |
 
 ### 10.2 Every agent runs the standards
 

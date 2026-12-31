@@ -144,6 +144,17 @@ def test_lost_session_rules_are_reported(repo: Path) -> None:
     ]
 
 
+def test_a_lost_grammar_of_the_session_names_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    agents.write_text(text.replace("At most 24 characters", "Short").replace('`-t "=NAME:"`', "`-t NAME`"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 10.1.1 names a session's tool, then its repository",
+        "AGENTS.md: 10.1.1 has scripts give tmux the exact name",
+    ]
+
+
 def test_lost_question_rules_are_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()
