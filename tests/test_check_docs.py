@@ -155,6 +155,18 @@ def test_a_lost_grammar_of_the_session_names_is_reported(repo: Path) -> None:
     ]
 
 
+def test_a_lost_rule_of_the_signatures_is_reported(repo: Path) -> None:
+    agents = repo / "AGENTS.md"
+    text = agents.read_text()
+    text = text.replace("never once for each commit", "sometimes")
+    agents.write_text(text.replace("no signing switched\n    off", "be careful"))
+    errors = check_docs.rule_errors()
+    assert [e.split(";")[0] for e in errors] == [
+        "AGENTS.md: 4 has one approval for a batch of signatures",
+        "AGENTS.md: 4 keeps the signing key protected",
+    ]
+
+
 def test_a_lost_rule_of_the_colours_is_reported(repo: Path) -> None:
     agents = repo / "AGENTS.md"
     text = agents.read_text()

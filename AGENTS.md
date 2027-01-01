@@ -363,6 +363,21 @@ starting the requested work.
   - A commit signature proves which key made the commit. A `Signed-off-by:`
     certifies the right to contribute it; every commit carries the human's
     (§1.8).
+- **One Approval for Each Batch**: The human approves signing once for a batch
+  of work, never once for each commit. An agent prepares every commit first,
+  in all repositories concerned, and only then asks for the signatures, in one
+  script and one sitting. It makes no more commits than the work needs.
+  - Git still signs each commit; only the approval is single. Where the key
+    asks for a fingerprint each time, the script says before the first
+    signature how to keep the key unlocked, for the shortest time on offer
+    that covers the batch.
+  - While the key is unlocked, any program of that user can sign with it. The
+    agent signs only the commits it listed, starts nothing else that signs,
+    and says when it is done.
+  - An agent never weakens the protection to get there: no signing switched
+    off, no other or unprotected key, no change to the key's settings.
+  - The script checks each signature, and a second run goes on where the first
+    one stopped.
 - **Attribution**: A commit an agent helped produce says so in a trailer:
   `Assisted-by: <agent>:<model> [<analysis tools>]`, for example
   `Assisted-by: Claude Code:claude-opus-5-5 ruff clippy`. List specialised
@@ -401,7 +416,7 @@ starting the requested work.
   command provided to the user MUST ALWAYS be a single execution command working
   from any directory: `zsh /tmp/<repo-name>/<script-name>.sh`. Never assume
   the user's shell is in the repository, and never split the handover across
-  several snippets.
+  several snippets. A script that signs asks once for the whole batch.
 - **PR Descriptions**: Follow `~/Code/PR-TEMPLATE.md` exactly, including the
   section order, the `## Highlights ⭐️`, the fenced Checksums block, and the
   `**Full Changelog**` line. Open with a two-line BLUF (bottom line up

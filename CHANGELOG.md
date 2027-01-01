@@ -13,6 +13,9 @@ All notable changes to Standards are recorded here, in the form of
 
 ### Added
 
+- `AGENTS.md` section 4, "One Approval for Each Batch": the human approves
+  signing once for a batch of commits. The agent prepares all of them first,
+  signs only those, and never weakens the protection of the key.
 - `AGENTS.md` section 17.1, "Colour": text at 7:1 in light and in dark, borders
   and signs at 3:1, one meaning for each colour, never colour alone, and one
   source for all programs of a family. It follows Apple's guidelines and
