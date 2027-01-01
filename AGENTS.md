@@ -368,14 +368,21 @@ starting the requested work.
   in all repositories concerned, and only then asks for the signatures, in one
   script and one sitting. It makes no more commits than the work needs.
   - Git still signs each commit; only the approval is single. Where the key
-    asks for a fingerprint each time, the script says before the first
-    signature how to keep the key unlocked, for the shortest time on offer
-    that covers the batch.
+    can stay unlocked, the script says before the first signature how, for the
+    shortest time on offer that covers the batch.
+  - Where it cannot, and some key stores ask each time whatever they offer, the
+    agent says before it starts how many approvals the batch needs, and keeps
+    the batch small.
   - While the key is unlocked, any program of that user can sign with it. The
     agent signs only the commits it listed, starts nothing else that signs,
     and says when it is done.
   - An agent never weakens the protection to get there: no signing switched
     off, no other or unprotected key, no change to the key's settings.
+  - **Exception: dependency updates.** A commit that only updates dependencies,
+    with the fixes these need, may be made through GitHub's API, which signs it
+    with GitHub's key. It goes through a pull request with CI and carries the
+    same trailers. It is the only exception: every other commit is signed with
+    the human's own key.
   - The script checks each signature, and a second run goes on where the first
     one stopped.
 - **Attribution**: A commit an agent helped produce says so in a trailer:
