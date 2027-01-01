@@ -363,6 +363,28 @@ starting the requested work.
   - A commit signature proves which key made the commit. A `Signed-off-by:`
     certifies the right to contribute it; every commit carries the human's
     (§1.8).
+- **One Approval for Each Batch**: The human approves signing once for a batch
+  of work, never once for each commit. An agent prepares every commit first,
+  in all repositories concerned, and only then asks for the signatures, in one
+  script and one sitting. It makes no more commits than the work needs.
+  - Git still signs each commit; only the approval is single. Where the key
+    can stay unlocked, the script says before the first signature how, for the
+    shortest time on offer that covers the batch.
+  - Where it cannot, and some key stores ask each time whatever they offer, the
+    agent says before it starts how many approvals the batch needs, and keeps
+    the batch small.
+  - While the key is unlocked, any program of that user can sign with it. The
+    agent signs only the commits it listed, starts nothing else that signs,
+    and says when it is done.
+  - An agent never weakens the protection to get there: no signing switched
+    off, no other or unprotected key, no change to the key's settings.
+  - **Exception: dependency updates.** A commit that only updates dependencies,
+    with the fixes these need, may be made through GitHub's API, which signs it
+    with GitHub's key. It goes through a pull request with CI and carries the
+    same trailers. It is the only exception: every other commit is signed with
+    the human's own key.
+  - The script checks each signature, and a second run goes on where the first
+    one stopped.
 - **Attribution**: A commit an agent helped produce says so in a trailer:
   `Assisted-by: <agent>:<model> [<analysis tools>]`, for example
   `Assisted-by: Claude Code:claude-opus-5-5 ruff clippy`. List specialised
@@ -401,7 +423,7 @@ starting the requested work.
   command provided to the user MUST ALWAYS be a single execution command working
   from any directory: `zsh /tmp/<repo-name>/<script-name>.sh`. Never assume
   the user's shell is in the repository, and never split the handover across
-  several snippets.
+  several snippets. A script that signs asks once for the whole batch.
 - **PR Descriptions**: Follow `~/Code/PR-TEMPLATE.md` exactly, including the
   section order, the `## Highlights ⭐️`, the fenced Checksums block, and the
   `**Full Changelog**` line. Open with a two-line BLUF (bottom line up
@@ -1394,6 +1416,36 @@ rule without evidence has not been met.
 Before a release, one person uses the product as a stranger would, from its
 README, for as long as a first day takes, on a fresh machine and on an
 upgraded one. What made them stop, guess or look twice is a fault.
+
+### 17.1 Colour
+
+For every screen, program, page, theme and picture a repository makes. They
+follow Apple's
+[guidelines on colour](https://developer.apple.com/design/human-interface-guidelines/color)
+and WCAG 2.2 at level AAA. A product with a design system of its own keeps its
+own values, under the same rules.
+
+- **Text is at 7:1 or more** on every ground it can stand on, at every size,
+  in light and in dark. Borders and signs that carry a meaning are at 3:1 or
+  more; diagrams keep the stricter limits of section 16. Faint or see-through
+  text has no contrast anyone can promise: it is not used.
+- **Light and dark are two palettes**, each chosen for its own ground, never
+  one inverted. A program follows the setting of the system or the terminal.
+- **One colour has one meaning.** Choice, success, warning and failure look
+  clearly different from each other and from colours that only tell things
+  apart, such as those of projects. The same meaning has the same colour in
+  every program of a family.
+- **Colour is never alone.** A word or a sign says the same, so nothing is
+  lost with `NO_COLOR`, on paper, or to a person who sees colours differently.
+- **One source.** Colours have names of what they mean, and live in one file
+  from which every program takes them. No other file has a colour of its own.
+
+*Evidence: a check in CI that computes the contrast of each text on each of
+its grounds in both modes, the distance between colours of different meaning,
+and that every program has the values of the one source; and a picture of
+light and dark in the pull request.*
+
+- **When.** New code at once; an existing repository in its next release.
 
 ---
 
